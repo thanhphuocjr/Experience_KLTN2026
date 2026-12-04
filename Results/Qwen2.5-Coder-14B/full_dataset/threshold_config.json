@@ -1,0 +1,41 @@
+{
+  "base_model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "hf_model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+  "best_threshold": 0.7,
+  "threshold_objective": "f1",
+  "max_len": 1024,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "lora_dropout": 0.05,
+  "id2label": {
+    "0": "Safe",
+    "1": "Vulnerable"
+  },
+  "label2id": {
+    "Safe": 0,
+    "Vulnerable": 1
+  },
+  "test_metrics": {
+    "accuracy": 0.8951382268827455,
+    "precision": 0.8943207126948776,
+    "recall": 0.8922676415198848,
+    "f1_macro": 0.8932088253803724,
+    "f1_vuln": 0.8788546255506607,
+    "tn": 540,
+    "fp": 50,
+    "fn": 60,
+    "tp": 399
+  },
+  "train_mode": "Qwen2.5-Coder-14B-Instruct v13 Quality-First (Focal Loss + Decoupled Line Head + Multi-GPU)",
+  "dataset": "final-dataset-v12-train.json",
+  "aux_line_weight": 0.2,
+  "focal_gamma": 2.0,
+  "source_weights": {
+    "dappscan": 2.5,
+    "iaudit_trustllm": 1.5,
+    "kaggle_ds2": 0.8
+  },
+  "model_name": "qwen25-v13-14b-detector-final",
+  "instruction_prompt": "Analyze the following Solidity smart contract code for security vulnerabilities. Determine whether this function is Safe or Vulnerable:\n\n",
+  "timestamp": "2026-10-06T03:21:00.844212"
+}

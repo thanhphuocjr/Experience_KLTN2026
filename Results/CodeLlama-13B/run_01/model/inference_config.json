@@ -1,0 +1,11 @@
+{
+  "base_model": "codellama/CodeLlama-13b-hf",
+  "max_len": 1024,
+  "default_threshold": 0.5,
+  "val_tuned_threshold": 0.69,
+  "id2label": {
+    "0": "Safe",
+    "1": "Vulnerable"
+  },
+  "quantize_4bit": true
+}

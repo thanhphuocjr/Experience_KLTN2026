@@ -1,0 +1,306 @@
+{
+  "model_name": "Qwen2.5-Coder-14B",
+  "hf_model": "Qwen/Qwen2.5-Coder-14B",
+  "size": "14B",
+  "arch": "decoder",
+  "dry_run": false,
+  "run_dir": "run_01",
+  "dataset": "final-dataset-v12-train-dappscan-half.json",
+  "n_samples": {
+    "train": 1116,
+    "val": 96,
+    "test": 112
+  },
+  "primary_metric": "test_at_0.5.f1_macro",
+  "test_at_0.5": {
+    "accuracy": 0.6160714285714286,
+    "precision_macro": 0.6135566188197767,
+    "recall_macro": 0.6236111111111111,
+    "f1_macro": 0.6070175438596491,
+    "precision_vuln": 0.4727272727272727,
+    "recall_vuln": 0.65,
+    "f1_vuln": 0.5473684210526316,
+    "tn": 43,
+    "fp": 29,
+    "fn": 14,
+    "tp": 26
+  },
+  "test_at_val_tuned_threshold": {
+    "threshold": 0.64,
+    "accuracy": 0.6071428571428571,
+    "precision_macro": 0.5843214756258235,
+    "recall_macro": 0.5888888888888889,
+    "f1_macro": 0.5847657566565554,
+    "precision_vuln": 0.45652173913043476,
+    "recall_vuln": 0.525,
+    "f1_vuln": 0.4883720930232558,
+    "tn": 47,
+    "fp": 25,
+    "fn": 19,
+    "tp": 21
+  },
+  "val_at_0.5": {
+    "accuracy": 0.75,
+    "precision_macro": 0.7434782608695653,
+    "recall_macro": 0.7734375,
+    "f1_macro": 0.7408906882591093,
+    "precision_vuln": 0.5869565217391305,
+    "recall_vuln": 0.84375,
+    "f1_vuln": 0.6923076923076923,
+    "tn": 45,
+    "fp": 19,
+    "fn": 5,
+    "tp": 27
+  },
+  "best_epoch": 5.0,
+  "epochs_run": 8.0,
+  "epoch_history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 12.9445068359375,
+      "val_loss": 0.6684843897819519,
+      "val_accuracy": 0.59375,
+      "val_precision_macro": 0.4604938271604938,
+      "val_recall_macro": 0.4765625,
+      "val_f1_macro": 0.45062362435803377,
+      "val_f1_vuln": 0.1702127659574468
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 10.097048950195312,
+      "val_loss": 1.255441665649414,
+      "val_accuracy": 0.4895833333333333,
+      "val_precision_macro": 0.5901408450704225,
+      "val_recall_macro": 0.578125,
+      "val_f1_macro": 0.4868550234536926,
+      "val_f1_vuln": 0.5242718446601942
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 7.820906066894532,
+      "val_loss": 0.7562615275382996,
+      "val_accuracy": 0.6770833333333334,
+      "val_precision_macro": 0.6406593406593406,
+      "val_recall_macro": 0.53125,
+      "val_f1_macro": 0.4810810810810811,
+      "val_f1_vuln": 0.16216216216216217
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 6.397845077514648,
+      "val_loss": 0.5662490725517273,
+      "val_accuracy": 0.7395833333333334,
+      "val_precision_macro": 0.7096486003573556,
+      "val_recall_macro": 0.671875,
+      "val_f1_macro": 0.6814863968148639,
+      "val_f1_vuln": 0.5454545454545454
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 3.2314815521240234,
+      "val_loss": 0.7648110389709473,
+      "val_accuracy": 0.75,
+      "val_precision_macro": 0.7434782608695653,
+      "val_recall_macro": 0.7734375,
+      "val_f1_macro": 0.7408906882591093,
+      "val_f1_vuln": 0.6923076923076923
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 2.4531618118286134,
+      "val_loss": 1.1793919801712036,
+      "val_accuracy": 0.6875,
+      "val_precision_macro": 0.6375,
+      "val_recall_macro": 0.5859375,
+      "val_f1_macro": 0.5833333333333333,
+      "val_f1_vuln": 0.375
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 0.23796448707580567,
+      "val_loss": 1.6658872365951538,
+      "val_accuracy": 0.7291666666666666,
+      "val_precision_macro": 0.6934065934065934,
+      "val_recall_macro": 0.671875,
+      "val_f1_macro": 0.6788471435923829,
+      "val_f1_vuln": 0.5517241379310345
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 0.7404850006103516,
+      "val_loss": 2.99646258354187,
+      "val_accuracy": 0.6875,
+      "val_precision_macro": 0.6597096188747731,
+      "val_recall_macro": 0.671875,
+      "val_f1_macro": 0.6627634660421545,
+      "val_f1_vuln": 0.5714285714285714
+    }
+  ],
+  "per_swc_test_recall": [
+    {
+      "swc": "SWC-135-Code With No Effects",
+      "n": 11,
+      "detected": 5,
+      "recall": 0.45454545454545453
+    },
+    {
+      "swc": "SWC-104-Unchecked Call Return Value",
+      "n": 5,
+      "detected": 4,
+      "recall": 0.8
+    },
+    {
+      "swc": "SWC-107-Reentrancy",
+      "n": 4,
+      "detected": 3,
+      "recall": 0.75
+    },
+    {
+      "swc": "SWC-100-Function Default Visibility",
+      "n": 3,
+      "detected": 3,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-101-Integer Overflow and Underflow",
+      "n": 2,
+      "detected": 2,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-105-Unprotected Ether Withdrawal",
+      "n": 2,
+      "detected": 2,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-114-Transaction Order Dependence",
+      "n": 2,
+      "detected": 2,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-102-Outdated Compiler Version",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-103-Floating Pragma",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-108-State Variable Default Visibility",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-110-Assert Violation",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-112-Delegatecall to Untrusted Callee",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-115-Authorization through tx.origin",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-123-Requirement Violation",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-124-Write to Arbitrary Storage Location",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-126-Insufficient Gas Griefing",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-128-DoS With Block Gas Limit",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-131-Presence of unused variables",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    }
+  ],
+  "train_time_sec": 4744.3,
+  "total_time_sec": 5038.2,
+  "peak_vram_gb": {
+    "gpu0": 8.74,
+    "gpu1": 3.19
+  },
+  "hyperparams": {
+    "quantize_4bit": true,
+    "max_len": 1024,
+    "train_bs": 1,
+    "grad_accum": 16,
+    "eval_bs": 2,
+    "lr": 0.0002,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "modules_to_save": [
+      "score"
+    ],
+    "optim": "paged_adamw_8bit",
+    "max_grad_norm": 0.3,
+    "gradient_checkpointing": true,
+    "gpus": "0,1",
+    "layers_on_gpu0": 32,
+    "epochs_max": 10,
+    "patience": 3,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "lr_scheduler": "cosine",
+    "seed": 42,
+    "effective_batch_size": 16
+  },
+  "env": {
+    "transformers": "5.17.0",
+    "torch": "2.9.1+cu128",
+    "gpus": [
+      "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "NVIDIA GeForce RTX 4070 Ti SUPER"
+    ]
+  },
+  "repredict": {
+    "note": "test/val dự đoán lại bằng adapter đã train, giữ đúng thứ tự mẫu (sửa lỗi group_by_length xáo thứ tự khi predict). Bản cũ: metrics.OLD_misaligned.json",
+    "cm_shift_vs_original": {
+      "VAL  @0.5": 0,
+      "TEST @0.5": 1
+    },
+    "matches_original": false
+  }
+}

@@ -1,0 +1,71 @@
+[00:00:05] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:05] [INFO]   DỰ ĐOÁN LẠI CodeLlama-7B/run_01 bằng adapter đã train (giữ đúng thứ tự mẫu)
+[00:00:05] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:05] [INFO] Đã nạp 1324 / 1324 mẫu hợp lệ từ final-dataset-v12-train-dappscan-half.json
+[00:00:05] [INFO] Phân bố các tập:
+[00:00:05] [INFO]   train:  1116 mẫu (Safe   658 / Vulnerable   458)
+[00:00:05] [INFO]   val  :    96 mẫu (Safe    64 / Vulnerable    32)
+[00:00:05] [INFO]   test :   112 mẫu (Safe    72 / Vulnerable    40)
+[00:00:09] [INFO] Tokenizer: vocab=32017 pad='</s>'(2) eos='</s>' bos='<s>'
+[00:00:09] [INFO] Nạp toàn bộ model vào GPU 0.
+[00:00:09] [INFO] Đang nạp base model codellama/CodeLlama-7b-hf ...
+[00:03:15] [INFO] Nạp xong sau 3m05s
+[00:03:15] [INFO] Tham số train được: 39,985,152 / 3,409,399,808 (1.173%)
+[00:03:15] [INFO]   [sau khi nạp model] GPU 0: allocated=3.75GB reserved=3.90GB
+[00:03:16] [INFO] Đã nạp adapter: 449 tensor, so khớp từng tensor với file → OK
+[00:03:16] [INFO] Tokenize:
+[00:03:16] [INFO]   val  : 96 mẫu | token median=114 max=931 | bị cắt (> 1024): 0 (0.0%)
+[00:03:16] [INFO]   test : 112 mẫu | token median=119 max=996 | bị cắt (> 1024): 0 (0.0%)
+[00:03:16] [INFO] Steps/epoch ≈ 6 | Tổng ≈ 6 | Warmup = 1
+[00:03:46] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:03:46] [INFO] SO SÁNH VỚI KẾT QUẢ CŨ (confusion matrix TN/FP/FN/TP)
+[00:03:46] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:03:46] [INFO]   VAL  @0.5: cũ (40, 24, 8, 24) | mới (40, 24, 8, 24) → KHỚP (F1-macro cũ 0.6571 / mới 0.6571)
+[00:03:46] [INFO]   TEST @0.5: cũ (32, 40, 13, 27) | mới (32, 40, 13, 27) → KHỚP (F1-macro cũ 0.5258 / mới 0.5258)
+[00:03:46] [INFO]   Threshold dò trên val: cũ 0.69 | mới 0.69
+[00:03:46] [INFO]   ✅ Khớp hoàn toàn với log cũ → adapter nạp đúng, file mới đáng tin.
+[00:03:46] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:03:46] [INFO] KẾT QUẢ (đúng thứ tự mẫu)
+[00:03:46] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:03:46] [INFO]   VAL  @ threshold 0.5
+[00:03:46] [INFO]     F1-macro=0.6571 | F1-vuln=0.6000 | Acc=0.6667 | P-macro=0.6667 | R-macro=0.6875
+[00:03:46] [INFO]     Vulnerable: P=0.5000 R=0.7500 | TN=40 FP=24 FN=8 TP=24
+[00:03:46] [INFO]   ★ TEST @ threshold 0.5 (KẾT QUẢ CHÍNH THỨC)
+[00:03:46] [INFO]     F1-macro=0.5258 | F1-vuln=0.5047 | Acc=0.5268 | P-macro=0.5570 | R-macro=0.5597
+[00:03:46] [INFO]     Vulnerable: P=0.4030 R=0.6750 | TN=32 FP=40 FN=13 TP=27
+[00:03:46] [INFO]     TEST @ threshold 0.69 (dò trên val — tham khảo)
+[00:03:46] [INFO]     F1-macro=0.5771 | F1-vuln=0.4828 | Acc=0.5982 | P-macro=0.5773 | R-macro=0.5819
+[00:03:46] [INFO]     Vulnerable: P=0.4468 R=0.5250 | TN=46 FP=26 FN=19 TP=21
+[00:03:46] [INFO] Classification report (test, threshold 0.5):
+              precision    recall  f1-score   support
+
+        Safe     0.7111    0.4444    0.5470        72
+  Vulnerable     0.4030    0.6750    0.5047        40
+
+    accuracy                         0.5268       112
+   macro avg     0.5570    0.5597    0.5258       112
+weighted avg     0.6011    0.5268    0.5319       112
+
+[00:03:46] [INFO] Tỉ lệ phát hiện theo SWC trên test (threshold 0.5):
+[00:03:46] [INFO]     SWC-135-Code With No Effects                                 5/11  recall=0.45
+[00:03:46] [INFO]     SWC-104-Unchecked Call Return Value                          5/5   recall=1.00
+[00:03:46] [INFO]     SWC-107-Reentrancy                                           3/4   recall=0.75
+[00:03:46] [INFO]     SWC-100-Function Default Visibility                          3/3   recall=1.00
+[00:03:46] [INFO]     SWC-101-Integer Overflow and Underflow                       2/2   recall=1.00
+[00:03:46] [INFO]     SWC-105-Unprotected Ether Withdrawal                         2/2   recall=1.00
+[00:03:46] [INFO]     SWC-114-Transaction Order Dependence                         2/2   recall=1.00
+[00:03:46] [INFO]     SWC-102-Outdated Compiler Version                            1/1   recall=1.00
+[00:03:46] [INFO]     SWC-103-Floating Pragma                                      1/1   recall=1.00
+[00:03:46] [INFO]     SWC-108-State Variable Default Visibility                    1/1   recall=1.00
+[00:03:46] [INFO]     SWC-110-Assert Violation                                     0/1   recall=0.00
+[00:03:46] [INFO]     SWC-112-Delegatecall to Untrusted Callee                     0/1   recall=0.00
+[00:03:46] [INFO]     SWC-115-Authorization through tx.origin                      0/1   recall=0.00
+[00:03:46] [INFO]     SWC-123-Requirement Violation                                1/1   recall=1.00
+[00:03:46] [INFO]     SWC-124-Write to Arbitrary Storage Location                  0/1   recall=0.00
+[00:03:46] [INFO]     SWC-126-Insufficient Gas Griefing                            0/1   recall=0.00
+[00:03:46] [INFO]     SWC-128-DoS With Block Gas Limit                             1/1   recall=1.00
+[00:03:46] [INFO]     SWC-131-Presence of unused variables                         0/1   recall=0.00
+[00:03:46] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:03:46] [INFO]   ✅ XONG CodeLlama-7B/run_01 — đã ghi test_predictions.csv, val_predictions.csv, metrics.json
+[00:03:46] [INFO]      Bản cũ: test_predictions.OLD_misaligned.csv, metrics.OLD_misaligned.json
+[00:03:46] [INFO] ══════════════════════════════════════════════════════════════════════════════

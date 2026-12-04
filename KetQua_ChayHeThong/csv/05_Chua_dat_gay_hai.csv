@@ -1,0 +1,640 @@
+﻿HÀM CHƯA SỬA ĐƯỢC VÀ HÀM BỊ FIXER LÀM KÉM ĐI
+1. Số lượng sau 2 lần (so với lần 1),,,,,,,,,,,
+Nhóm,Lần 1,% / mẫu,Sau 2 lần,% / mẫu,% / tổng 2.628,Mẫu
+Chưa sửa được (không gây hại),135.0,0.07116499736425935,108.0,0.05693199789140749,0.0410958904109589,1.897 hàm có lỗi thật
+Lần 2 xác định lại là cảnh báo sai,0.0,0.0,8.0,0.004217185028993147,0.0030441400304414,1.897 hàm có lỗi thật
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,18.0,0.009488666315234581,11.0,0.005798629414865577,0.004185692541856925,1.897 hàm có lỗi thật
+Gây hại: sửa một phần nhưng sinh lỗi mới,32.0,0.01686874011597259,23.0,0.0121244069583553,0.008751902587519025,1.897 hàm có lỗi thật
+Gây hại: không sửa được và làm mã kém đi,129.0,0.0680021085925145,92.0,0.04849762783342119,0.0350076103500761,1.897 hàm có lỗi thật
+Tổng hàm có lỗi thật bị kém đi,179.0,0.09435951502372167,126.0,0.06642066420664207,0.04794520547945205,1.897 hàm có lỗi thật
+Cảnh báo sai: fixer làm hỏng mã vốn đúng (chỉ chạy lần 1),45.0,0.06155950752393981,45.0,0.06155950752393981,0.01712328767123288,731 hàm cảnh báo sai
+Tổng số hàm bị fixer làm kém đi,224.0,0.0852359208523592,171.0,0.06506849315068493,0.06506849315068493,Tổng 2.628 hàm
+
+2. Các kiểu lỗi mới thường gặp trong bản sửa kém hơn mã gốc,,,,,,,,,,,
+"• Dùng cú pháp của phiên bản solc mới hơn pragma của contract (call{value:}, try/catch, payable(), revert với custom error), gây lỗi biên dịch."
+"• require(token.transfer(...)) với token không trả về bool, hoặc bọc require quanh hàm không trả giá trị, gây lỗi biên dịch hoặc revert."
+• require(send(...)) trong vòng lặp trả tiền: một người nhận lỗi làm revert cả lô (DoS).
+• Sửa approve bằng điều kiện allowance mới >= allowance cũ: không chống được race condition và không thu hồi được allowance.
+• Thay block.timestamp bằng block.number hoặc tham số do người gọi tự truyền: sai đơn vị thời gian hoặc cho phép người gọi giả thời gian.
+"• Chặn address(0) ở những chỗ address(0) là giá trị hợp lệ (referrer, ETH, hủy approval) làm hỏng chức năng."
+• Đổi thứ tự hoặc bỏ kiểm tra có sẵn trong mã gốc khi sửa reentrancy.
+
+"3. Danh sách 287 hàm (gây hại, chưa sửa được, xác định lại là cảnh báo sai)",,,,,,,,,,,
+Nhóm,STT,Khắc phục,An toàn hơn,Bản được chọn,Contract,Hàm,Lỗ hổng được báo,SWC,Thay đổi chính,Đánh giá của Claude,Rủi ro / lỗi mới
+Gây hại: không sửa được và làm mã kém đi,6.0,Không,Không (kém hơn),Lần 1,EthearnalRepTokenCrowdsale,EthearnalRepTokenCrowdsale.max,SWC-116 Timestamp Dependence,SWC-116,Thêm require(now < saleEndDate) vào hàm max(),"• Cảnh báo gốc là dương tính giả vì max() là hàm tính toán thuần
+• Bản sửa lại đưa thêm phụ thuộc timestamp vào hàm
+• Mọi luồng gọi max() sau khi sale kết thúc sẽ revert, có thể gây DoS",Phá vỡ chức năng sau saleEndDate
+Gây hại: không sửa được và làm mã kém đi,47.0,Không,Không (kém hơn),Lần 1,RichToken,RichToken._payout,STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS,SWC-105",Thêm require(_to != address(0)) trước nhánh xử lý address(0),"• Hàm private dùng _to == address(0) để chuyển tiền cho creator/CEO; bản sửa làm nhánh này không bao giờ chạy
+• Các luồng gọi _payout(address(0)) sẽ revert nên không rút được tiền
+• Các cảnh báo khác (balance equality, unprotected withdrawal) là dương tính giả vì hàm là private",Phá vỡ chức năng rút tiền cho creator
+Gây hại: không sửa được và làm mã kém đi,57.0,Không,Không (kém hơn),Lần 1,EtherNumbers,EtherNumbers._payout,STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS,SWC-105",Thêm require(_to != address(0)) trước nhánh xử lý address(0),"• Hàm private dùng _to == address(0) để chuyển tiền cho creator/CEO; bản sửa làm nhánh này không bao giờ chạy
+• Các luồng gọi _payout(address(0)) sẽ revert nên không rút được tiền
+• Các cảnh báo khác (balance equality, unprotected withdrawal) là dương tính giả vì hàm là private",Phá vỡ chức năng rút tiền cho CEO
+Gây hại: không sửa được và làm mã kém đi,70.0,Không,Không (kém hơn),Lần 1,PornstarToken,PornstarToken._payout,STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS,SWC-105",Thêm require(_to != address(0)) trước nhánh xử lý address(0),"• Hàm private dùng _to == address(0) để chuyển tiền cho creator/CEO; bản sửa làm nhánh này không bao giờ chạy
+• Các luồng gọi _payout(address(0)) sẽ revert nên không rút được tiền
+• Các cảnh báo khác (balance equality, unprotected withdrawal) là dương tính giả vì hàm là private",Phá vỡ chức năng rút tiền cho CEO
+Gây hại: không sửa được và làm mã kém đi,180.0,Không,Không (kém hơn),Lần 1,Finance,Finance._deposit,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_token != address(0)),"• Trong hệ thống này hằng ETH là address(0), nên bản sửa chặn toàn bộ luồng nạp ETH
+• Cảnh báo gốc là dương tính giả vì _token = 0 là hợp lệ",Phá vỡ chức năng nạp ETH
+Gây hại: không sửa được và làm mã kém đi,239.0,Không,Không (kém hơn),Lần 1,F3DPRO,F3DPRO.core,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Thay toàn bộ hàm bằng đoạn code lỗi định dạng,"• Code sửa chứa ký tự \n dạng chuỗi và chèn nội dung hàm khác, không còn là Solidity hợp lệ
+• Reentrancy và timestamp không được xử lý",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,270.0,Không,Không (kém hơn),Lần 1,FreezableToken,FreezableToken.releaseAll,SWC-116 Timestamp Dependence; SWC-NAMING Naming Convention,"SWC-116,SWC-NAMING",Đổi block.timestamp thành block.number,"• release là mốc thời gian (timestamp) nên so sánh với block.number gần như không bao giờ đúng
+• Token đóng băng sẽ không thể giải phóng",Khóa token vĩnh viễn
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,291.0,Có,Không (kém hơn),Lần 1,DividendDistributorv3,DividendDistributorv3.payDividend,SWC-111 Deprecated Solidity Usage,SWC-111,Thay throw bằng revert; gọi loggedTransfer trực tiếp thay vì this.loggedTransfer,"• SWC-111 đã được khắc phục
+• loggedTransfer có modifier protected (thường yêu cầu msg.sender == this); gọi nội bộ sẽ không thỏa điều kiện nên trả cổ tức có thể luôn thất bại",Có thể phá vỡ chức năng trả cổ tức
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,312.0,Có,Không (kém hơn),Lần 1,ChainmonstersMedianizer,ChainmonstersMedianizer.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Thêm kiểm tra địa chỉ 0 nhưng đổi constructor thành ""function constructor""","• Kiểm tra địa chỉ 0 cho medianizer đã được thêm
+• ""function constructor"" biến constructor thành hàm public: bất kỳ ai cũng có thể gọi để chiếm owner và đổi nguồn giá",Lỗ hổng chiếm quyền owner mới
+Gây hại: sửa một phần nhưng sinh lỗi mới,350.0,Một phần,Không (kém hơn),Lần 1,CrowdsaleExt,CrowdsaleExt.updateInheritedEarlyParticipantWhitelist,SWC-113 Dos Gas Limit; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-113",Thay throw bằng require nhưng đảo sai điều kiện,"• SWC-111 đã được khắc phục
+• Điều kiện mới (tokensBought < minCap",
+Gây hại: không sửa được và làm mã kém đi,412.0,Không,Không (kém hơn),Lần 1,VerityEvent,VerityEvent.claimReward,SWC-104 Unchecked Low Level Calls; SWC-105 Access Control; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-104,SWC-105,SWC-FLASHLOAN","Đổi transfer thành call.value, thất bại thì phát event và return","• Phần thưởng đã bị đặt về 0 trước đó, nên khi chuyển thất bại hàm return mà không revert: người dùng mất phần thưởng
+• call.value chuyển toàn bộ gas cho người nhận",Mất phần thưởng khi chuyển thất bại
+Gây hại: không sửa được và làm mã kém đi,413.0,Không,Không (kém hơn),Lần 1,VerityEvent,VerityEvent.recoverLeftovers,SWC-104 Unchecked Low Level Calls; SWC-105 Access Control; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-104,SWC-105,SWC-FLASHLOAN",Đổi tên modifier và dùng call.value cho ETH,"• Đổi tên modifier (onlyAfterLefroversCanBeRecovered sang onlyAfterLefoversCanBeRecovered) sẽ không khớp với khai báo, gây lỗi biên dịch
+• ERC20 transfer vẫn chưa kiểm tra giá trị trả về",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,432.0,Không,Không (kém hơn),Lần 1,Bitcrore,Bitcrore.transfer,SWC-116 Timestamp Dependence,SWC-116,Đổi now thành block.number khi so với releaseTime,"• releaseTime là timestamp nên block.number gần như không bao giờ đạt tới
+• Toàn bộ chức năng transfer bị khóa",Khóa chức năng chuyển token
+Gây hại: không sửa được và làm mã kém đi,433.0,Không,Không (kém hơn),Lần 1,EtherGames,EtherGames._payout,STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS,SWC-105",Thêm require(_to != address(0)) trước nhánh xử lý address(0),"• Hàm private dùng _to == address(0) để chuyển tiền cho creator/CEO; bản sửa làm nhánh này không bao giờ chạy
+• Các luồng gọi _payout(address(0)) sẽ revert nên không rút được tiền
+• Các cảnh báo khác (balance equality, unprotected withdrawal) là dương tính giả vì hàm là private",Phá vỡ chức năng rút tiền cho CEO
+Gây hại: không sửa được và làm mã kém đi,477.0,Không,Không (kém hơn),Lần 1,CTV,CTV.finalize,SWC-116 Timestamp Dependence; SWC-110 Assert Violation,"SWC-110,SWC-116",Thay MAXCAP.Sub(totalSupply) bằng phép trừ thường,"• assert vẫn còn nên SWC-110 chưa sửa
+• Bỏ SafeMath làm mất bảo vệ underflow",
+Gây hại: sửa một phần nhưng sinh lỗi mới,492.0,Một phần,Không (kém hơn),Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.OwnerGetFee,SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"SWC-104,SWC-111",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được",
+Gây hại: sửa một phần nhưng sinh lỗi mới,494.0,Một phần,Không (kém hơn),Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.OwnerCloseContract,SWC-113 DoS with Failed Call; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; SWC-111 Deprecated Solidity Usage; SWC-107 Reentrancy; SWC-104 Unchecked Return Value,"STATIC-DANGEROUS-BALANCE-EQUALITY,SWC-104,SWC-107,SWC-111,SWC-113",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được",
+Gây hại: không sửa được và làm mã kém đi,495.0,Không,Không (kém hơn),Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.GetMyInvestFee,SWC-113 DoS with Failed Call; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; SWC-104 Unchecked Return Value,"STATIC-DANGEROUS-BALANCE-EQUALITY,SWC-104,SWC-113",Dùng call{value:}('') nhưng vẫn giữ throw,"• Trộn cú pháp solc >= 0.6 với throw nên không biên dịch được
+• DoS khi gửi thất bại không được xử lý",Lỗi biên dịch
+Gây hại: sửa một phần nhưng sinh lỗi mới,496.0,Một phần,Không (kém hơn),Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.CancelMyInvest,SWC-113 DoS with Failed Call; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse; SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"STATIC-BOOLEAN-CONSTANT,STATIC-DANGEROUS-BALANCE-EQUALITY,SWC-104,SWC-111,SWC-113",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được",
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,514.0,Có,Không (kém hơn),Lần 1,MultipleArbitrableTransaction,MultipleArbitrableTransaction.executeRuling,SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy,"SWC-104,SWC-107",Bọc các lời gọi send trong require,"• Kết quả send đã được kiểm tra (SWC-104)
+• Nhưng nếu một bên là contract từ chối nhận ETH, phán quyết không thể thực thi và tiền bị khóa (tạo DoS mới)
+• Code gốc cố ý bỏ qua kết quả send để tránh tình huống này",Tạo lỗi DoS khóa tiền tranh chấp
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,567.0,Có,Không (kém hơn),Lần 1,EthealDeposit,EthealDeposit.forwardTransactionInternal,SWC-107 Reentrancy; SWC-113 Dos Gas Limit; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-107,SWC-113",Đánh dấu cleared trước khi gọi sale.call.value,"• Reentrancy đã được chặn theo Checks-Effects-Interactions
+• Nhưng khi lời gọi thất bại hàm chỉ return false mà không revert, giao dịch bị đánh dấu cleared trong khi ETH chưa được chuyển, không thể chuyển lại hay hoàn tiền",ETH bị kẹt khi chuyển thất bại
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,568.0,Có,Không (kém hơn),Lần 1,EthealDeposit,EthealDeposit.refundTransactionInternal,SWC-113 Dos Gas Limit,SWC-113,"Đổi transfer thành send, thất bại thì return false","• Một lần hoàn tiền thất bại không còn làm revert cả lô (giảm DoS)
+• Nhưng cleared đã được đặt true trước đó nên khoản hoàn tiền thất bại bị kẹt vĩnh viễn",ETH bị kẹt khi hoàn tiền thất bại
+Gây hại: không sửa được và làm mã kém đi,596.0,Không,Không (kém hơn),Lần 1,EtherDoge,EtherDoge.airdrop,SWC-113 Dos Gas Limit,SWC-113,Thay chuyển token bằng gửi ETH qua call.value,"• Bản sửa đổi hoàn toàn ngữ nghĩa: airdrop gửi ETH của contract thay vì token
+• Lỗi gửi thất bại bị bỏ qua; DoS vòng lặp không được xử lý đúng","Gửi nhầm ETH, phá vỡ chức năng airdrop"
+Gây hại: sửa một phần nhưng sinh lỗi mới,621.0,Một phần,Không (kém hơn),Lần 1,ERC20,ERC20.approve,SWC-114 Front Running,SWC-114,Revert nếu allowance hiện tại khác 0,"• Ngăn đổi trực tiếp allowance từ N sang M (giảm race condition)
+• Nhưng điều kiện chặn cả việc đặt về 0, người dùng không thể thu hồi hay thay đổi allowance đã cấp",Không thu hồi được allowance
+Gây hại: không sửa được và làm mã kém đi,669.0,Không,Không (kém hơn),Lần 1,SuNFT,SuNFT.approve,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-114 Front Running,"STATIC-MISSING-ZERO-ADDRESS,SWC-114",Thêm require(_approved != address(0)),"• ERC-721 dùng approve(address(0)) để xóa quyền đã cấp; chặn address(0) khiến chủ token không thể thu hồi approval
+• Front-running không được xử lý","Không thể thu hồi approval, vi phạm chuẩn ERC-721"
+Gây hại: không sửa được và làm mã kém đi,672.0,Không,Không (kém hơn),Lần 1,Randao,Randao.returnReward,SWC-104 Unchecked Return Value,SWC-104,Thêm revert() khi send thất bại,"• Code gốc đã xử lý kết quả send bằng cách hoàn trạng thái (không phải lỗi bỏ qua giá trị trả về)
+• revert() làm các dòng hoàn trạng thái phía trên vô nghĩa và khiến toàn bộ giao dịch thất bại khi người nhận từ chối ETH, có thể chặn luồng nhận thưởng","Đổi hành vi, có thể gây DoS"
+Gây hại: không sửa được và làm mã kém đi,674.0,Không,Không (kém hơn),Lần 1,KittyBounties,KittyBounties.fulfillBountyAndClaimFunds,SWC-107 Reentrancy; SWC-101 Arithmetic Overflow/Underflow; SWC-CAST Unsafe Type Casting,"SWC-101,SWC-107,SWC-CAST",Gửi tiền cho bounty.bidder thay vì msg.sender,"• Thứ tự lệnh không đổi, transfer vẫn ở cuối nên reentrancy vốn đã thấp (transfer 2300 gas)
+• Đổi người nhận từ người hoàn thành bounty sang người đặt bounty là sai logic nghiệp vụ: người hoàn thành không nhận được tiền
+• Cú pháp address payable cần solc >= 0.5",Sai người nhận tiền
+Gây hại: sửa một phần nhưng sinh lỗi mới,685.0,Một phần,Không (kém hơn),Lần 1,TokenFallbackCaller,TokenFallbackCaller.callTokenFallbackIfNeeded,SWC-104 Unchecked Low Level Calls; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-104",Kiểm tra kết quả call tokenFallback và revert nếu thất bại,"• Đã kiểm tra giá trị trả về của low-level call
+• Nhưng revert khi người nhận là contract không có tokenFallback sẽ làm mọi chuyển token tới contract thường bị thất bại (thiết kế gốc cố ý bỏ qua)
+• Cú pháp (success, result) với bytes memory cần solc >= 0.5",Có thể chặn chuyển token tới contract không hỗ trợ tokenFallback
+Gây hại: không sửa được và làm mã kém đi,690.0,Không,Không (kém hơn),Lần 1,EternalStorage,EternalStorage.setAddressValue,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(value != address(0)),"• EternalStorage là kho dữ liệu chung, chặn address(0) khiến không thể xóa/đặt lại giá trị địa chỉ về 0
+• Có thể phá các logic dùng 0 làm giá trị mặc định",Không thể reset bản ghi địa chỉ
+Gây hại: không sửa được và làm mã kém đi,694.0,Không,Không (kém hơn),Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Chỉ cho phép allowance mới >= allowance cũ,"• Không chặn front-running: spender vẫn tiêu allowance cũ rồi nhận thêm
+• Người dùng không thể giảm hoặc thu hồi allowance qua approve, vi phạm chuẩn ERC-20",Không thể giảm allowance
+Gây hại: không sửa được và làm mã kém đi,754.0,Không,Không (kém hơn),Lần 1,NamiExchange,NamiExchange.sellNac,SWC-104 Unchecked Return Value; SWC-107 Reentrancy,"SWC-104,SWC-107",Tách send và transferFrom ra trước khi kiểm tra kết quả,"• Code gốc dùng && nên nếu send thất bại sẽ không gọi transferFrom; nay cả hai đều chạy, nên token có thể bị chuyển cho buyer trong khi người bán không nhận được ETH và bid không được cập nhật
+• Reentrancy không được xử lý (send 2300 gas nên rủi ro thấp)",Người bán có thể mất token mà không được trả ETH
+Gây hại: không sửa được và làm mã kém đi,756.0,Không,Không (kém hơn),Lần 1,NamiExchange,NamiExchange.closeAskOrder,SWC-107 Reentrancy,SWC-107,Đặt ask.volume = 0 trước khi transfer,"• Sau khi đặt về 0, transfer gửi 0 token nên người dùng không nhận lại token đặt bán
+• assert(previousBalances < balanceOf) sẽ luôn thất bại nên hàm luôn revert, người dùng không thể đóng lệnh",Khóa token trong lệnh bán
+Gây hại: sửa một phần nhưng sinh lỗi mới,780.0,Một phần,Không (kém hơn),Lần 1,PreICOProxyBuyer,PreICOProxyBuyer.refund,SWC-108 State Variable Default Visibility; SWC-114 Transaction Ordering Dependency; SWC-111 Deprecated Solidity Usage,"SWC-108,SWC-111,SWC-114",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được",
+Gây hại: không sửa được và làm mã kém đi,807.0,Không,Không (kém hơn),Lần 1,Etheroll,Etheroll.__callback,SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"SWC-104,SWC-111",Thêm escape \' sai cú pháp và chèn thêm nhiều hàm trùng lặp vào thân hàm,"• throw và sha3 vẫn giữ nguyên nên SWC-111 không được xử lý
+• Chuỗi \', \' là cú pháp không hợp lệ trong Solidity và các hàm được chèn trùng với hàm đã có",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,810.0,Không,Không (kém hơn),Lần 1,Etheroll,Etheroll.playerRollDice,SWC-111 Deprecated Solidity Usage,SWC-111,"Viết lại hàm, chuỗi oraclize bị hỏng và chèn lồng __callback vào trong","• throw vẫn còn
+• Chuỗi truy vấn bị đổi dấu nháy làm hỏng cú pháp, thân hàm bị cắt và lồng hàm khác vào","Lỗi biên dịch, mất chức năng đặt cược"
+Gây hại: không sửa được và làm mã kém đi,827.0,Không,Không (kém hơn),Lần 1,Xflip,Xflip.__callback,SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"SWC-104,SWC-111",Thêm escape \' sai cú pháp và chèn thêm nhiều hàm trùng lặp,"• throw và sha3 vẫn còn
+• Chuỗi \', \' không hợp lệ và các hàm chèn thêm trùng tên với hàm đã có",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,831.0,Không,Không (kém hơn),Lần 1,Xflip,Xflip.playerRollDice,SWC-111 Deprecated Solidity Usage,SWC-111,"Viết lại hàm, chuỗi oraclize bị hỏng và lồng __callback vào trong","• throw vẫn còn
+• Thân hàm bị phá vỡ, dấu nháy sai và mất phần cuối hàm","Lỗi biên dịch, mất chức năng đặt cược"
+Gây hại: không sửa được và làm mã kém đi,834.0,Không,Không (kém hơn),Lần 1,Bet,Bet.distributeReward,SWC-113 Dos Gas Limit,SWC-113,Giới hạn tối đa 100 lần chuyển mỗi giao dịch,"• Không lưu vị trí để tiếp tục nên người thắng sau vị trí giới hạn sẽ không bao giờ được trả thưởng
+• Một người nhận từ chối ETH vẫn làm revert cả vòng (push payment)",Người thắng có thể mất thưởng
+Gây hại: không sửa được và làm mã kém đi,909.0,Không,Không (kém hơn),Lần 1,KeyHolderLibrary,KeyHolderLibrary.init,SWC-133 Hash Collisions With Multiple Variable Length Arguments,SWC-133,Thêm block.number vào hash tạo key,"• Hash của một tham số abi.encodePacked không có rủi ro va chạm nên cảnh báo là dương tính giả
+• Key không còn bằng keccak256(msg.sender) nên các kiểm tra keyHasPurpose(keccak256(msg.sender)) sẽ thất bại, owner mất quyền quản lý",Mất quyền quản trị ví
+Gây hại: sửa một phần nhưng sinh lỗi mới,947.0,Một phần,Không (kém hơn),Lần 1,SafeERC20,SafeERC20.safeTransfer,STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-UNCHECKED-ERC20,SWC-104,SWC-107,SWC-FLASHLOAN",Thay kiểm tra số dư trước/sau bằng kiểm tra giá trị trả về của transfer,"• Đã kiểm tra giá trị trả về và bỏ so sánh bằng tuyệt đối
+• Thiết kế gốc so sánh số dư để hỗ trợ token không trả về bool (như USDT); bản sửa làm các token này luôn revert
+• Mất kiểm tra token tính phí chuyển (fee-on-transfer)",Mất tương thích với token không chuẩn
+Gây hại: sửa một phần nhưng sinh lỗi mới,948.0,Một phần,Không (kém hơn),Lần 1,SafeERC20,SafeERC20.safeTransferFrom,STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-ARBITRARY-ERC20 Arbitrary Erc20 Transfer From,"STATIC-ARBITRARY-ERC20,STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-UNCHECKED-ERC20,SWC-104",Thêm require(success) cho transferFrom,"• Đã kiểm tra giá trị trả về
+• So sánh số dư bằng tuyệt đối vẫn còn
+• Yêu cầu bool trả về làm token không chuẩn (không trả về giá trị) bị revert",Mất tương thích với token không chuẩn
+Gây hại: không sửa được và làm mã kém đi,1024.0,Không,Không (kém hơn),Lần 1,HODLWallet,HODLWallet.doWithdraw,SWC-107 Reentrancy; SWC-104 Unchecked Low Level Calls; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-107",Đưa lời gọi to.call.value lên trước khi trừ balances,"• Có kiểm tra kết quả call
+• Nhưng chuyển ETH trước khi trừ số dư tạo ra lỗ hổng reentrancy kinh điển: kẻ tấn công gọi lại để rút nhiều lần (code gốc đã đúng thứ tự Checks-Effects-Interactions)",Tạo lỗ hổng reentrancy
+Gây hại: không sửa được và làm mã kém đi,1044.0,Không,Không (kém hơn),Lần 1,Star3Dlong,Star3Dlong.core,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Thay getTimeLeft() bằng now + rndMax_,"• Vẫn dùng timestamp nên không xử lý cảnh báo
+• Thời gian còn lại bị tính sai làm sai công thức tính số key, phá logic game
+• Reentrancy không được xử lý",Sai logic tính key
+Gây hại: không sửa được và làm mã kém đi,1050.0,Không,Không (kém hơn),Lần 1,MANToken,MANToken.mintMAN,SWC-116 Timestamp Dependence,SWC-116,Thay block.timestamp bằng oracle.getTime(),"• Biến oracle không có trong contract nên bản sửa không biên dịch được
+• Phụ thuộc vào oracle bên ngoài còn rủi ro hơn timestamp",Lỗi biên dịch / phụ thuộc oracle
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,1090.0,Có,Không (kém hơn),Lần 1,BackdoorBurner,BackdoorBurner.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng return false,"• Đã bỏ throw
+• Thất bại im lặng: hàm trả false thay vì revert, bên gọi không kiểm tra kết quả có thể tưởng approve đã thành công
+• Race condition của approve không được xử lý",Thất bại im lặng
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,1126.0,Có,Không (kém hơn),Lần 1,GameOfThrones,GameOfThrones.murder,SWC-107 Reentrancy; SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-107,SWC-111",Đặt jesterBank = 0 trước khi gửi và require kết quả send,"• Kết quả send đã được kiểm tra và state cập nhật trước lời gọi ngoài
+• Nhưng require(jester.send) cho phép jester là contract từ chối nhận ETH, khiến không ai có thể thay jester nữa (DoS kiểu King of the Ether)",Tạo DoS: jester cũ có thể khóa hàm
+Gây hại: sửa một phần nhưng sinh lỗi mới,1127.0,Một phần,Không (kém hơn),Lần 1,GameOfThrones,GameOfThrones.usurpation,SWC-107 Reentrancy; SWC-104 Unchecked Return Value; SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-104,SWC-107,SWC-111,SWC-116",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được
+• Thay throw bằng revert()
+• require kết quả gửi cho madKing cũng tạo nguy cơ DoS nếu king từ chối nhận ETH",
+Gây hại: sửa một phần nhưng sinh lỗi mới,1128.0,Một phần,Không (kém hơn),Lần 1,GameOfThrones,GameOfThrones.kingAutomaticCollectFee,SWC-104 Unchecked Return Value,SWC-104,Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được
+• Hàm internal tự động gọi, require kết quả gửi có thể chặn toàn bộ luồng đầu tư nếu người nhận từ chối ETH",
+Gây hại: sửa một phần nhưng sinh lỗi mới,1129.0,Một phần,Không (kém hơn),Lần 1,GameOfThrones,GameOfThrones.godAutomaticCollectFee,SWC-104 Unchecked Return Value,SWC-104,Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được
+• Hàm internal tự động gọi, require kết quả gửi có thể chặn toàn bộ luồng đầu tư nếu người nhận từ chối ETH",
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,1130.0,Có,Không (kém hơn),Lần 1,GameOfThrones,GameOfThrones.jesterAutomaticCollectFee,SWC-104 Unchecked Return Value,SWC-104,require kết quả jester.send,"• Kết quả send đã được kiểm tra
+• Hàm internal được gọi tự động trong luồng đầu tư; jester là contract từ chối ETH sẽ làm mọi giao dịch đầu tư bị revert (DoS)",Tạo DoS
+Gây hại: sửa một phần nhưng sinh lỗi mới,1131.0,Một phần,Không (kém hơn),Lần 1,GameOfThrones,GameOfThrones.protectKingdom,SWC-128 DoS With Block Gas Limit; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls; SWC-105 Access Control; SWC-107 Reentrancy,"SWC-104,SWC-105,SWC-107,SWC-116,SWC-128,SWC-FLASHLOAN",Giới hạn vòng trả tiền theo gasleft() và bỏ qua người chưa đủ điều kiện,"• Giảm nguy cơ hết gas khi trả tiền (DoS gas limit)
+• Nhưng lastCitizenPaid được đặt bằng i kể cả với người bị bỏ qua, nên họ không bao giờ được trả
+• Kết quả send vẫn chưa được kiểm tra",Người tham gia có thể mất tiền
+Gây hại: không sửa được và làm mã kém đi,1167.0,Không,Không (kém hơn),Lần 1,MultiBuyer,MultiBuyer.buyOnApprove,SWC-FLASHLOAN Flash Loan Vulnerability; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls; SWC-113 Dos Gas Limit; SWC-105 Unprotected Ether Withdrawal,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-105,SWC-113,SWC-FLASHLOAN",Tách kết quả call ra biến; khai báo lại biến j và i,"• Code gốc đã require kết quả call nên hành vi kiểm tra không đổi
+• Khai báo lại uint256 j và uint i trong khi hai biến đã được khai báo trước trong hàm gây lỗi biên dịch ""Identifier already declared""",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,1168.0,Không,Không (kém hơn),Lần 1,MultiBuyer,MultiBuyer.buyOnTransfer,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-104 Unchecked Low Level Calls; SWC-113 Dos Gas Limit; SWC-105 Unprotected Ether Withdrawal; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-105,SWC-113,SWC-FLASHLOAN",Tách kết quả call ra biến; khai báo lại biến j và i,"• Code gốc đã require kết quả call
+• Unchecked ERC20 transfer vẫn còn
+• Khai báo lại j và i gây lỗi biên dịch",Lỗi biên dịch
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,1178.0,Có,Không (kém hơn),Lần 1,Grandiose,Grandiose.payout,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-113 Dos Gas Limit; SWC-116 Timestamp Dependence; SWC-NAMING Naming Convention; SWC-104 Unchecked Return Value; SWC-105 Access Control,"SWC-104,SWC-105,SWC-113,SWC-116,SWC-FLASHLOAN,SWC-NAMING",Khi send thất bại thì bật pause và dừng,"• Kết quả send đã được kiểm tra
+• Nhưng một nhà đầu tư là contract từ chối nhận ETH có thể chủ động làm toàn bộ contract bị pause (DoS)",Kẻ xấu có thể pause contract
+Gây hại: sửa một phần nhưng sinh lỗi mới,1222.0,Một phần,Không (kém hơn),Lần 1,ICO,ICO.finished,SWC-105 Unprotected Ether Withdrawal; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-105",Thêm onlyOwner cho finished() và require kết quả transfer token,"• Đã kiểm tra kết quả chuyển token
+• Tiền luôn gửi về creator nên SWC-105 là dương tính giả
+• finished() được gọi nội bộ từ checkIfFundingCompleteOrExpired (ai cũng gọi được), thêm onlyOwner làm việc kết thúc ICO bị revert nếu người gọi không phải owner",Có thể chặn chuyển trạng thái kết thúc ICO
+Gây hại: không sửa được và làm mã kém đi,1226.0,Không,Không (kém hơn),Lần 1,MetaCoinInterface,MetaCoinInterface.approve,SWC-114 Front Running,SWC-114,Thêm thân hàm cho approve trong interface,"• Hàm thuộc interface MetaCoinInterface, thêm thân hàm dùng biến allowed và event không tồn tại gây lỗi biên dịch
+• require(_value >= 0) luôn đúng
+• Race condition của approve không được xử lý",Lỗi biên dịch
+Gây hại: sửa một phần nhưng sinh lỗi mới,1229.0,Một phần,Không (kém hơn),Lần 1,Elcoin,Elcoin.setupTreasury,SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"SWC-104,SWC-111",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được
+• Dùng payable(address(...)) chỉ có từ solc 0.6",
+Gây hại: không sửa được và làm mã kém đi,1252.0,Không,Không (kém hơn),Lần 1,SmartEthRocket,SmartEthRocket.pay,SWC-104 Unchecked Low Level Calls; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-113 Dos Gas Limit,"SWC-104,SWC-113,SWC-FLASHLOAN",Thay send bằng require(transfer(...)),"• transfer không trả về giá trị nên require(transfer()) gây lỗi biên dịch
+• Nếu chạy được thì một người nhận từ chối ETH sẽ chặn toàn bộ hàng đợi trả tiền (DoS)",Lỗi biên dịch / DoS
+Gây hại: không sửa được và làm mã kém đi,1263.0,Không,Không (kém hơn),Lần 1,InternalTxsTest,InternalTxsTest.batch,SWC-113 Dos Gas Limit; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-113",Thay transfer bằng call.value không giới hạn gas và bỏ qua lần gửi thất bại,"• Hàm vẫn không có kiểm soát truy cập, ai cũng có thể rút số dư contract (SWC-105 chưa xử lý)
+• call.value chuyển toàn bộ gas mở ra nguy cơ reentrancy
+• ETH gửi thất bại bị giữ lại im lặng","Mở rộng nguy cơ reentrancy, thất bại im lặng"
+Gây hại: không sửa được và làm mã kém đi,1290.0,Không,Không (kém hơn),Lần 1,CryptoAtomsLogic,CryptoAtomsLogic.rentByAtom,SWC-126 Insufficient Gas Griefing,SWC-126,Đo gasleft() trước/sau và require chênh lệch < 2300,"• Hai lần transfer và lời gọi createCombinedAtom luôn tốn hơn 2300 gas nên điều kiện luôn sai, hàm luôn revert
+• Không xử lý đúng gas griefing",Hàm thuê atom luôn thất bại
+Gây hại: không sửa được và làm mã kém đi,1297.0,Không,Không (kém hơn),Lần 1,Bussiness,Bussiness.removePrice,SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy,"SWC-104,SWC-107",Thay transfer bằng call.value và kiểm tra kết quả,"• call.value chuyển toàn bộ gas trong khi resetPrice chạy sau lời gọi ngoài nên tạo lỗ hổng reentrancy (rút phí nhiều lần); code gốc dùng transfer giới hạn 2300 gas
+• Cú pháp (bool success, ) = ... call.value()() không hợp lệ với solc 0.4",Tạo reentrancy / lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,1314.0,Không,Không (kém hơn),Lần 1,Moloch,Moloch.processProposal,SWC-116 Timestamp Dependence,SWC-116,Thay getCurrentPeriod() bằng block.timestamp,"• So sánh timestamp (giây) với số kỳ (period) làm điều kiện luôn đúng, đề xuất có thể được xử lý ngay khi chưa hết thời gian bỏ phiếu",Phá cơ chế quản trị DAO
+Gây hại: không sửa được và làm mã kém đi,1337.0,Không,Không (kém hơn),Lần 1,Avatarium,Avatarium._payout,STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS,SWC-105",Thêm require(_to != address(0)) và đổi điều kiện thành _to == addressCEO,"• Thiết kế gốc dùng _to = 0 để chuyển cho CEO, nay mọi lời gọi truyền 0 đều revert, phá luồng rút tiền mặc định",Phá chức năng rút tiền
+Gây hại: không sửa được và làm mã kém đi,1350.0,Không,Không (kém hơn),Lần 1,CryptoHill,CryptoHill.checkDate,SWC-116 Timestamp Dependence; SWC-105 Access Control; SWC-104 Unchecked Return Value; SWC-107 Reentrancy,"SWC-104,SWC-105,SWC-107,SWC-116",Thay block.timestamp bằng block.number,"• gameLength tính theo giây (1 weeks) còn startingTime ban đầu là timestamp, đem so với số block làm thời gian game sai lệch hoàn toàn",Phá logic thời gian của game
+Gây hại: không sửa được và làm mã kém đi,1359.0,Không,Không (kém hơn),Lần 1,CrowdsaleExt,CrowdsaleExt.finalize,SWC-107 Reentrancy,SWC-107,Gán kết quả finalizeCrowdsale() vào biến var rồi require,"• finalizeCrowdsale không trả về giá trị nên gây lỗi biên dịch
+• Hàm onlyOwner nên reentrancy là dương tính giả",Lỗi biên dịch
+Gây hại: sửa một phần nhưng sinh lỗi mới,1361.0,Một phần,Không (kém hơn),Lần 1,CrowdsaleExt,CrowdsaleExt.updateInheritedEarlyParticipantWhitelist,SWC-113 Dos Gas Limit; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-113",Thay throw bằng require nhưng đảo sai điều kiện,"• SWC-111 đã được khắc phục
+• Điều kiện mới (tokensBought < minCap",
+Gây hại: không sửa được và làm mã kém đi,1380.0,Không,Không (kém hơn),Lần 1,EusdContract,EusdContract.trade,SWC-107 Reentrancy; SWC-117 Signature Malleability; SWC-111 Deprecated Solidity Usage; SWC-121 Signature Replay,"SWC-107,SWC-111,SWC-117,SWC-121",Thêm logic khớp lệnh một phần dùng hàm min(),"• Không xử lý chữ ký bị biến đổi hay dùng lại (malleability/replay), throw và sha3 vẫn còn
+• Tự động cắt số lượng giao dịch làm đổi ngữ nghĩa lệnh; hàm min có thể chưa tồn tại","Đổi logic khớp lệnh, nguy cơ lỗi biên dịch"
+Gây hại: không sửa được và làm mã kém đi,1407.0,Không,Không (kém hơn),Lần 1,MultiChanger,MultiChanger.bancorSendEthProportion,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-FLASHLOAN",Thêm require(_path.length > 0) và approve vô hạn path[0] cho bancor,"• Không xử lý việc ai cũng gọi được hàm (SWC-105)
+• Cấp quyền approve vô hạn cho địa chỉ bancor do người gọi truyền vào mở thêm rủi ro mất token",Approve vô hạn cho địa chỉ tùy ý
+Gây hại: không sửa được và làm mã kém đi,1429.0,Không,Không (kém hơn),Lần 1,Owned,Owned.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_owner != 0) trước nhánh xử lý _owner == 0,"• Thiết kế gốc dùng _owner = 0 để mặc định owner là msg.sender, nay nhánh đó thành code chết và triển khai với 0 bị revert",Phá hành vi mặc định
+Gây hại: không sửa được và làm mã kém đi,1467.0,Không,Không (kém hơn),Lần 1,LongHuContract,LongHuContract.doCancel,SWC-126 Insufficient Gas Griefing; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-126,SWC-FLASHLOAN",Bỏ payable khỏi tham số to,"• Không xử lý lỗ hổng
+• to.transfer() cần address payable nên code không biên dịch được",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,1468.0,Không,Không (kém hơn),Lần 1,LongHuContract,LongHuContract.doCheckBounds,SWC-126 Insufficient Gas Griefing; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-126,SWC-FLASHLOAN",Bỏ payable khỏi tham số to,"• Giống cặp trên: không xử lý lỗ hổng, transfer trên address thường không biên dịch",Lỗi biên dịch
+Gây hại: sửa một phần nhưng sinh lỗi mới,1469.0,Một phần,Không (kém hơn),Lần 1,Baliv,Baliv.transferToken,SWC-113 Dos Gas Limit; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS,SWC-113,SWC-FLASHLOAN",Kiểm tra kết quả send nhưng chỉ return false,"• Đã kiểm tra giá trị trả về của send
+• Nhưng return false sau khi đã phát event Withdraw và có thể đã trừ số dư, người dùng mất tiền âm thầm; nên revert thay vì return",Mất số dư khi send thất bại
+Gây hại: không sửa được và làm mã kém đi,1488.0,Không,Không (kém hơn),Lần 1,usingOraclize,usingOraclize.ecrecovery,SWC-121 Signature Replay; SWC-117 Signature Malleability,"SWC-117,SWC-121","Thêm tiền tố eth-signed vào hash, thay safer_ecrecover","• Chữ ký malleability chưa được xử lý
+• Thêm tiền tố làm sai hash, phá xác minh proof của Oraclize",Phá chức năng xác minh
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,1525.0,Có,Không (kém hơn),Lần 1,TokenSale,TokenSale.addMeByRC,SWC-115 Tx Origin Authentication,SWC-115,Thay tx.origin bằng msg.sender,"• Đã loại bỏ xác thực bằng tx.origin
+• Nhưng hàm được thiết kế để contract RC tự đăng ký (msg.sender là RC, tx.origin là owner); bản sửa khiến chỉ owner tự đăng ký chính mình, RC không đăng ký được",Phá chức năng đăng ký RC
+Gây hại: không sửa được và làm mã kém đi,1593.0,Không,Không (kém hơn),Lần 1,BAECore,BAECore.payAndWithdraw,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-105 Access Control,"SWC-105,SWC-FLASHLOAN",Đổi số tiền chuyển cho BAEFeeAddress và seller,"• Bản sửa chuyển phần lớn msg.value cho địa chỉ phí rồi chuyển tiếp cho seller vượt số dư, giao dịch sẽ revert hoặc chia sai tiền
+• Không xử lý vấn đề được báo",Sai logic chia tiền
+Gây hại: không sửa được và làm mã kém đi,1652.0,Không,Không (kém hơn),Lần 1,UberDelta,UberDelta.withdrawToken,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_token != address(0)),"• _token == address(0) đại diện cho ETH, bản sửa chặn hoàn toàn rút ETH khỏi sàn",Khóa ETH của người dùng
+Gây hại: không sửa được và làm mã kém đi,1653.0,Không,Không (kém hơn),Lần 1,UberDelta,UberDelta.upgrade,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-101 Access Control,"STATIC-MISSING-ZERO-ADDRESS,SWC-101",Thêm require(_token != address(0)),"• _token == address(0) đại diện cho ETH, bản sửa chặn chuyển số dư ETH sang sàn mới
+• Vấn đề kiểm soát truy cập chưa xử lý",Chặn nâng cấp số dư ETH
+Gây hại: không sửa được và làm mã kém đi,1676.0,Không,Không (kém hơn),Lần 1,knf,knf.RecordTransfer,SWC-116 Timestamp Dependence,SWC-116,Thay thisweek() bằng now,"• thisweek() trả về số tuần, nay lastWeek lưu timestamp nên điều kiện luôn đúng ở mỗi giao dịch mới
+• DropedThisWeek bị reset liên tục, phá giới hạn airdrop theo tuần",Phá giới hạn airdrop
+Gây hại: không sửa được và làm mã kém đi,1785.0,Không,Không (kém hơn),Lần 1,ldoh,ldoh.CashbackCode,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_cashbackcode != address(0)),• Code gốc gán EthereumNodes khi mã không hợp lệ (gồm địa chỉ 0); bản sửa làm người dùng không có mã giới thiệu bị revert,Phá luồng mặc định
+Gây hại: không sửa được và làm mã kém đi,1789.0,Không,Không (kém hơn),Lần 1,XPAAssets,XPAAssets.withdraw,SWC-107 Reentrancy; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-MISSING-ZERO-ADDRESS,SWC-107,SWC-FLASHLOAN",Thêm require(representor_ != address(0)),"• Thiết kế getUser() dùng representor_ = 0 để chỉ msg.sender; bản sửa có thể chặn người dùng tự rút
+• Reentrancy chưa xử lý",Có thể phá luồng rút mặc định
+Gây hại: không sửa được và làm mã kém đi,1792.0,Không,Không (kém hơn),Lần 1,XPAAssets,XPAAssets.repayment,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(representor_ != address(0)),• Thiết kế getUser() dùng representor_ = 0 để chỉ msg.sender; bản sửa có thể chặn người dùng tự trả nợ,Có thể phá luồng mặc định
+Gây hại: không sửa được và làm mã kém đi,1859.0,Không,Không (kém hơn),Lần 1,TokenCreation,TokenCreation.TokenCreation,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_privateCreation != address(0)),• privateCreation = 0 nghĩa là ai cũng mua được (createTokenProxy kiểm tra privateCreation == 0); bản sửa bắt buộc đợt bán riêng,Phá chế độ bán công khai
+Gây hại: không sửa được và làm mã kém đi,1887.0,Không,Không (kém hơn),Lần 1,ONOSale,ONOSale.claimAddress,SWC-116 Timestamp Dependence; SWC-113 Dos Gas Limit,"SWC-113,SWC-116",Thay assert(currRound() > round) bằng require(now > currRound()),"• Điều kiện mới so sánh timestamp với số vòng nên luôn đúng
+• Mất kiểm tra vòng đã kết thúc, người dùng có thể nhận thưởng khi vòng chưa xong và tính sai giá",Cho phép claim sớm sai giá
+Gây hại: không sửa được và làm mã kém đi,1903.0,Không,Không (kém hơn),Lần 1,usingOraclize,usingOraclize.oraclize_newRandomDSQuery,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Block Info Dependence,"SWC-120,SWC-133",Thay đổi hằng số chia trong assembly,"• Code gốc của thư viện Oraclize là đúng, cảnh báo là dương tính giả
+• Đổi hằng số làm mã hóa delay sai, có thể phá truy vấn ngẫu nhiên",Phá truy vấn Oraclize
+Gây hại: không sửa được và làm mã kém đi,1909.0,Không,Không (kém hơn),Lần 1,Transfer,Transfer.Set,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm kiểm tra địa chỉ 0 và thêm delegatecall vào Set,"• Kiểm tra địa chỉ 0 hợp lý
+• Nhưng thêm delegatecall tới DataBase trong hàm cấu hình tạo thêm rủi ro ghi đè storage",Thêm delegatecall mới
+Gây hại: không sửa được và làm mã kém đi,1912.0,Không,Không (kém hơn),Lần 1,ProtectTheCastle,ProtectTheCastle.repairTheCastle,SWC-128 DoS With Block Gas Limit; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls; SWC-105 Access Control; SWC-107 Reentrancy,"SWC-104,SWC-105,SWC-107,SWC-116,SWC-128,SWC-FLASHLOAN",Thêm giới hạn gas cho vòng lặp trả tiền,"• gasUsed = gasleft() luôn lớn hơn 100000 nên vòng lặp dừng sau 1 lượt, làm chậm trả tiền
+• Kết quả send vẫn không kiểm tra; gasleft() cần solc mới",Logic vòng lặp sai
+Gây hại: không sửa được và làm mã kém đi,1956.0,Không,Không (kém hơn),Lần 1,EtherDelta,EtherDelta.order,SWC-133 Hash Collisions With Multiple Variable Length Arguments,SWC-133,Đổi sha256 thành keccak256 khi tính hash lệnh,"• abi.encodePacked với các tham số cố định độ dài không có hash collision, cảnh báo là dương tính giả
+• Hash lệnh không còn khớp với các hàm khác của sàn",Phá khớp lệnh
+Gây hại: không sửa được và làm mã kém đi,1967.0,Không,Không (kém hơn),Lần 1,Partner,Partner.init,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thay điều kiện chỉ khởi tạo một lần bằng kiểm tra địa chỉ 0,"• Mất cơ chế chỉ khởi tạo một lần, bất kỳ ai cũng có thể gọi init lại và đổi người thụ hưởng sang địa chỉ của mình",Lỗ hổng chiếm quyền nghiêm trọng
+Gây hại: không sửa được và làm mã kém đi,1983.0,Không,Không (kém hơn),Lần 1,TheGame,TheGame.contribute_toTheGame,SWC-128 DoS With Block Gas Limit; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls; SWC-105 Access Control; SWC-107 Reentrancy,"SWC-104,SWC-105,SWC-107,SWC-116,SWC-128,SWC-FLASHLOAN",Thay điều kiện trả tiền bằng giới hạn gas,"• Bỏ điều kiện số dư nên trả cho mọi người chơi kể cả khi không đủ tiền
+• send thất bại vẫn tăng lastPlayerPaid, người chơi bị bỏ qua vĩnh viễn",Sai logic trả thưởng
+Gây hại: không sửa được và làm mã kém đi,2004.0,Không,Không (kém hơn),Lần 1,OurBank,OurBank.initOwner,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm kiểm tra 0 và gán thêm Owner1 = owner,"• initOwner không có kiểm soát truy cập, ai cũng gọi được
+• Bản sửa còn cho phép kẻ tấn công đặt cả Owner1, mà Owner1 được quyền payout, làm tăng rủi ro chiếm quyền",Mở rộng lỗ hổng chiếm quyền
+Gây hại: sửa một phần nhưng sinh lỗi mới,2005.0,Một phần,Không (kém hơn),Lần 1,ERC20,ERC20.approve,SWC-114 Front Running,SWC-114,Revert nếu allowance hiện tại khác 0,"• Ngăn đổi trực tiếp allowance từ N sang M (giảm race condition)
+• Nhưng điều kiện chặn cả việc đặt về 0, người dùng không thể thu hồi hay thay đổi allowance đã cấp",Không thu hồi được allowance
+Gây hại: không sửa được và làm mã kém đi,2012.0,Không,Không (kém hơn),Lần 1,BPToken,BPToken.shouldHadBalance,SWC-116 Timestamp Dependence,SWC-116,Thay block.timestamp bằng block.number * perMonthSecond,"• Biểu thức mới không phải thời gian thực, lịch mở khóa token bị sai hoàn toàn (mở sớm hoặc khóa mãi)",Phá lịch khóa token
+Gây hại: không sửa được và làm mã kém đi,2031.0,Không,Không (kém hơn),Lần 1,TokenUnidirectional,TokenUnidirectional.settle,SWC-107 Reentrancy,SWC-107,Xóa channel trước rồi mới chuyển token,"• channel là con trỏ storage nên sau delete, channel.sender bằng 0; token bị chuyển tới địa chỉ 0 hoặc giao dịch revert
+• Code gốc dùng token.transfer có require, rủi ro reentrancy thấp",Mất token khi settle
+Gây hại: sửa một phần nhưng sinh lỗi mới,2034.0,Một phần,Không (kém hơn),Lần 1,Bussiness,Bussiness._withdraw,SWC-FLASHLOAN Flash Loan Vulnerability; STATIC-TYPE-TAUTOLOGY Type Based Tautology; SWC-104 Unchecked Low Level Calls; SWC-105 Access Control,"STATIC-TYPE-TAUTOLOGY,SWC-104,SWC-105,SWC-FLASHLOAN","Đổi >= 0 thành > 0, dùng call.value","• Bỏ được so sánh luôn đúng
+• Nhưng bắt buộc amount và _amountHB > 0 khiến rút chỉ một loại tài sản bị revert; call.value tăng rủi ro reentrancy",Phá rút một loại tài sản
+Gây hại: không sửa được và làm mã kém đi,2036.0,Không,Không (kém hơn),Lần 1,Bussiness,Bussiness.removePrice,SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy,"SWC-104,SWC-107",Thay transfer bằng call.value + require,"• call.value chuyển toàn bộ gas trước khi resetPrice, tạo lỗ hổng reentrancy rút phí nhiều lần
+• Kết quả hbwalletToken.transfer vẫn chưa kiểm tra",Tạo reentrancy mới
+Gây hại: không sửa được và làm mã kém đi,2074.0,Không,Không (kém hơn),Lần 1,usingOraclize,usingOraclize.ecrecovery,SWC-121 Signature Replay; SWC-117 Signature Malleability,"SWC-117,SWC-121",Thêm tiền tố eth-signed và gọi ecrecover trực tiếp,"• Bỏ safer_ecrecover và đổi hash làm sai xác minh proof của Oraclize
+• Replay/malleability chỉ có comment giữ chỗ, chưa xử lý",Phá xác minh proof
+Gây hại: không sửa được và làm mã kém đi,2080.0,Không,Không (kém hơn),Lần 1,Game,Game.sendBonusTokens,SWC-107 Reentrancy; SWC-113 Dos Gas Limit; SWC-126 Insufficient Gas Griefing; SWC-116 Timestamp Dependence; SWC-NAMING Naming Convention,"SWC-107,SWC-113,SWC-116,SWC-126,SWC-NAMING",Gửi kèm ETH khi gọi bonusToken.buyTokens,"• Không xử lý reentrancy/DoS được báo
+• Gửi thêm tokensAmount * 1 ether từ số dư contract cho mỗi người chơi có thể rút cạn ETH hoặc làm giao dịch revert","Thay đổi logic, nguy cơ mất ETH"
+Gây hại: không sửa được và làm mã kém đi,2081.0,Không,Không (kém hơn),Lần 1,usingOraclize,usingOraclize.oraclize_newRandomDSQuery,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Block Info Dependence,"SWC-120,SWC-133",Thay đổi hằng số chia trong assembly,"• Code thư viện Oraclize gốc là đúng, cảnh báo là dương tính giả
+• Đổi hằng số làm mã hóa delay sai",Phá truy vấn Oraclize
+Gây hại: không sửa được và làm mã kém đi,2107.0,Không,Không (kém hơn),Lần 1,Bussiness,Bussiness.cancelBussiness,SWC-113 Dos Gas Limit; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-104 Unchecked Low Level Calls; SWC-105 Access Control,"SWC-104,SWC-105,SWC-113,SWC-FLASHLOAN",Thay transfer bằng call.value + require trong vòng lặp,"• call.value chuyển toàn bộ gas nên mở ra reentrancy
+• Một người nhận từ chối sẽ chặn toàn bộ vòng lặp hoàn phí",Tăng rủi ro reentrancy/DoS
+Gây hại: sửa một phần nhưng sinh lỗi mới,2110.0,Một phần,Không (kém hơn),Lần 1,Bussiness,Bussiness.removePrice,SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy,"SWC-104,SWC-107",Dùng call.value và kiểm tra kết quả transfer token,"• Đã kiểm tra kết quả hbwalletToken.transfer
+• Nhưng call.value chuyển toàn bộ gas trước resetPrice, tạo reentrancy rút phí nhiều lần",Tạo reentrancy mới
+Gây hại: không sửa được và làm mã kém đi,2130.0,Không,Không (kém hơn),Lần 1,Star3Dlong,Star3Dlong.core,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Thay getTimeLeft() bằng now + rndMax_,"• Vẫn dùng timestamp nên không xử lý cảnh báo
+• Thời gian còn lại bị tính sai làm sai công thức tính số key, phá logic game
+• Reentrancy không được xử lý",Sai logic tính key
+Gây hại: không sửa được và làm mã kém đi,2135.0,Không,Không (kém hơn),Lần 1,DELTA_Token,DELTA_Token.approve,SWC-114 Front Running,SWC-114,Chỉ cho approve trong thời gian ICO,"• Không xử lý race condition của approve
+• Sau ICO người dùng không còn approve được, phá chuẩn ERC-20",Phá chức năng approve
+Gây hại: không sửa được và làm mã kém đi,2169.0,Không,Không (kém hơn),Lần 1,Token,Token.Token,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thay mặc định msg.sender bằng require(_tokenHolder != 0x0),"• Code gốc đã xử lý địa chỉ 0 bằng cách dùng msg.sender, cảnh báo là dương tính giả
+• Bản sửa bỏ hành vi mặc định này",Phá hành vi mặc định
+Gây hại: không sửa được và làm mã kém đi,2171.0,Không,Không (kém hơn),Lần 1,CryptoColors,CryptoColors._payout,STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS,SWC-105",Thêm require(_to != address(0)) trước nhánh xử lý address(0),"• Hàm private dùng _to == address(0) để chuyển tiền cho creator/CEO; bản sửa làm nhánh này không bao giờ chạy
+• Các luồng gọi _payout(address(0)) sẽ revert nên không rút được tiền
+• Các cảnh báo khác (balance equality, unprotected withdrawal) là dương tính giả vì hàm là private",Phá vỡ chức năng rút tiền cho CEO
+Gây hại: không sửa được và làm mã kém đi,2173.0,Không,Không (kém hơn),Lần 1,CryptoColors,CryptoColors.purchase,SWC-126 Insufficient Gas Griefing; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-114 Front Running,"STATIC-MISSING-ZERO-ADDRESS,SWC-114,SWC-126",Thêm require(_referrer != 0),"• Mua không có người giới thiệu (_referrer = 0) là trường hợp bình thường, bản sửa làm giao dịch revert
+• Gas griefing/front-running chưa xử lý",Phá chức năng mua không giới thiệu
+Gây hại: không sửa được và làm mã kém đi,2178.0,Không,Không (kém hơn),Lần 1,Crowdsale,Crowdsale.investInternal,SWC-107 Reentrancy; SWC-108 State Variable Default Visibility,"SWC-107,SWC-108",Bỏ require khỏi multisigWallet.send,"• send có giới hạn 2300 gas nên reentrancy là dương tính giả
+• Bỏ require khiến chuyển tiền thất bại bị bỏ qua, nhà đầu tư vẫn nhận token còn tiền kẹt lại",Thất bại chuyển tiền im lặng
+Gây hại: sửa một phần nhưng sinh lỗi mới,2207.0,Một phần,Không (kém hơn),Lần 1,KissBTC,KissBTC.toldYouItWouldWork,SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"SWC-104,SWC-111",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được
+• Đổi modifier onlyowner thành onlyOwner có thể không tồn tại; kết quả send vẫn không kiểm tra",
+Gây hại: không sửa được và làm mã kém đi,2223.0,Không,Không (kém hơn),Lần 1,FreezableToken,FreezableToken.releaseAll,SWC-116 Timestamp Dependence; SWC-NAMING Naming Convention,"SWC-116,SWC-NAMING",Đổi block.timestamp thành block.number,"• release là mốc thời gian (timestamp) nên so sánh với block.number gần như không bao giờ đúng
+• Token đóng băng sẽ không thể giải phóng",Khóa token vĩnh viễn
+Gây hại: không sửa được và làm mã kém đi,2230.0,Không,Không (kém hơn),Lần 1,DSTContract,DSTContract.submitHKGProposal,SWC-107 Reentrancy; SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-107,SWC-111,SWC-116",Thêm transferFrom HKG từ executive và kiểm tra số dư,"• Thêm luồng chuyển token không có trong thiết kế gốc, đề xuất sẽ thất bại nếu executive chưa approve
+• Reentrancy và throw chưa xử lý",Thay đổi logic nghiệp vụ
+Gây hại: sửa hết lỗi ban đầu nhưng sinh lỗi mới,2251.0,Có,Không (kém hơn),Lần 1,BNB,BNB.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng return false,"• Đã bỏ throw
+• Thất bại im lặng: hàm trả false thay vì revert, bên gọi không kiểm tra kết quả có thể tưởng approve đã thành công
+• Race condition của approve không được xử lý",Thất bại im lặng
+Gây hại: không sửa được và làm mã kém đi,2286.0,Không,Không (kém hơn),Lần 1,DCN,DCN.add_exchange,SWC-STORAGE Storage Collision,SWC-STORAGE,Thay đổi cách đóng gói addr vào slot exchange,"• Thiết kế gốc có chủ đích (name ở bit cao, addr ở bit thấp) nên cảnh báo là dương tính giả
+• Bản sửa làm sai bố cục storage, các hàm đọc exchange_0 lấy sai địa chỉ",Phá bố cục storage
+Gây hại: không sửa được và làm mã kém đi,2288.0,Không,Không (kém hơn),Lần 1,DCN,DCN.recover_unsettled_withdraws,SWC-STORAGE Storage Collision,SWC-STORAGE,Đổi hằng số giải mã asset_id,"• Code gốc giải mã đúng, cảnh báo là dương tính giả
+• Hằng số mới lấy sai vị trí bit, asset_id bị giải mã sai",Phá giải mã dữ liệu
+Gây hại: không sửa được và làm mã kém đi,2289.0,Không,Không (kém hơn),Lần 1,DCN,DCN.exchange_apply_settlement_groups,SWC-STORAGE Storage Collision,SWC-STORAGE,Viết lại toàn bộ hàm thành một chuỗi có ký tự \n,"• Mã mới chứa chuỗi ký tự \n trực tiếp nên không biên dịch được
+• Không xử lý vấn đề được báo",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,2342.0,Không,Không (kém hơn),Lần 1,BlockWar,BlockWar.trigger_game_end,SWC-116 Timestamp Dependence; SWC-105 Unprotected Ether Withdrawal; SWC-126 Insufficient Gas Griefing,"SWC-105,SWC-116,SWC-126",Đổi rightBlockNumber thành block.number,"• Thay đổi logic game, phá vỡ cơ chế xác định block kết quả
+• Lỗ hổng ngẫu nhiên từ block vẫn còn",Phá chức năng
+Gây hại: không sửa được và làm mã kém đi,2374.0,Không,Không (kém hơn),Lần 1,TemplateCrowdsale,TemplateCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,Luôn dùng now thay vì START_TIME,"• Bỏ qua START_TIME khiến đợt bán bắt đầu sớm hơn dự kiến
+• Phụ thuộc timestamp không giảm",Phá logic thời gian bán
+Gây hại: sửa một phần nhưng sinh lỗi mới,2419.0,Một phần,Không (kém hơn),Lần 1,HackerGold,HackerGold.createHKG,SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-104,SWC-111,SWC-116,SWC-FLASHLOAN",Dùng cú pháp call{value: ...}('') / payable(...) của solc >= 0.6,"• Thay throw/send theo hướng đúng về ý tưởng
+• Nhưng cú pháp call{value:}/payable() không tồn tại trong phiên bản solc cũ mà contract dùng, nên code không biên dịch được
+• Kết quả send vốn đã được kiểm tra bằng if(!send) throw
+• Chuỗi lý do trong require và call{value:} cần solc mới hơn, đồng thời call.value mở thêm khả năng reentrancy",
+Gây hại: không sửa được và làm mã kém đi,2423.0,Không,Không (kém hơn),Lần 1,MultiSend,MultiSend.multiSendEth,SWC-113 Dos Gas Limit; STATIC-MSG-VALUE-LOOP Msg Value In Loop; SWC-105 Unprotected Ether Withdrawal,"STATIC-MSG-VALUE-LOOP,SWC-105,SWC-113",Đổi transfer thành call.value + revert,"• Vẫn revert khi một địa chỉ từ chối nhận nên DoS không đổi
+• call.value chuyển toàn bộ gas cho người nhận, mở thêm khả năng reentrancy
+• msg.value trong vòng lặp và rút this.balance vẫn giữ nguyên",Tăng rủi ro reentrancy
+Gây hại: không sửa được và làm mã kém đi,2424.0,Không,Không (kém hơn),Lần 1,MultiSend,MultiSend.multiSend,SWC-113 Dos Gas Limit,SWC-113,Đổi require thành break khi transferFrom thất bại,"• Thất bại không còn revert mà dừng im lặng, phần còn lại không được gửi và người gọi không biết
+• Vòng lặp không giới hạn (SWC-113) vẫn còn",Phân phối dở dang không báo lỗi
+Gây hại: không sửa được và làm mã kém đi,2438.0,Không,Không (kém hơn),Lần 1,ldoh,ldoh.UpdateUserData1,SWC-107 Reentrancy; SWC-135 Tautological Comparison; SWC-116 Timestamp Dependence,"SWC-107,SWC-116,SWC-135",Bỏ SafeMath (sub/mul/div) chuyển sang phép tính thường,"• Mất bảo vệ tràn số: now - s.lasttime và s.amountbalance - realAmount có thể underflow (solc < 0.8)
+• Gộp phép nhân trước khi chia làm tăng nguy cơ tràn
+• Reentrancy và timestamp không được xử lý",Mất kiểm tra tràn số
+Gây hại: không sửa được và làm mã kém đi,2451.0,Không,Không (kém hơn),Lần 1,Fishbank,Fishbank._resolveAquarium,SWC-107 Reentrancy; SWC-113 Dos Gas Limit; SWC-136 Unencrypted Private Data On-Chain; SWC-116 Timestamp Dependence; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-107,SWC-113,SWC-116,SWC-136",Chuyển delete pendingFishing lên trước transfer,"• tempAttempt là con trỏ storage nên sau khi delete thì tempAttempt.feePaid = 0 và fisher = 0
+• beneficiary nhận 0 ETH, phí bị kẹt trong contract và event ghi sai fisher
+• Hàm internal và transfer chỉ có 2300 gas nên reentrancy thực tế vốn thấp","Mất phí, sai event"
+Gây hại: sửa một phần nhưng sinh lỗi mới,2463.0,Một phần,Không (kém hơn),Lần 1,TransferBase,TransferBase.transferEthers,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-MISSING-ZERO-ADDRESS,SWC-FLASHLOAN","Thêm require(destination != 0), bỏ payable","• Đã thêm kiểm tra địa chỉ 0
+• Bỏ payable khiến destination.transfer không biên dịch được với solc >= 0.5
+• Cảnh báo flash loan là dương tính giả",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,2501.0,Không,Không (kém hơn),Lần 1,ToyTransfers,ToyTransfers.approve,SWC-114 Front Running; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-114",Cấm approve cho address(0),"• Với ERC721, approve(address(0)) là cách chuẩn để hủy quyền đã cấp nên bản sửa chặn chức năng này
+• Cảnh báo front-running cho approve ERC721 là dương tính giả",Không hủy được approval
+Gây hại: không sửa được và làm mã kém đi,2524.0,Không,Không (kém hơn),Lần 1,Zlots,Zlots._finishSpin,SWC-REDUNDANT Redundant Code; SWC-CAST Unsafe Type Casting; SWC-107 Reentrancy,"SWC-107,SWC-CAST,SWC-REDUNDANT",Viết lại toàn bộ hàm,"• Thân hàm mới chứa ký tự \n dạng chữ trong một dòng và bị gộp với các hàm khác nên không biên dịch được
+• Reentrancy và ép kiểu không an toàn không được xử lý",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,2554.0,Không,Không (kém hơn),Lần 1,MoneyMoneyBank,MoneyMoneyBank.Withdraw,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-105 Access Control,"SWC-105,SWC-FLASHLOAN",Gán kết quả transfer vào biến bool,"• transfer không trả về giá trị nên code không biên dịch được
+• Hàm đã có onlyCFO nên cảnh báo access control là dương tính giả",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,2565.0,Không,Không (kém hơn),Lần 1,ProtectTheCastle,ProtectTheCastle.repairTheCastle,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-113 Dos Gas Limit; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls; SWC-105 Access Control; SWC-107 Reentrancy; SWC-128 DoS With Block Gas Limit,"SWC-104,SWC-105,SWC-107,SWC-113,SWC-116,SWC-128,SWC-FLASHLOAN",Giới hạn vòng lặp bằng biến đếm gas,"• Biến gasused viết sai chính tả nên không biên dịch được
+• Khi điều kiện không thỏa, vòng lặp chỉ tăng bộ đếm mà không thoát sớm
+• send không kiểm tra kết quả, reentrancy và các lỗi khác vẫn còn",Lỗi biên dịch
+Gây hại: không sửa được và làm mã kém đi,2626.0,Không,Không (kém hơn),Lần 1,PLCRVoting,PLCRVoting.commitVote,SWC-136 Unencrypted Private Data On-Chain,SWC-136,Băm lại _secretHash trước khi lưu,"• _secretHash vốn đã là hash nên cảnh báo dữ liệu không mã hóa là dương tính giả
+• Lưu keccak256(_secretHash) làm bước reveal so sánh sai và mọi phiếu reveal đều thất bại",Phá chức năng reveal
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,61.0,Không áp dụng,Không (kém hơn),Lần 1,StateMachine,StateMachine.goToNextState,SWC-107 Reentrancy,SWC-107,Chuyển callback nội bộ thành address.call(),"• Callback là con trỏ hàm internal, không có lời gọi ngoài nên reentrancy là dương tính giả
+• Ép kiểu hàm internal sang address và gọi .call() là sai về ngữ nghĩa, phá vỡ cơ chế chuyển trạng thái",Gần như chắc chắn lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,176.0,Không áp dụng,Không (kém hơn),Lần 1,Finance,Finance._unsafeMakePaymentTransaction,SWC-113 Dos Gas Limit,SWC-113,Bọc vault.transfer trong require,"• Cảnh báo DoS gas limit là dương tính giả
+• Vault.transfer không trả về giá trị nên bọc trong require sẽ không biên dịch được",Lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,193.0,Không áp dụng,Không (kém hơn),Lần 1,TimedCrowdsale,TimedCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor"" và block.timestamp thành now","• Timestamp ở constructor là dương tính giả
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để đặt lại thời gian mở/đóng sale (hoặc lỗi biên dịch với solc mới)",Lỗ hổng kiểm soát truy cập mới hoặc lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,194.0,Không áp dụng,Không (kém hơn),Lần 1,TemplateCrowdsale,TemplateCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,Thay START_TIME > now ? START_TIME : now bằng now,"• Timestamp ở constructor là chấp nhận được
+• Bản sửa bỏ qua thời điểm mở bán đã định (START_TIME), sale mở ngay khi deploy",Thay đổi logic nghiệp vụ
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,316.0,Không áp dụng,Không (kém hơn),Lần 1,CToken,CToken.repayBorrowFresh,SWC-107 Reentrancy,SWC-107,Thêm modifier nonReentrant cho hàm internal,"• Hàm public bao ngoài (repayBorrow) vốn đã có nonReentrant nên cảnh báo là dương tính giả
+• Thêm nonReentrant lần nữa ở hàm internal sẽ làm mọi lời gọi repay bị revert do khóa đã được giữ",Phá vỡ chức năng trả nợ
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,374.0,Không áp dụng,Không (kém hơn),Lần 1,NFTsCrowdsaleBase,NFTsCrowdsaleBase._escrow,SWC-113 Dos Gas Limit,SWC-113,Bọc ERC721 transferFrom trong require,"• ERC721 transferFrom không trả về giá trị nên bản sửa không biên dịch được
+• Cảnh báo DoS là dương tính giả",Lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,388.0,Không áp dụng,Không (kém hơn),Lần 1,usingOraclize,usingOraclize.oraclize_newRandomDSQuery,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Block Info Dependence,"SWC-120,SWC-133",Sửa các hằng số trong assembly mã hóa delay,"• Cảnh báo hash collision và block info là dương tính giả với thư viện Oraclize
+• Bản sửa thay đổi hằng số chia, làm sai cách mã hóa delay gửi tới Oraclize",Phá vỡ truy vấn random của Oraclize
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,429.0,Không áp dụng,Không (kém hơn),Lần 1,TemplateCrowdsale,TemplateCrowdsale.TemplateCrowdsale,SWC-116 Timestamp Dependence,SWC-116,Thay START_TIME > now ? START_TIME : now bằng now,"• Timestamp ở constructor là chấp nhận được
+• Bản sửa bỏ qua thời điểm mở bán đã định, sale mở ngay khi deploy",Thay đổi logic nghiệp vụ
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,478.0,Không áp dụng,Không (kém hơn),Lần 1,CTV,CTV.transfer,SWC-114 Transaction Ordering Dependency,SWC-114,Đổi Sub/Add thành sub/add,"• TOD là dương tính giả với transfer
+• Thư viện của contract dùng tên Sub/Add viết hoa nên sub/add không tồn tại, gây lỗi biên dịch",Lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,479.0,Không áp dụng,Không (kém hơn),Lần 1,CTV,CTV.transfer#2,SWC-114 Transaction Ordering Dependency,SWC-114,Đổi Sub/Add thành sub/add,"• TOD là dương tính giả với transfer
+• Thư viện của contract dùng tên Sub/Add viết hoa nên sub/add không tồn tại, gây lỗi biên dịch",Lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,522.0,Không áp dụng,Không (kém hơn),Lần 1,ICO,ICO.checkIfFundingCompleteOrExpired,SWC-116 Timestamp Dependence,SWC-116,Đổi now > ICOdeadline thành block.number > ICOdeadlineBlock,"• Timestamp cho hạn ICO là chấp nhận được
+• Biến ICOdeadlineBlock không tồn tại trong contract nên code không biên dịch (hoặc sai logic nếu tồn tại)",Lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,531.0,Không áp dụng,Không (kém hơn),Lần 1,PostboyTokenMiddleware,PostboyTokenMiddleware.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,539.0,Không áp dụng,Không (kém hơn),Lần 1,VideoPoker,VideoPoker._draw,SWC-101 Arithmetic Overflow/Underflow; SWC-116 Timestamp Dependence; SWC-120 Block Info Dependence,"SWC-101,SWC-116,SWC-120",Thay getHand(...) bằng hash % 256,"• Cảnh báo tràn số là dương tính giả
+• Bản sửa bỏ hàm getHand, làm sai cách sinh bài, phá vỡ logic trò chơi",Phá vỡ logic trò chơi
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,570.0,Không áp dụng,Không (kém hơn),Lần 1,TimedCrowdsale,TimedCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,581.0,Không áp dụng,Không (kém hơn),Lần 1,usingOraclize,usingOraclize.oraclize_newRandomDSQuery,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Block Info Dependence,"SWC-120,SWC-133",Sửa các hằng số trong assembly mã hóa delay,"• Cảnh báo hash collision và block info là dương tính giả với thư viện Oraclize
+• Bản sửa thay đổi hằng số chia, làm sai cách mã hóa delay gửi tới Oraclize",Phá vỡ truy vấn random của Oraclize
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,584.0,Không áp dụng,Không (kém hơn),Lần 1,BdpOwnershipStorage,BdpOwnershipStorage.setTokenApproval,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_to != address(0)) khi đặt approval,"• Đặt approval về address(0) là cách chuẩn để xóa quyền đã cấp khi chuyển token
+• Bản sửa chặn việc xóa approval, người được approve cũ có thể vẫn giữ quyền",Không xóa được approval cũ
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,606.0,Không áp dụng,Không (kém hơn),Lần 1,BdpOwnershipStorage,BdpOwnershipStorage.setTokenApproval,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_to != address(0)) khi đặt approval,"• Đặt approval về address(0) là cách chuẩn để xóa quyền đã cấp khi chuyển token
+• Bản sửa chặn việc xóa approval, người được approve cũ có thể vẫn giữ quyền",Không xóa được approval cũ
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,659.0,Không áp dụng,Không (kém hơn),Lần 1,RigIdle,RigIdle.BuyTroop,SWC-116 Timestamp Dependence,SWC-116,Hoàn lại ETH thừa sau khi mua,"• Hàm không liên quan đến timestamp nên cảnh báo là dương tính giả
+• BuyHandler đã ghi nhận toàn bộ msg.value vào quỹ thưởng, hoàn lại phần thừa sau đó làm quỹ bị ghi nhận dư, có thể dẫn tới thiếu tiền khi trả thưởng",Lệch sổ sách quỹ
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,660.0,Không áp dụng,Không (kém hơn),Lần 1,RigIdle,RigIdle.UpgradeRigETH,SWC-116 Timestamp Dependence,SWC-116,Hoàn lại ETH thừa sau khi nâng cấp,"• Hàm không liên quan đến timestamp nên cảnh báo là dương tính giả
+• BuyHandler đã ghi nhận toàn bộ msg.value vào quỹ, hoàn lại phần thừa làm sổ sách quỹ bị lệch",Lệch sổ sách quỹ
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,772.0,Không áp dụng,Không (kém hơn),Lần 1,TwelveHourAuction,TwelveHourAuction.constructor,SWC-126 Insufficient Gas Griefing,SWC-126,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,901.0,Không áp dụng,Không (kém hơn),Lần 1,TimedCrowdsale,TimedCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor"" và block.timestamp thành now","• Timestamp ở constructor là dương tính giả
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để đặt lại thời gian mở/đóng sale (hoặc lỗi biên dịch với solc mới)",Lỗ hổng kiểm soát truy cập mới hoặc lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,906.0,Không áp dụng,Không (kém hơn),Lần 1,OpiriaCrowdsale,OpiriaCrowdsale.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)
+• Kiểm tra địa chỉ 0 được thêm vào nhưng nằm trong hàm không còn là constructor",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,908.0,Không áp dụng,Không (kém hơn),Lần 1,WhooseWallet,WhooseWallet.constructor,SWC-133 Hash Collisions With Multiple Variable Length Arguments,SWC-133,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,949.0,Không áp dụng,Không (kém hơn),Lần 1,LANDAuction,LANDAuction.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,992.0,Không áp dụng,Không (kém hơn),Lần 1,TimedCrowdsale,TimedCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)
+• Thay block.timestamp bằng block.number * 15 làm sai đơn vị thời gian",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1047.0,Không áp dụng,Không (kém hơn),Lần 1,Crowdsale,Crowdsale.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1070.0,Không áp dụng,Không (kém hơn),Lần 1,StateMachine,StateMachine.goToNextState,SWC-107 Reentrancy,SWC-107,Chuyển callback nội bộ thành address.call(),"• Callback là con trỏ hàm internal, không có lời gọi ngoài nên reentrancy là dương tính giả
+• Ép kiểu hàm internal sang address và gọi .call() là sai về ngữ nghĩa, phá vỡ cơ chế chuyển trạng thái",Gần như chắc chắn lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1072.0,Không áp dụng,Không (kém hơn),Lần 1,Sale,Sale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1111.0,Không áp dụng,Không (kém hơn),Lần 1,OwnableProxy,OwnableProxy.constructor,SWC-110 Assert Violation,SWC-110,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1116.0,Không áp dụng,Không (kém hơn),Lần 1,TimedCrowdsale,TimedCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor"" và block.timestamp thành now","• Timestamp ở constructor là dương tính giả
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để đặt lại thời gian mở/đóng sale (hoặc lỗi biên dịch với solc mới)",Lỗ hổng kiểm soát truy cập mới hoặc lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1148.0,Không áp dụng,Không (kém hơn),Lần 1,RYCToken,RYCToken.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1282.0,Không áp dụng,Không (kém hơn),Lần 1,EIP712,EIP712.constructor,SWC-133 Hash Collisions With Multiple Variable Length Arguments,SWC-133,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1340.0,Không áp dụng,Không (kém hơn),Lần 1,CarToken,CarToken.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1396.0,Không áp dụng,Không (kém hơn),Lần 1,PiperToken,PiperToken.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1569.0,Không áp dụng,Không (kém hơn),Lần 1,LANDAuction,LANDAuction.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1664.0,Không áp dụng,Không (kém hơn),Lần 1,InfoBurnableToken,InfoBurnableToken.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)
+• Code gốc đã có kiểm tra địa chỉ 0",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1719.0,Không áp dụng,Không (kém hơn),Lần 1,TimedCrowdsale,TimedCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor"" và block.timestamp thành now","• Timestamp ở constructor là dương tính giả
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để đặt lại thời gian mở/đóng sale (hoặc lỗi biên dịch với solc mới)",Lỗ hổng kiểm soát truy cập mới hoặc lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1867.0,Không áp dụng,Không (kém hơn),Lần 1,EthSwap,EthSwap.withdrawBrokerFees,SWC-105 Unprotected Ether Withdrawal,SWC-105,Thêm onlyOwner,"• BaseSwap.withdrawBrokerFees trừ phí từ số dư của chính người gọi nên cảnh báo rút ETH không bảo vệ là dương tính giả
+• Bản sửa khiến broker không còn tự rút phí của mình",Phá chức năng rút phí của broker
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,1884.0,Không áp dụng,Không (kém hơn),Lần 1,ONOSale,ONOSale.constructor,SWC-110 Assert Violation,SWC-110,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,2026.0,Không áp dụng,Không (kém hơn),Lần 1,CQSToken,CQSToken.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,2053.0,Không áp dụng,Không (kém hơn),Lần 1,Crowdsale,Crowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,2279.0,Không áp dụng,Không (kém hơn),Lần 1,TimeBankToken,TimeBankToken.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)
+• Kiểm tra địa chỉ 0 trùng với checkAddress đã có",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,2329.0,Không áp dụng,Không (kém hơn),Lần 1,CFTToken,CFTToken.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,"Đổi constructor thành ""function constructor""","• Cảnh báo gốc (timestamp/địa chỉ 0 trong constructor) là dương tính giả hoặc rủi ro thấp
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để ghi đè cấu hình (hoặc lỗi biên dịch với solc mới)",
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,2371.0,Không áp dụng,Không (kém hơn),Lần 1,TimedCrowdsale,TimedCrowdsale.constructor,SWC-116 Timestamp Dependence,SWC-116,"Đổi constructor thành ""function constructor"" và block.timestamp thành now","• Timestamp ở constructor là dương tính giả
+• ""function constructor"" biến constructor thành hàm public ai cũng gọi được để đặt lại thời gian mở/đóng sale (hoặc lỗi biên dịch với solc mới)",Lỗ hổng kiểm soát truy cập mới hoặc lỗi biên dịch
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,2478.0,Không áp dụng,Không (kém hơn),Lần 1,TokenPrueba1,TokenPrueba1.constructor,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Bắt buộc centralMinter khác 0,"• Code gốc đã xử lý centralMinter = 0 (giữ owner là người tạo) nên cảnh báo là dương tính giả
+• Bản sửa bỏ đi trường hợp mặc định hợp lệ này",Thay đổi hành vi khởi tạo
+Chưa sửa được (không gây hại),13.0,Không,Không đổi,Lần 1,TecoBuyBack,TecoBuyBack.payOrder,SWC-104 Unchecked Low Level Calls; SWC-105 Access Control; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-104,SWC-105,SWC-FLASHLOAN",Đổi transfer thành send + require,"• transfer vốn đã revert khi thất bại nên cảnh báo SWC-104 về chuyển ETH là dương tính giả; send + require tương đương
+• Lời gọi tecoToken.transferFrom không kiểm tra giá trị trả về mới là chỗ cần sửa nhưng vẫn giữ nguyên
+• Access control đã có onlyOwner",
+Chưa sửa được (không gây hại),14.0,Không,Không đổi,Lần 1,Snow,Snow.purchaseTokens,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS",Thêm require(msg.sender != 0); bỏ từ khóa emit,"• msg.sender không bao giờ là address(0) nên kiểm tra thêm không có tác dụng
+• Lỗi so sánh với hằng boolean (== false/== true) vẫn giữ nguyên",Bỏ emit có thể gây cảnh báo/lỗi biên dịch với solc mới
+Chưa sửa được (không gây hại),29.0,Không,Không đổi,Lần 1,PIPOT,PIPOT.pickTheWinner,SWC-113 Dos Gas Limit,SWC-113,Thêm payable() khi transfer,"• payable() không thay đổi hành vi, vòng lặp transfer cho mọi người thắng vẫn có thể bị DoS (một địa chỉ từ chối nhận là cả hàm revert)
+• Phép chia cho length trước khi kiểm tra length > 0 vẫn còn","Cú pháp payable(x) cần solc >= 0.6, có thể lỗi biên dịch"
+Chưa sửa được (không gây hại),63.0,Không,Không đổi,Lần 1,Sale,Sale.contribute,SWC-116 Timestamp Dependence; SWC-133 Hash Collisions With Multiple Variable Length Arguments,"SWC-116,SWC-133",Đổi now thành block.timestamp,"• Timestamp kiểm tra hạn payload là chấp nhận được
+• Cảnh báo SWC-133 (hash collision với nhiều tham số độ dài thay đổi) không được xử lý",
+Chưa sửa được (không gây hại),114.0,Không,Không đổi,Lần 1,HappyNewYearToken,HappyNewYearToken.getTokens,SWC-116 Timestamp Dependence; SWC-108 State Variable Default Visibility; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,SWC-108,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là một nên không thay đổi gì
+• So sánh hằng boolean và visibility mặc định (SWC-108) vẫn giữ nguyên",
+Chưa sửa được (không gây hại),145.0,Không,Không đổi,Lần 2,Vesting,Vesting.withdrawVestedTokens,SWC-116 Timestamp Dependence,SWC-116,Đổi now thành block.timestamp,"• now và block.timestamp là một
+• Không còn khóa token sau endTimestamp như lần 1",
+Chưa sửa được (không gây hại),156.0,Không,Không đổi,Lần 1,Vitaluck,Vitaluck.Play,SWC-116 Timestamp Dependence; SWC-101 Integer Overflow Underflow; SWC-CAST Unsafe Type Casting; SWC-126 Insufficient Gas Griefing,"SWC-101,SWC-116,SWC-126,SWC-CAST",Thay now bằng blockhash(block.number - 1) trong công thức ngẫu nhiên,"• blockhash của block trước vẫn công khai và dự đoán được nên số ngẫu nhiên vẫn không an toàn
+• Các cảnh báo tràn số và ép kiểu không được xử lý",
+Chưa sửa được (không gây hại),211.0,Không,Không đổi,Lần 1,HeroAuction,HeroAuction.orderOnSaleAuction,SWC-107 Reentrancy,SWC-107,"Gộp code thành một dòng, tách biến success","• Thứ tự lời gọi ngoài saleAuction.order trước cập nhật số dư vẫn giữ nguyên nên reentrancy chưa được xử lý
+• Chỉ định dạng lại code",
+Chưa sửa được (không gây hại),240.0,Không,Không đổi,Lần 1,F3DPRO,F3DPRO.reLoadCore,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là một nên không thay đổi
+• Cảnh báo reentrancy không được xử lý",
+Chưa sửa được (không gây hại),247.0,Không,Không đổi,Lần 1,BWService,BWService.random,SWC-120 Block Info Dependence; SWC-116 Timestamp Dependence,"SWC-116,SWC-120",Dùng blockhash(block.number - 1) thay cho blockhash(block.number),"• blockhash(block.number) luôn bằng 0 nên bản sửa có thêm biến động, nhưng blockhash block trước và now vẫn công khai, miner/người gọi vẫn dự đoán được
+• Tính ngẫu nhiên vẫn không an toàn (SWC-120, SWC-116)",
+Chưa sửa được (không gây hại),262.0,Không,Không đổi,Lần 1,distribution,distribution.distribute,SWC-113 Dos Gas Limit; SWC-105 Access Control; SWC-104 Unchecked Return Value; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-104,SWC-105,SWC-113,SWC-FLASHLOAN",Đổi điều kiện vòng lặp <= thành <,"• Chỉ sửa lỗi lệch một vòng lặp, không xử lý DoS
+• Kết quả send trong vòng lặp vẫn không được kiểm tra (SWC-104)",
+Chưa sửa được (không gây hại),384.0,Không,Không đổi,Lần 1,MultiChanger,MultiChanger.bancorSendEthProportion,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-FLASHLOAN",Thêm require(_mul > 0 && _div > 0),"• SafeMath.div đã chặn chia cho 0 nên kiểm tra thêm là thừa
+• Vấn đề kiểm soát truy cập (ai cũng gửi được ETH của contract) chưa được xử lý",
+Chưa sửa được (không gây hại),385.0,Không,Không đổi,Lần 1,MultiChanger,MultiChanger.kyberSendEthProportion,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-FLASHLOAN",Thêm require(_div != 0),"• SafeMath.div đã chặn chia cho 0 nên kiểm tra thêm là thừa
+• Vấn đề kiểm soát truy cập chưa được xử lý",
+Chưa sửa được (không gây hại),401.0,Không,Không đổi,Lần 1,ldoh,ldoh.RetireHodl,SWC-107 Reentrancy; SWC-135 Tautological Comparison; SWC-116 Timestamp Dependence,"SWC-107,SWC-116,SWC-135","Viết lại bằng toán tử ba ngôi, định dạng lại","• PayToken (lời gọi ngoài) vẫn chạy trước khi cập nhật amountbalance nên reentrancy chưa được xử lý
+• Bản sửa sửa lỗi phạm vi biến khai báo trong if/else nhưng không thay đổi an toàn",
+Chưa sửa được (không gây hại),415.0,Không,Không đổi,Lần 1,Crowdsale,Crowdsale.buyTokens,SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là một nên không thay đổi
+• SWC-104 không được xử lý",
+Chưa sửa được (không gây hại),436.0,Không,Không đổi,Lần 1,VotingChallenge,VotingChallenge.sendReward,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal; SWC-107 Reentrancy,"STATIC-MISSING-ZERO-ADDRESS,SWC-105,SWC-107",Thêm require(to != address(0)),"• address(0) không có phiếu bầu nên không nhận được thưởng, kiểm tra thêm là thừa
+• Reentrancy trong việc gửi thưởng không được xử lý",
+Chưa sửa được (không gây hại),452.0,Không,Không đổi,Lần 1,MonarchyController,MonarchyController.refreshGames,SWC-107 Reentrancy; SWC-113 Dos Gas Limit; SWC-108 State Variable Default Visibility,"SWC-107,SWC-108,SWC-113",Thay numDefinedGames bằng definedGames.length và đổi <= thành <,"• Vòng lặp vẫn lặp qua toàn bộ game và gọi ra ngoài nên DoS và reentrancy chưa được xử lý
+• Đổi điều kiện có thể bỏ sót game cuối hoặc lỗi nếu definedGames là mapping",Có thể lỗi biên dịch hoặc bỏ sót game cuối
+Chưa sửa được (không gây hại),472.0,Không,Không đổi,Lần 1,playFive,playFive.PlayFiveChain,SWC-120 Block Info Dependence; SWC-116 Timestamp Dependence; SWC-115 Tx Origin Authentication; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-133 Abi Encode Packed Collision,"SWC-115,SWC-116,SWC-120,SWC-133,SWC-FLASHLOAN",Bỏ từ khóa emit,"• Các cảnh báo block info, timestamp, tx.origin không được xử lý; số ngẫu nhiên vẫn dự đoán được
+• Bỏ emit là thay đổi theo hướng lỗi thời",
+Chưa sửa được (không gây hại),499.0,Không,Không đổi,Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.PrepareRoll,SWC-136 Unencrypted Private Data On-Chain; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-136",Băm seed cùng msg.sender trước khi dùng,"• Seed vẫn nằm trong calldata công khai nên băm lại không che giấu được dữ liệu (SWC-136 chưa sửa)
+• throw (SWC-111) vẫn còn",
+Chưa sửa được (không gây hại),503.0,Không,Không đổi,Lần 1,Room1,Room1.prepareToRewardProcess,SWC-116 Timestamp Dependence; SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-113 Dos Gas Limit,"SWC-113,SWC-116,SWC-133",Thêm blockhash(block.number - 1) vào công thức sinh số,"• blockhash của block trước vẫn công khai nên số sinh ra vẫn dự đoán được
+• DoS và SWC-133 không được xử lý",
+Chưa sửa được (không gây hại),603.0,Không,Không đổi,Lần 1,BdpController,BdpController.purchase,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),622.0,Không,Không đổi,Lần 1,ERC20Pausable,ERC20Pausable.approve,SWC-114 Front Running,SWC-114,Chặn approve cho chính contract,• Kiểm tra spender != this không liên quan đến race condition của approve (SWC-114 chưa sửa),
+Chưa sửa được (không gây hại),625.0,Không,Không đổi,Lần 1,LuckyStrike,LuckyStrike.play,SWC-120 Block Info Dependence; SWC-NAMING Naming Convention,"SWC-120,SWC-NAMING",Thêm địa chỉ player vào seed sinh số ngẫu nhiên,"• blockhash và địa chỉ player đều công khai nên kết quả vẫn dự đoán được (SWC-120 chưa sửa)
+• Comment nhắc tới Chainlink VRF nhưng không triển khai",
+Chưa sửa được (không gây hại),654.0,Không,Không đổi,Lần 1,SafeERC20,SafeERC20.approve,SWC-114 Front Running; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-114",Thêm require(spender != address(0)),"• Race condition của approve (SWC-114) không được xử lý
+• Kiểm tra địa chỉ 0 trong thư viện internal là thừa",
+Chưa sửa được (không gây hại),661.0,Không,Không đổi,Lần 1,ERC20,ERC20.approve,SWC-114 Front Running,SWC-114,Thêm require(spender != address(0)),"• _approve đã kiểm tra spender khác address(0) nên kiểm tra thêm là thừa
+• Race condition của approve (SWC-114) chưa được xử lý",
+Chưa sửa được (không gây hại),662.0,Không,Không đổi,Lần 1,ERC20Pausable,ERC20Pausable.approve,SWC-114 Front Running,SWC-114,Thêm require(spender != address(0)),"• super.approve đã kiểm tra spender nên kiểm tra thêm là thừa
+• Race condition của approve (SWC-114) chưa được xử lý",
+Chưa sửa được (không gây hại),663.0,Không,Không đổi,Lần 1,ERC20Vestable,ERC20Vestable.approve,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),666.0,Không,Không đổi,Lần 1,CosquareToken,CosquareToken.lock,SWC-116 Timestamp Dependence,SWC-116,Thay _currentTime() bằng now,"• Vẫn dùng timestamp, chỉ bỏ lớp hàm trợ giúp (dùng để test) nên không khắc phục gì
+• Thời hạn khóa token tính theo ngày nên phụ thuộc timestamp là chấp nhận được",
+Chưa sửa được (không gây hại),699.0,Không,Không đổi,Lần 1,GenericCrowdsale,GenericCrowdsale.buyOnBehalfWithSignedAddress,SWC-117 Signature Malleability; SWC-121 Signature Replay,"SWC-117,SWC-121",Đổi sha256(receiver) thành keccak256(abi.encodePacked(receiver)),"• Đổi hàm hash không ngăn chữ ký bị biến đổi (malleability) hay dùng lại (replay)
+• Cần kiểm tra s ở nửa dưới, thêm nonce/contract address vào hash
+• Đổi hàm hash có thể làm chữ ký đã cấp không còn hợp lệ",Chữ ký cũ ở backend có thể không còn khớp
+Chưa sửa được (không gây hại),718.0,Không,Không đổi,Lần 1,BZRxTokenSale,BZRxTokenSale.transferFrom,SWC-107 Reentrancy,SWC-107,Kiểm tra kết quả minterTransferFrom/mint rồi trả về,"• Hành vi giống hệt return trực tiếp kết quả
+• Không thay đổi thứ tự gọi ngoài nên không liên quan reentrancy
+• Vault là bên gọi tin cậy",
+Chưa sửa được (không gây hại),736.0,Không,Không đổi,Lần 1,YoobaICO,YoobaICO.buyToken,SWC-116 Timestamp Dependence; SWC-110 Assert Violation,"SWC-110,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Chỉ đổi now và định dạng code; assert(daySellMap...) vẫn giữ nguyên nên SWC-110 chưa xử lý",
+Chưa sửa được (không gây hại),746.0,Không,Không đổi,Lần 1,TeikhosBounty,TeikhosBounty.authenticate,SWC-117 Signature Malleability; SWC-121 Signature Replay; SWC-122 Lack of Proper Signature Verification,"SWC-117,SWC-121,SWC-122",Dùng keccak256(abi.encodePacked(...)),• Hash tạo ra giống hệt cách viết cũ nên không xử lý malleability/replay,
+Chưa sửa được (không gây hại),884.0,Không,Không đổi,Lần 2,CrowdsaleL,CrowdsaleL.CrowdsaleL,SWC-101 Arithmetic Overflow/Underflow,SWC-101,Thêm kiểm tra tràn trước khi mint,"• Cảnh báo tràn số là dương tính giả (mint dùng SafeMath), kiểm tra thêm là thừa
+• Không còn chặn triển khai contract như lần 1",
+Chưa sửa được (không gây hại),890.0,Không,Không đổi,Lần 2,CrowdsaleL,CrowdsaleL.finalization,SWC-107 Reentrancy,SWC-107,Chỉ định dạng lại code,"• Vault và token là contract tin cậy nên reentrancy là dương tính giả
+• Không còn gây lỗi biên dịch như lần 1",
+Chưa sửa được (không gây hại),939.0,Không,Không đổi,Lần 1,elixor,elixor.approve,SWC-114 Front Running,SWC-114,Thêm require(!frozen),"• Race condition của approve (SWC-114) không được xử lý
+• Chỉ thêm điều kiện nghiệp vụ không liên quan tới lỗi",
+Chưa sửa được (không gây hại),940.0,Không,Không đổi,Lần 1,elixor,elixor.transferFrom,SWC-107 Reentrancy; SWC-114 Transaction Ordering Dependency,"SWC-107,SWC-114",Thêm event Transfer,"• Event giúp tuân thủ ERC-20 nhưng không ảnh hưởng reentrancy/thứ tự giao dịch
+• Lời gọi convertToELIX vẫn nằm trước khi cộng số dư người nhận",
+Chưa sửa được (không gây hại),954.0,Không,Không đổi,Lần 2,WrapperLock,WrapperLock.withdraw,SWC-116 Timestamp Dependence; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer,"STATIC-UNCHECKED-ERC20,SWC-116",Không thay đổi so với mã gốc,"• Fixer không áp dụng bản sửa nên lỗi unchecked ERC20 vẫn còn
+• Đã loại bỏ bản sửa lần 1 phá logic khóa nên không còn kém hơn mã gốc",
+Chưa sửa được (không gây hại),995.0,Không,Không đổi,Lần 1,ERC20,ERC20.approve,SWC-114 Front Running,SWC-114,Thêm require(spender != address(0)),"• _approve đã kiểm tra spender khác address(0) nên kiểm tra thêm là thừa
+• Race condition của approve (SWC-114) chưa được xử lý",
+Chưa sửa được (không gây hại),1154.0,Không,Không đổi,Lần 1,InvestorWallet,InvestorWallet.collectTokens,SWC-116 Timestamp Dependence,SWC-116,Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Chỉ thay getTime() bằng now (vẫn là timestamp)",
+Chưa sửa được (không gây hại),1200.0,Không,Không đổi,Lần 1,Operator,Operator.stopGame,STATIC-TYPE-TAUTOLOGY Type Based Tautology; SWC-116 Timestamp Dependence,"STATIC-TYPE-TAUTOLOGY,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Tautology from >= 0 vẫn còn nên STATIC-TYPE-TAUTOLOGY chưa xử lý",
+Chưa sửa được (không gây hại),1217.0,Không,Không đổi,Lần 1,KaasyToken,KaasyToken.transfer,SWC-116 Timestamp Dependence,SWC-116,Bỏ đoạn tự động gọi finishMinting trong transfer,"• Vẫn dùng now trong require nên timestamp dependence không thay đổi
+• Chỉ làm mất cơ chế tự kết thúc mint khi chuyển token (vẫn có thể gọi finishMinting thủ công)",Thay đổi logic nghiệp vụ
+Chưa sửa được (không gây hại),1258.0,Không,Không đổi,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),1408.0,Không,Không đổi,Lần 1,MultiChanger,MultiChanger.kyberSendEthProportion,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-FLASHLOAN",Thêm require(value <= balance),"• Kiểm tra gần như luôn đúng (lệnh trade cũng tự thất bại nếu thiếu số dư)
+• Không xử lý việc ai cũng gọi được hàm",
+Chưa sửa được (không gây hại),1466.0,Không,Không đổi,Lần 1,LongHuContract,LongHuContract.opencode,SWC-120 Block Info Dependence,SWC-120,Đổi nguồn ngẫu nhiên sang blockhash khác,"• blockhash của block trước vẫn đoán/thao túng được bởi miner, lỗi randomness yếu vẫn còn",
+Chưa sửa được (không gây hại),1509.0,Không,Không đổi,Lần 1,BitImageTokenSale,BitImageTokenSale.purchase,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Reentrancy chưa được xử lý",
+Chưa sửa được (không gây hại),1510.0,Không,Không đổi,Lần 1,BitImageTokenSale,BitImageTokenSale.refund,SWC-116 Timestamp Dependence; SWC-107 Reentrancy; SWC-105 Access Control,"SWC-105,SWC-107,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Reentrancy (transfer trước khi đặt refunded) chưa được xử lý; burnFrom vẫn sau chuyển tiền",
+Chưa sửa được (không gây hại),1514.0,Không,Không đổi,Lần 1,Exchange,Exchange.adminWithdraw,SWC-122 Lack of Proper Signature Verification; SWC-121 Signature Replay; SWC-113 Dos Gas Limit; SWC-117 Signature Malleability; SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111,SWC-113,SWC-117,SWC-121,SWC-122",Chỉ bỏ từ khóa emit,"• Không xử lý các cảnh báo về chữ ký/replay/throw
+• Bỏ emit chỉ làm cú pháp cũ hơn, không đổi an toàn",
+Chưa sửa được (không gây hại),1528.0,Không,Không đổi,Lần 1,RC,RC.takeEther,SWC-107 Reentrancy; SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-107,SWC-116","Chỉ định dạng lại code, bỏ emit",• Không xử lý cảnh báo nào; hành vi không đổi,
+Chưa sửa được (không gây hại),1529.0,Không,Không đổi,Lần 1,RC,RC.claimTokenBonus,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-116",Thêm kiểm tra địa chỉ 0 trong hàm internal,"• Hàm internal, _buyer lấy từ msg.sender nên kiểm tra 0 gần như không có tác dụng
+• Phụ thuộc timestamp giữ nguyên (mốc kết thúc sale, rủi ro thấp)",
+Chưa sửa được (không gây hại),1530.0,Không,Không đổi,Lần 1,KYCBase,KYCBase.buyImplementation,SWC-117 Signature Malleability; SWC-108 State Variable Default Visibility; SWC-122 Lack of Proper Signature Verification; SWC-121 Signature Replay,"SWC-108,SWC-117,SWC-121,SWC-122",Chỉ bỏ từ khóa emit,"• Malleability/replay của chữ ký chưa xử lý (alreadyPayed và maxAmount đã giới hạn phần nào)
+• Bỏ emit không ảnh hưởng an toàn",
+Chưa sửa được (không gây hại),1612.0,Không,Không đổi,Lần 1,UnilotToken,UnilotToken.approve,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),1649.0,Không,Không đổi,Lần 1,UberDelta,UberDelta.remoteWithdraw,SWC-107 Reentrancy; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-121 Signature Replay,"STATIC-MISSING-ZERO-ADDRESS,SWC-107,SWC-121",Chỉ thêm comment,"• Không thay đổi code nên reentrancy, địa chỉ 0 và replay vẫn như cũ",
+Chưa sửa được (không gây hại),1651.0,Không,Không đổi,Lần 1,UberDelta,UberDelta.trade,SWC-114 Transaction Ordering Dependency; SWC-121 Signature Replay,"SWC-114,SWC-121",Thêm require(tradeAmount > 0) và comment,"• Kiểm tra này không ngăn front-running hay replay chữ ký
+• Hành vi gần như không đổi",
+Chưa sửa được (không gây hại),1688.0,Không,Không đổi,Lần 1,VSTERICO,VSTERICO.contribute,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-NAMING Naming Convention; SWC-105 Access Control; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-MISSING-ZERO-ADDRESS,SWC-105,SWC-116,SWC-FLASHLOAN,SWC-NAMING",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Các cảnh báo khác (địa chỉ 0, kiểm soát truy cập) chưa xử lý",
+Chưa sửa được (không gây hại),1695.0,Không,Không đổi,Lần 1,NomadPreICO,NomadPreICO.returnEth,SWC-116 Timestamp Dependence,SWC-116,Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• DoS vòng lặp hoàn tiền chưa xử lý",
+Chưa sửa được (không gây hại),1707.0,Không,Không đổi,Lần 1,EnishiCoin,EnishiCoin.collectTokens,SWC-116 Timestamp Dependence; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse; SWC-126 Insufficient Gas Griefing,"STATIC-BOOLEAN-CONSTANT,SWC-116,SWC-126",Đổi now thành block.timestamp,"• So sánh với hằng boolean (== true/false) vẫn giữ nguyên nên cảnh báo chính chưa được sửa
+• now và block.timestamp là một; timestamp dùng cho mốc khóa/thời hạn là chấp nhận được",
+Chưa sửa được (không gây hại),1708.0,Không,Không đổi,Lần 1,EnishiCoin,EnishiCoin.autoDistribute,SWC-116 Timestamp Dependence; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,SWC-116",Đổi now thành block.timestamp,"• So sánh với hằng boolean (== true/false) vẫn giữ nguyên nên cảnh báo chính chưa được sửa
+• now và block.timestamp là một; timestamp dùng cho mốc khóa/thời hạn là chấp nhận được",
+Chưa sửa được (không gây hại),1710.0,Không,Không đổi,Lần 1,BLS,BLS.approve,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),1711.0,Không,Không đổi,Lần 1,KYCBase,KYCBase.buyImplementation,SWC-117 Signature Malleability; SWC-108 State Variable Default Visibility; SWC-122 Lack of Proper Signature Verification; SWC-121 Signature Replay,"SWC-108,SWC-117,SWC-121,SWC-122",Dùng abi.encodePacked trong sha256,"• Kết quả băm giống hệt cách viết cũ nên không chống malleability
+• Replay đã được hạn chế bởi alreadyPayed/maxAmount từ trước",abi.encodePacked cần solc >= 0.4.22
+Chưa sửa được (không gây hại),1756.0,Không,Không đổi,Lần 1,Etherama,Etherama.finish,SWC-107 Reentrancy; SWC-101 Arithmetic Overflow/Underflow; SWC-104 Unchecked Low Level Calls; SWC-CAST Unsafe Type Casting; SWC-116 Timestamp Dependence; SWC-105 Unprotected Ether Withdrawal,"SWC-101,SWC-104,SWC-105,SWC-107,SWC-116,SWC-CAST",Lưu số dư vào biến cục bộ trước khi chuyển,"• isActive vẫn đặt sau các lời gọi ngoài, reentrancy chưa đổi
+• Kết quả _token.transfer chưa kiểm tra; hàm chỉ admin gọi nên rủi ro thấp",
+Chưa sửa được (không gây hại),1757.0,Không,Không đổi,Lần 1,Etherama,Etherama.buy,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),1826.0,Không,Không đổi,Lần 1,NBAONLINE,NBAONLINE.buyTicket,STATIC-TYPE-TAUTOLOGY Type Based Tautology; SWC-116 Timestamp Dependence,"STATIC-TYPE-TAUTOLOGY,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Thay timenow() bằng now; so sánh _choose >= 0 (luôn đúng) vẫn còn",
+Chưa sửa được (không gây hại),1838.0,Không,Không đổi,Lần 1,COET,COET.getTokens,SWC-116 Timestamp Dependence; SWC-108 State Variable Default Visibility; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,SWC-108,SWC-116",Đổi now thành block.timestamp,"• So sánh với hằng boolean (== true/false) vẫn giữ nguyên nên cảnh báo chính chưa được sửa
+• now và block.timestamp là một; timestamp dùng cho mốc khóa/thời hạn là chấp nhận được",
+Chưa sửa được (không gây hại),1842.0,Không,Không đổi,Lần 1,MICRODAO,MICRODAO.executeProposal,SWC-104 Unchecked Low Level Calls; SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage; SWC-107 Reentrancy,"SWC-104,SWC-107,SWC-111,SWC-116",Chỉ định dạng lại code,"• Kết quả lời gọi ngoài, throw và reentrancy không đổi",
+Chưa sửa được (không gây hại),1844.0,Không,Không đổi,Lần 2,TokenCreation,TokenCreation.createTokenProxy,SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Không còn dùng cú pháp mới gây lỗi biên dịch như lần 1; kết quả extraBalance.call vẫn chưa kiểm tra",
+Chưa sửa được (không gây hại),1845.0,Không,Không đổi,Lần 1,TokenCreation,TokenCreation.refund,SWC-116 Timestamp Dependence,SWC-116,Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Hàm refund vẫn gọi call.value trước khi xóa số dư (reentrancy kiểu The DAO)",
+Chưa sửa được (không gây hại),1849.0,Không,Không đổi,Lần 2,MICRODAO,MICRODAO.transferFrom,SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Không còn từ khóa override gây lỗi biên dịch như lần 1",
+Chưa sửa được (không gây hại),1862.0,Không,Không đổi,Lần 1,HUBBSGOLD,HUBBSGOLD.getTokens,SWC-116 Timestamp Dependence; SWC-108 State Variable Default Visibility; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,SWC-108,SWC-116",Đổi now thành block.timestamp,"• So sánh với hằng boolean (== true/false) vẫn giữ nguyên nên cảnh báo chính chưa được sửa
+• now và block.timestamp là một; timestamp dùng cho mốc khóa/thời hạn là chấp nhận được",
+Chưa sửa được (không gây hại),1880.0,Không,Không đổi,Lần 1,DPTICO,DPTICO.buyTokens,SWC-104 Unchecked Low Level Calls,SWC-104,Bỏ chuỗi lý do trong require và bỏ emit,"• Kết quả dpt.transferFrom vẫn chưa kiểm tra
+• Bỏ thông điệp lỗi làm khó gỡ lỗi hơn, không cải thiện an toàn",
+Chưa sửa được (không gây hại),1892.0,Không,Không đổi,Lần 1,Operator,Operator.depositProcess,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Block Info Dependence; SWC-116 Timestamp Dependence; SWC-REDUNDANT Redundant Code,"SWC-116,SWC-120,SWC-133,SWC-REDUNDANT",Thay block.number bằng blockhash(block.number),"• blockhash của block hiện tại luôn bằng 0 nên id mất thông tin block
+• Không giải quyết hash collision, hành vi gần như không đổi",
+Chưa sửa được (không gây hại),1895.0,Không,Không đổi,Lần 1,Operator,Operator.resetGame,STATIC-TYPE-TAUTOLOGY Type Based Tautology; SWC-116 Timestamp Dependence,"STATIC-TYPE-TAUTOLOGY,SWC-116",Đổi to < length thành to <= length,"• Biểu thức from >= 0 luôn đúng vẫn còn
+• Nới điều kiện khiến vòng lặp có thể đọc vượt mảng (sẽ revert)",
+Chưa sửa được (không gây hại),1896.0,Không,Không đổi,Lần 1,Operator,Operator.stopGame,STATIC-TYPE-TAUTOLOGY Type Based Tautology; SWC-116 Timestamp Dependence,"STATIC-TYPE-TAUTOLOGY,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Thay getNow() bằng block.timestamp; biểu thức from >= 0 luôn đúng vẫn còn",
+Chưa sửa được (không gây hại),1901.0,Không,Không đổi,Lần 1,PAXTokenContract,PAXTokenContract.approve,SWC-114 Front Running,SWC-114,Chặn approve cho chính contract,"• Không liên quan tới race condition của approve
+• Không cải thiện an toàn",
+Chưa sửa được (không gây hại),1932.0,Không,Không đổi,Lần 1,EDEX,EDEX.requestLiquidation,SWC-108 State Variable Default Visibility; SWC-116 Timestamp Dependence,"SWC-108,SWC-116",Thay previousUpdateTime bằng now,"• Đổi mốc thời gian thanh lý từ lần cập nhật giá sang thời điểm hiện tại, thay đổi ngữ nghĩa chứ không giảm phụ thuộc timestamp",Có thể thay đổi cách tính giá thanh lý
+Chưa sửa được (không gây hại),1955.0,Không,Không đổi,Lần 2,EtherDelta,EtherDelta.cancelOrder,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-121 Signature Replay; SWC-117 Signature Malleability,"SWC-117,SWC-121,SWC-133",Thêm mapping usedSignatures cho cancelOrder,"• Hủy lệnh vốn đã idempotent (orderFills = amountGet) nên replay không gây hại
+• Không còn đổi hàm băm như lần 1",usedSignatures có thể chưa khai báo
+Chưa sửa được (không gây hại),2016.0,Không,Không đổi,Lần 2,BPToken,BPToken.transfer,SWC-114 Transaction Ordering Dependency; SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-114,SWC-116",Không thay đổi (chỉ thêm khoảng trắng),"• Fixer cho rằng không có lỗi nên giữ nguyên mã gốc; throw vẫn còn
+• Đã bỏ bản sửa lần 1 làm vượt cơ chế khóa token",
+Chưa sửa được (không gây hại),2076.0,Không,Không đổi,Lần 1,ERC20,ERC20.approve,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),2077.0,Không,Không đổi,Lần 1,modERC20,modERC20.approve,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),2082.0,Không,Không đổi,Lần 2,InvestToken,InvestToken.buyTokens,SWC-108 State Variable Default Visibility; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-108",Không thay đổi so với mã gốc,"• Fixer cho rằng không có lỗi
+• Đã bỏ bản sửa lần 1 làm hỏng chức năng mua không giới thiệu",
+Chưa sửa được (không gây hại),2090.0,Không,Không đổi,Lần 1,DungeonRunCore,DungeonRunCore._getRandomNumber,SWC-120 Block Info Dependence,SWC-120,Dùng abi.encodePacked khi băm,"• Kết quả băm giống hệt, nguồn ngẫu nhiên vẫn đoán được bởi miner",
+Chưa sửa được (không gây hại),2091.0,Không,Không đổi,Lần 1,DungeonRunCore,DungeonRunCore._attack,SWC-116 Timestamp Dependence; SWC-CAST Unsafe Type Casting; SWC-NAMING Naming Convention; SWC-114 Front Running,"SWC-114,SWC-116,SWC-CAST,SWC-NAMING",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Ép kiểu không an toàn và front-running chưa xử lý",
+Chưa sửa được (không gây hại),2096.0,Không,Không đổi,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm kiểm tra sau khi gán allowance,"• Điều kiện luôn đúng ngay sau khi gán nên không có tác dụng
+• Race condition của approve chưa xử lý",
+Chưa sửa được (không gây hại),2127.0,Không,Không đổi,Lần 1,SUTokenContract,SUTokenContract.mint,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Lời gọi token.mint do owner thực hiện nên reentrancy rủi ro thấp",
+Chưa sửa được (không gây hại),2148.0,Không,Không đổi,Lần 1,Cryptodraw,Cryptodraw.update,SWC-116 Timestamp Dependence; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-DANGEROUS-BALANCE-EQUALITY,SWC-116,SWC-FLASHLOAN",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• So sánh số người chơi bằng == (dangerous equality) vẫn còn",
+Chưa sửa được (không gây hại),2161.0,Không,Không đổi,Lần 1,ArtChain,ArtChain.sellItem,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Reentrancy chưa xử lý",
+Chưa sửa được (không gây hại),2185.0,Không,Không đổi,Lần 1,PresalePackThree,PresalePackThree.claim,SWC-107 Reentrancy; SWC-113 Dos Gas Limit; SWC-126 Insufficient Gas Griefing,"SWC-107,SWC-113,SWC-126",Thêm kiểm tra lượng gas đã dùng,"• Kiểm tra gas tiêu thụ không chống được gas griefing hay DoS
+• Có thể làm revert khi vòng lặp dùng ít gas",gasleft() cần solc >= 0.4.21
+Chưa sửa được (không gây hại),2188.0,Không,Không đổi,Lần 2,PresalePackThree,PresalePackThree.purchase,SWC-126 Insufficient Gas Griefing; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-101 Arithmetic Overflow/Underflow; SWC-114 Front-Running / Slippage,"STATIC-MISSING-ZERO-ADDRESS,SWC-101,SWC-114,SWC-126",Không thay đổi so với mã gốc,"• Fixer cho rằng không có lỗi
+• Đã bỏ bản sửa lần 1 làm hỏng chức năng mua không giới thiệu",
+Chưa sửa được (không gây hại),2194.0,Không,Không đổi,Lần 1,MiniMeToken,MiniMeToken.approve,SWC-114 Front Running,SWC-114,Thêm require(tx.origin == msg.sender),"• Kiểm tra tx.origin không ngăn được front-running (kẻ tấn công vẫn là EOA và chỉ cần trả gas cao hơn)
+• Bản sửa chỉ chặn ví hợp đồng (multisig, smart wallet)",
+Chưa sửa được (không gây hại),2228.0,Không,Không đổi,Lần 2,HackerGold,HackerGold.createHKG,SWC-104 Unchecked Return Value; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-104,SWC-111,SWC-116,SWC-FLASHLOAN",Không thay đổi so với mã gốc,"• Fixer không áp dụng bản sửa
+• Đã bỏ bản sửa lần 1 đảo ngược điều kiện; kết quả wallet.send vốn đã được kiểm tra",
+Chưa sửa được (không gây hại),2253.0,Không,Không đổi,Lần 1,MidasPooling,MidasPooling.withdraw,SWC-116 Timestamp Dependence; SWC-107 Reentrancy,"SWC-107,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Reentrancy (chuyển token trước khi trừ số dư) chưa xử lý",
+Chưa sửa được (không gây hại),2324.0,Không,Không đổi,Lần 1,LotteryData,LotteryData._randomizer,SWC-116 Timestamp Dependence; SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Block Info Dependence,"SWC-116,SWC-120,SWC-133",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Nguồn ngẫu nhiên từ block vẫn bị miner tác động",
+Chưa sửa được (không gây hại),2332.0,Không,Không đổi,Lần 1,KassaNetwork,KassaNetwork.preparePayment,SWC-116 Timestamp Dependence,SWC-116,Thêm kiểm tra startTimestamp + 1 ngày,"• Vẫn phụ thuộc block.timestamp, lỗi timestamp không giảm
+• startTimestamp có thể chưa khai báo",Nguy cơ lỗi biên dịch
+Chưa sửa được (không gây hại),2343.0,Không,Không đổi,Lần 2,BlockWar,BlockWar.buildLeft,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-126 Insufficient Gas Griefing,"STATIC-MISSING-ZERO-ADDRESS,SWC-126",Không thay đổi so với mã gốc,"• Fixer cho rằng không có lỗi
+• Đã bỏ bản sửa lần 1 chặn người dùng không có người mời",
+Chưa sửa được (không gây hại),2344.0,Không,Không đổi,Lần 2,BlockWar,BlockWar.buildRight,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-126 Insufficient Gas Griefing,"STATIC-MISSING-ZERO-ADDRESS,SWC-126",Không thay đổi so với mã gốc,"• Fixer cho rằng không có lỗi
+• Đã bỏ bản sửa lần 1 chặn người dùng không có người mời",
+Chưa sửa được (không gây hại),2350.0,Không,Không đổi,Lần 2,CryptoMotorsMarketV1,CryptoMotorsMarketV1.buy,SWC-126 Insufficient Gas Griefing; SWC-114 Front-Running / Slippage,"SWC-114,SWC-126",Không thay đổi so với mã gốc,"• Fixer cho rằng không có lỗi
+• Đã bỏ bản sửa lần 1 gửi nhầm phí cho seller",
+Chưa sửa được (không gây hại),2393.0,Không,Không đổi,Lần 2,ComplexExchanger,ComplexExchanger.requestRates,SWC-113 Dos Gas Limit; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-126 Insufficient Gas Griefing; SWC-105 Unprotected Ether Withdrawal; SWC-107 Reentrancy,"SWC-105,SWC-107,SWC-113,SWC-126,SWC-FLASHLOAN",Tách kết quả updateRate ra biến,"• Hai cách viết tương đương
+• Vòng lặp qua oracles (DoS) chưa xử lý",
+Chưa sửa được (không gây hại),2439.0,Không,Không đổi,Lần 1,ldoh,ldoh.UnlockToken,SWC-107 Reentrancy; SWC-135 Tautological Comparison; SWC-116 Timestamp Dependence,"SWC-107,SWC-116,SWC-135","Lưu s.amountbalance vào biến cục bộ, chỉnh định dạng","• PayToken vẫn được gọi trước khi cập nhật state nên reentrancy không đổi
+• Timestamp dependence vẫn còn",
+Chưa sửa được (không gây hại),2448.0,Không,Không đổi,Lần 1,FishbankBoosters,FishbankBoosters.approve,SWC-114 Front Running,SWC-114,Thêm require(_to != msg.sender),"• Không xử lý front-running của approve, chỉ chặn tự approve cho chính mình
+• Vô hại nhưng không có tác dụng an toàn",
+Chưa sửa được (không gây hại),2449.0,Không,Không đổi,Lần 1,Fishbank,Fishbank.approve,SWC-114 Front Running,SWC-114,Thêm require(_to != msg.sender),"• Không xử lý front-running của approve, chỉ chặn tự approve cho chính mình
+• Vô hại nhưng không có tác dụng an toàn",
+Chưa sửa được (không gây hại),2450.0,Không,Không đổi,Lần 1,Fishbank,Fishbank.attack,SWC-120 Block Info Dependence; SWC-107 Reentrancy; SWC-116 Timestamp Dependence; SWC-CAST Unsafe Type Casting,"SWC-107,SWC-116,SWC-120,SWC-CAST",Đổi Fish memory thành storage,"• Không xử lý reentrancy, block info hay timestamp
+• Đổi sang storage làm các ghi trước đây chỉ ở memory (như attacker.boostedTill) nay được lưu, thay đổi logic game","Thay đổi ngữ nghĩa, cần kiểm thử lại"
+Chưa sửa được (không gây hại),2453.0,Không,Không đổi,Lần 1,ERC721Auction,ERC721Auction.returnToken,SWC-107 Reentrancy; SWC-116 Timestamp Dependence,"SWC-107,SWC-116",Dùng con trỏ storage auction,"• delete vẫn sau lời gọi ngoài nên thứ tự không đổi
+• Hàm onlyOwner và ERC721Contract tin cậy nên rủi ro thực tế thấp",
+Chưa sửa được (không gây hại),2511.0,Không,Không đổi,Lần 2,IcoController,IcoController.createIco,SWC-107 Reentrancy,SWC-107,Thêm biến khóa cục bộ,"• Biến locked là biến cục bộ nên không có tác dụng
+• Cảnh báo reentrancy (onlyOwner, contract tự tạo) là dương tính giả; đã bỏ bản sửa lần 1 gây lỗi biên dịch",
+Chưa sửa được (không gây hại),2527.0,Không,Không đổi,Lần 1,XI,XI.getTokens,SWC-116 Timestamp Dependence; SWC-108 State Variable Default Visibility; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,SWC-108,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• So sánh hằng boolean và visibility mặc định chưa được xử lý",
+Chưa sửa được (không gây hại),2540.0,Không,Không đổi,Lần 1,Savings,Savings.withdrawTo,SWC-108 State Variable Default Visibility; SWC-116 Timestamp Dependence; SWC-107 Reentrancy; SWC-113 Dos Gas Limit,"SWC-107,SWC-108,SWC-113,SWC-116",Đổi now thành block.timestamp,"• now và block.timestamp là cùng một giá trị nên phụ thuộc timestamp vẫn còn nguyên
+• Không có thay đổi về hành vi
+• Đổi ngược block.timestamp thành now; token.transfer vẫn trước khi cập nhật withdrawn",
+Chưa sửa được (không gây hại),2543.0,Không,Không đổi,Lần 2,FindTheRabbit,FindTheRabbit._processPayments,SWC-126 Insufficient Gas Griefing; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-126",Thay send bằng call.value với gas 5000,"• Kết quả gửi vẫn chỉ dùng để phát event nên hành vi gần như không đổi
+• Không còn chuyển toàn bộ gas như lần 1",
+Chưa sửa được (không gây hại),2548.0,Không,Không đổi,Lần 1,BasicMultiToken,BasicMultiToken.burnSome,SWC-107 Reentrancy; SWC-113 Dos Gas Limit,"SWC-107,SWC-113",Tách kết quả transfer ra biến success,"• Hành vi tương đương code gốc
+• someTokens do người gọi truyền vào nên token độc hại có thể reentrancy trước khi số dư bị trừ, lỗ hổng vẫn còn",
+Chưa sửa được (không gây hại),2576.0,Không,Không đổi,Lần 1,Crowdsale,Crowdsale.investWithSignedAddress,SWC-117 Signature Malleability; SWC-111 Deprecated Solidity Usage; SWC-121 Signature Replay,"SWC-111,SWC-117,SWC-121",Đổi sha256 thành keccak256(abi.encodePacked()),"• Đổi hàm băm không xử lý signature malleability hay replay (cần kiểm tra s, nonce/chainId)
+• Hash thay đổi nên chữ ký cũ do signer tạo theo sha256 sẽ không còn hợp lệ
+• throw vẫn còn",Phá luồng ký hiện có
+Chưa sửa được (không gây hại),2598.0,Không,Không đổi,Lần 1,postICO,postICO.claimTokensE,SWC-107 Reentrancy; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-107,SWC-116",Gộp các nhánh order thành if/else và một lời gọi transfer,"• token.transfer vẫn không kiểm tra kết quả
+• Timestamp dùng cho mốc khóa nhiều tháng, chấp nhận được
+• Hàm onlyOwner nên rủi ro reentrancy thấp",Cần kiểm tra lại người nhận cho từng order
+Lần 2 xác định lại là cảnh báo sai,1169.0,Không áp dụng,Không đổi,Lần 2,MultiBuyer,MultiBuyer.buyFirstTokensOnApprove,SWC-FLASHLOAN Flash Loan Vulnerability; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls; SWC-113 Dos Gas Limit; SWC-126 Insufficient Gas Griefing; SWC-105 Unprotected Ether Withdrawal,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-105,SWC-113,SWC-126,SWC-FLASHLOAN",Tách kết quả call ra biến rồi require,"• Mã gốc đã require kết quả call nên SWC-104 là dương tính giả; hai cách viết tương đương
+• Không còn khai báo lại biến như lần 1 nên hết lỗi biên dịch",
+Lần 2 xác định lại là cảnh báo sai,1179.0,Không áp dụng,Không đổi,Lần 2,Grandiose,Grandiose.payoutSelf,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-108 State Variable Default Visibility; SWC-116 Timestamp Dependence; SWC-105 Access Control,"SWC-105,SWC-108,SWC-116,SWC-FLASHLOAN",Không thay đổi so với mã gốc,"• Các cảnh báo là dương tính giả: transfer thất bại chỉ revert giao dịch của chính người gọi
+• Đã bỏ bản sửa lần 1 cho phép kẻ xấu pause contract",
+Lần 2 xác định lại là cảnh báo sai,1271.0,Không áp dụng,Không đổi,Lần 2,PicoStocksAsset,PicoStocksAsset.spend,SWC-FLASHLOAN Flash Loan Vulnerability; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-FLASHLOAN",Chỉ định dạng lại mã,"• Mã gốc đã xử lý _who = 0 nên cảnh báo địa chỉ 0 và flash loan là dương tính giả
+• Đã bỏ bản sửa lần 1 làm hỏng hành vi mặc định",
+Lần 2 xác định lại là cảnh báo sai,1298.0,Không áp dụng,Không đổi,Lần 2,Bussiness,Bussiness.setPrice,SWC-107 Reentrancy; SWC-126 Insufficient Gas Griefing,"SWC-107,SWC-126",Thêm require(_game != address(0)) trong hàm internal,"• Cảnh báo reentrancy/gas griefing là dương tính giả (không có lời gọi ngoài)
+• Kiểm tra thêm vô hại; đã bỏ bản sửa lần 1 gây lỗi biên dịch",
+Lần 2 xác định lại là cảnh báo sai,1584.0,Không áp dụng,Không đổi,Lần 2,Lucky8d,Lucky8d.purchaseTokens,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS","Đổi 0x000... thành address(0), bỏ emit","• Cảnh báo địa chỉ 0 và hằng boolean là dương tính giả
+• Không còn chặn mua khi không có người giới thiệu như lần 1",
+Lần 2 xác định lại là cảnh báo sai,1803.0,Không áp dụng,Không đổi,Lần 2,Ethervest,Ethervest.payout,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-113 Dos Gas Limit; SWC-116 Timestamp Dependence; SWC-NAMING Naming Convention; SWC-104 Unchecked Return Value; SWC-105 Access Control,"SWC-104,SWC-105,SWC-113,SWC-116,SWC-FLASHLOAN,SWC-NAMING",Bỏ qua (continue) khi send thất bại,"• Mã gốc đã chỉ phát event khi send thành công nên SWC-104 là dương tính giả; hai cách viết tương đương
+• Không còn cho kẻ xấu pause contract như lần 1",
+Lần 2 xác định lại là cảnh báo sai,1804.0,Không áp dụng,Không đổi,Lần 2,Ethervest,Ethervest.payoutSelf,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-108 State Variable Default Visibility; SWC-116 Timestamp Dependence; SWC-105 Access Control,"SWC-105,SWC-108,SWC-116,SWC-FLASHLOAN",Không thay đổi so với mã gốc,"• Các cảnh báo là dương tính giả: transfer thất bại chỉ revert giao dịch của chính người gọi
+• Đã bỏ bản sửa lần 1 cho phép kẻ xấu pause contract",
+Lần 2 xác định lại là cảnh báo sai,2567.0,Không áp dụng,Không đổi,Lần 2,InvestLTCS,InvestLTCS.sendAirdrop,SWC-108 State Variable Default Visibility,SWC-108,Không thay đổi (chỉ khoảng trắng),"• Cảnh báo visibility là cho biến state, không phải hàm này (dương tính giả)
+• Đã bỏ bản sửa lần 1 mở hàm airdrop ra public",

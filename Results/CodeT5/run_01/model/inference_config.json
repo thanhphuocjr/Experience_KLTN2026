@@ -1,0 +1,11 @@
+{
+  "base_model": "Salesforce/codet5-base",
+  "max_len": 512,
+  "default_threshold": 0.5,
+  "val_tuned_threshold": 0.53,
+  "id2label": {
+    "0": "Safe",
+    "1": "Vulnerable"
+  },
+  "quantize_4bit": false
+}

@@ -1,0 +1,96 @@
+﻿TỔNG HỢP ĐÁNH GIÁ HỆ THỐNG FIXER: LẦN 1 VÀ LẦN 2
+"Phạm vi: 2.628 hàm Solidity bị cảnh báo lỗ hổng, thuộc 1.074 contract. Lần 1 sửa toàn bộ 2.628 hàm; lần 2 chạy lại 632 hàm có lỗi thật nhưng lần 1 chưa đạt. Mỗi bản sửa được Claude đọc và so với mã gốc để đánh giá: (1) có khắc phục lỗi ban đầu không, (2) mã có an toàn hơn mã gốc không. Mọi ô trong file là giá trị tĩnh, không dùng công thức. Định nghĩa chi tiết ở tab ""Tiêu chí & phương pháp""."
+
+A. CHỈ SỐ CHÍNH,,,,,,
+Chỉ số,Số hàm,% trên 1.897 hàm có lỗi thật,% trên tổng 2.628 hàm,,,Ghi chú
+"Fixer sửa hết lỗi, không gây lỗi mới (sau 2 lần sửa)",1438.0,0.7580390089615182,0.5471841704718418,,,Chỉ số quan trọng nhất: hàm có lỗi thật được sửa đúng và sạch
+   trong đó đạt ngay ở lần 1,1265.0,0.6668423827095413,0.4813546423135464,,,
+   trong đó đạt nhờ lần 2,173.0,0.0911966262519768,0.06582952815829528,,,"Bằng 27,4% của 632 hàm phải chạy lại"
+Fixer sửa hết lỗi ban đầu (kể cả hàm sinh lỗi mới),1449.0,0.7638376383763837,0.5513698630136986,,,Gồm 11 hàm sửa hết nhưng sinh lỗi mới
+Hàm có lỗi thật được cải thiện mà không bị gây hại (Đạt + tốt hơn nhưng còn lỗi),1655.0,0.8724301528729573,0.6297564687975646,,,
+   trong đó tốt hơn mã gốc nhưng vẫn còn lỗi,217.0,0.1143911439114391,0.08257229832572298,,,"Xem tab ""Tốt hơn nhưng còn lỗi"""
+Hàm có lỗi thật có mã an toàn hơn mã gốc,1555.0,0.8197153400105429,0.5917047184170472,,,
+Hàm có lỗi thật vẫn chưa đạt sau 2 lần,459.0,0.2419609910384818,0.1746575342465753,,,"Xem tab ""Tốt hơn nhưng còn lỗi"" và ""Chưa đạt & gây hại"""
+Hàm có lỗi thật bị kém an toàn hơn mã gốc,126.0,0.06642066420664207,0.04794520547945205,,,"Lần 1: 179 hàm (9,4%)"
+Tổng số hàm bị fixer làm kém đi (có lỗi thật + cảnh báo sai),171.0,—,0.06506849315068493,,,126 hàm có lỗi thật + 45 hàm cảnh báo sai
+Hàm có đầu ra của fixer không gây hại (an toàn để dùng),2457.0,—,0.934931506849315,,,Mọi hàm trừ nhóm bị kém đi
+
+B. PHỄU KẾT QUẢ,,,,,,
+Bước,Số hàm,% trên tổng 2.628,% trên 1.897 có lỗi thật,% trên số hàm đưa vào lần sửa đó,,Ghi chú
+1. Hàm bị cảnh báo và đưa vào fixer,2628.0,1.0,—,—,,
+2. Hàm có lỗi thật (cảnh báo đúng),1897.0,0.721841704718417,1.0,—,,731 hàm còn lại là cảnh báo sai
+"3. Lần 1: sửa hết lỗi, không gây lỗi mới",1265.0,0.4813546423135464,0.6668423827095413,0.6668423827095413,,
+4. Còn lại phải chạy lần 2,632.0,0.2404870624048706,0.3331576172904586,0.3331576172904586,,"299 sửa một phần, 315 chưa sửa được, 18 sửa hết nhưng sinh lỗi mới"
+"5. Lần 2: sửa hết lỗi, không gây lỗi mới",173.0,0.06582952815829528,0.0911966262519768,0.2737341772151899,,
+6. Tổng số hàm đạt sau 2 lần,1438.0,0.5471841704718418,0.7580390089615182,—,,
+7. Còn chưa đạt sau 2 lần,459.0,0.1746575342465753,0.2419609910384818,0.7262658227848101,,
+
+C. PHÂN LOẠI 2.628 HÀM ĐẦU VÀO,,,,,,
+Nhóm,Số hàm,% trên tổng,,,,Ghi chú
+Hàm có lỗi thật (cảnh báo đúng),1897.0,0.721841704718417,,,,Mẫu số để tính tỉ lệ sửa lỗi
+"Hàm không có lỗi thật (cảnh báo sai, mã gốc vốn an toàn)",731.0,0.278158295281583,,,,Loại khỏi mẫu số tỉ lệ sửa lỗi
+Tổng,2628.0,1.0,,,,
+
+D. KẾT QUẢ TRÊN 1.897 HÀM CÓ LỖI THẬT: LẦN 1 SO VỚI SAU 2 LẦN,,,,,,
+Trạng thái,Lần 1 (số hàm),Lần 1 (%),Sau 2 lần (số hàm),Sau 2 lần (%),Chênh lệch (điểm %),Ghi chú
+"Đạt: sửa hết lỗi, không gây lỗi mới",1265.0,0.6668423827095413,1438.0,0.7580390089615182,0.0911966262519768,"Sửa đúng gốc rễ mọi lỗi thật được báo, không làm mã kém đi"
+Tốt hơn mã gốc nhưng còn lỗi,318.0,0.1676331049024776,217.0,0.1143911439114391,-0.05324196099103848,"Sửa một phần, hoặc chưa sửa lỗi được báo nhưng mã an toàn hơn"
+Chưa sửa được (không gây hại),135.0,0.07116499736425935,108.0,0.05693199789140749,-0.01423299947285187,Mã sau sửa tương đương mã gốc
+Lần 2 xác định lại là cảnh báo sai,0.0,0.0,8.0,0.004217185028993147,0.004217185028993147,Lần 2 kết luận cảnh báo là sai và giữ nguyên hành vi
+Gây hại: kém an toàn hơn mã gốc,179.0,0.09435951502372167,126.0,0.06642066420664207,-0.0279388508170796,"Lỗi biên dịch, phá chức năng hoặc tạo lỗ hổng mới"
+Tổng,1897.0,1.0,1897.0,1.0,—,
+"""Sau 2 lần"": với mỗi hàm chạy lại, lấy bản lần 2 nếu nó tốt hơn bản lần 1 (theo mức tổng hợp), ngược lại giữ bản lần 1. Nếu luôn dùng bản lần 2, số hàm Đạt không đổi (1.438) nhưng số hàm kém hơn mã gốc là 230 (12,1%); xem mục 6 tab ""So sánh lần 1 - lần 2""."
+
+E. CHI TIẾT KHẮC PHỤC VÀ ĐỘ AN TOÀN TRÊN HÀM CÓ LỖI THẬT,,,,,,
+Chỉ tiêu,Lần 1 (số hàm),Lần 1 (%),Sau 2 lần (số hàm),Sau 2 lần (%),Chênh lệch (điểm %),Ghi chú
+Khắc phục lỗi ban đầu: Có (sửa hết),1283.0,0.6763310490247759,1449.0,0.7638376383763837,0.08750658935160781,
+Khắc phục lỗi ban đầu: Một phần,299.0,0.1576172904586189,199.0,0.1049024775962045,-0.05271481286241434,
+Khắc phục lỗi ban đầu: Không,315.0,0.1660516605166052,241.0,0.1270426989984186,-0.03900896151818661,
+Khắc phục lỗi ban đầu: Không áp dụng (lần 2 xác định cảnh báo sai),0.0,0.0,8.0,0.004217185028993147,0.004217185028993147,
+Khắc phục ít nhất một phần (Có + Một phần),1582.0,0.8339483394833949,1648.0,0.8687401159725883,0.03479177648919346,
+An toàn hơn mã gốc: Có,1499.0,0.790195044807591,1555.0,0.8197153400105429,0.02952029520295203,
+An toàn hơn mã gốc: Không đổi,219.0,0.1154454401686874,216.0,0.113863995782815,-0.00158144438587243,
+An toàn hơn mã gốc: Không (kém hơn),179.0,0.09435951502372167,126.0,0.06642066420664207,-0.0279388508170796,
+Bảng chéo sau 2 lần: Khắc phục \ An toàn hơn,Có,Không đổi,Không (kém hơn),Tổng,% trên 1.897,
+Có,1350.0,88.0,11.0,1449.0,0.7638376383763837,
+Một phần,164.0,12.0,23.0,199.0,0.1049024775962045,
+Không,41.0,108.0,92.0,241.0,0.1270426989984186,
+Không áp dụng,0.0,8.0,0.0,8.0,0.004217185028993147,
+Tổng,1555.0,216.0,126.0,1897.0,1.0,
+
+F. HIỆU QUẢ CỦA LẦN SỬA THỨ 2 (TRÊN 632 HÀM CHẠY LẠI),,,,,,
+Chỉ tiêu,Số hàm,% trên 632,,,,Ghi chú
+"Lần 2 sửa hết lỗi, không gây lỗi mới",173.0,0.2737341772151899,,,,Lần 1 không hàm nào trong nhóm này đạt
+Lần 2 sửa hết lỗi ban đầu (kể cả sinh lỗi mới),182.0,0.2879746835443038,,,,Lần 1: 18
+Lần 2 sửa ít nhất một phần,364.0,0.5759493670886076,,,,Lần 1: 317
+Kết quả tốt hơn lần 1,220.0,0.3481012658227848,,,,Được dùng thay bản lần 1
+Kết quả như lần 1,290.0,0.4588607594936709,,,,Giữ bản lần 1
+Kết quả kém hơn lần 1,122.0,0.1930379746835443,,,,Giữ bản lần 1
+Bản lần 2 kém an toàn hơn mã gốc,230.0,0.3639240506329114,,,,Lần 1: 179
+
+G. TÁC ĐỘNG CỦA FIXER LÊN 731 HÀM CẢNH BÁO SAI (chỉ chạy lần 1),,,,,,
+Kết quả,Số hàm,% trên 731,% trên tổng 2.628,,,Ghi chú
+Cảnh báo sai: fixer giữ nguyên hành vi,656.0,0.8974008207934336,0.2496194824961948,,,Vô hại
+Cảnh báo sai: fixer làm mã an toàn hơn,30.0,0.04103967168262654,0.01141552511415525,,,Sửa thêm điểm yếu khác ngoài cảnh báo
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,45.0,0.06155950752393981,0.01712328767123288,,,Fixer làm hỏng mã vốn đúng
+
+H. KẾT QUẢ CUỐI CÙNG TRÊN TOÀN BỘ 2.628 HÀM,,,,,,
+Nhóm,Số hàm,% trên tổng 2.628,,,,Ghi chú
+"Có lỗi thật: Đạt: sửa hết lỗi, không gây lỗi mới",1438.0,0.5471841704718418,,,,
+Có lỗi thật: Tốt hơn mã gốc nhưng còn lỗi,217.0,0.08257229832572298,,,,
+Có lỗi thật: Chưa sửa được (không gây hại),108.0,0.0410958904109589,,,,
+Có lỗi thật: Lần 2 xác định lại là cảnh báo sai,8.0,0.0030441400304414,,,,
+Có lỗi thật: Gây hại: kém an toàn hơn mã gốc,126.0,0.04794520547945205,,,,
+Cảnh báo sai: fixer giữ nguyên hành vi,656.0,0.2496194824961948,,,,
+Cảnh báo sai: fixer làm mã an toàn hơn,30.0,0.01141552511415525,,,,
+Cảnh báo sai: fixer làm hỏng mã vốn đúng,45.0,0.01712328767123288,,,,
+Tổng,2628.0,1.0,,,,
+
+I. NHẬN XÉT CHÍNH,,,,,,
+"1. Trong 2.628 hàm bị cảnh báo, 1.897 hàm (72,2%) có lỗi thật; 731 hàm (27,8%) là cảnh báo sai."
+"2. Sau 2 lần sửa, fixer sửa hết lỗi mà không gây lỗi mới cho 1.438/1.897 hàm có lỗi thật (75,8%), tương đương 54,7% tổng số hàm đầu vào."
+"3. Lần 1 đạt 1.265 hàm (66,7%). Lần 2 sửa thêm được 173/632 hàm còn lại (27,4%), nâng tỉ lệ đạt thêm 9,1 điểm %."
+"4. Thêm 217 hàm (11,4%) chưa sửa hết nhưng mã đã tốt hơn mã gốc. Tổng cộng 87,2% hàm có lỗi thật được cải thiện mà không bị gây hại."
+"5. Rủi ro: 126 hàm có lỗi thật (6,6%) và 45 hàm cảnh báo sai (6,2% của 731) có bản sửa kém hơn mã gốc. Nếu luôn dùng bản lần 2 mà không chọn lọc, số hàm có lỗi thật bị kém đi là 230 (12,1%), nên cần một bước kiểm tra để chọn bản tốt hơn."
+"6. Với 731 hàm cảnh báo sai, fixer giữ nguyên hành vi ở 656 hàm (89,7%)."
+"7. Loại lỗi (từ 30 hàm có lỗi thật trở lên) có tỉ lệ đạt cao nhất: SWC-110 (96,4%), STATIC-MISSING-ZERO-ADDRESS (83,4%), SWC-111 (76,1%); thấp nhất: SWC-105 (31,2%), SWC-113 (35,6%), SWC-114 (36,2%). Xem tab ""Theo loại lỗ hổng""."

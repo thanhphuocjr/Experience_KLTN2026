@@ -1,0 +1,472 @@
+[{"stream_name":"stdout","time":1.271344033,"data":"[08:59:01] Mode selftest | dtype ['bf16', 'fp16'] | base Qwen/Qwen2.5-Coder-14B-Instruct\n"}
+,{"stream_name":"stdout","time":1.271381944,"data":"[08:59:01] pip install transformers==5.17.0 peft==0.20.0 bitsandbytes accelerate fastapi uvicorn pyngrok\n"}
+,{"stream_name":"stdout","time":60.312167803,"data":"[09:00:00] torch 2.11.0+cu130 | transformers 5.17.0 | peft 0.20.0 | bitsandbytes 0.50.2 | GPU Tesla T4 | compute capability (7, 5) (bf16 gốc cần \u003e= 8.0)\n"}
+,{"stream_name":"stdout","time":60.663324182,"data":"[09:00:00] Adapter: /kaggle/input/datasets/thanhphuocjr/llm-bscvm-v13-adapter\n"}
+,{"stream_name":"stdout","time":60.663539056,"data":"[09:00:00] Tải Qwen/Qwen2.5-Coder-14B-Instruct vào /tmp (còn trống 2698 GB)...\n"}
+,{"stream_name":"stderr","time":61.367391066,"data":"\rFetching 13 files:   0%|          | 0/13 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":183.678915717,"data":"\rFetching 13 files:   8%|▊         | 1/13 [00:00\u003c00:02,  5.49it/s]\rFetching 13 files:  31%|███       | 4/13 [00:00\u003c00:00, 14.67it/s]\rFetching 13 files:  46%|████▌     | 6/13 [00:00\u003c00:00, 15.84it/s]\rFetching 13 files:  54%|█████▍    | 7/13 [00:20\u003c00:00, 15.84it/s]\rFetching 13 files:  62%|██████▏   | 8/13 [01:58\u003c01:53, 22.64s/it]\rFetching 13 files:  69%|██████▉   | 9/13 [01:58\u003c01:11, 17.82s/it]\rFetching 13 files: 100%|██████████| 13/13 [02:02\u003c00:00,  8.54s/it]\rFetching 13 files: 100%|██████████| 13/13 [02:02\u003c00:00,  9.42s/it]\n"}
+,{"stream_name":"stdout","time":183.67988504,"data":"[09:02:03] Tải xong sau 123s\n"}
+,{"stream_name":"stdout","time":216.030529668,"data":"[09:02:35] Khởi động server (dtype bf16)...\n"}
+,{"stream_name":"stderr","time":218.622842069,"data":"2026-11-25 09:02:38 [INFO] ════════════════════════════════════════════════════════════════════\n"}
+,{"stream_name":"stderr","time":218.622876969,"data":"2026-11-25 09:02:38 [INFO]   KHỞI TẠO MÔ HÌNH V13 TRÊN GPU 0\n"}
+,{"stream_name":"stderr","time":218.622883153,"data":"2026-11-25 09:02:38 [INFO]   Target Device : cuda:0\n"}
+,{"stream_name":"stderr","time":218.622887521,"data":"2026-11-25 09:02:38 [INFO]   Base Model    : /tmp/Qwen2.5-Coder-14B-Instruct\n"}
+,{"stream_name":"stderr","time":218.622891769,"data":"2026-11-25 09:02:38 [INFO]   Adapter Dir   : /kaggle/input/datasets/thanhphuocjr/llm-bscvm-v13-adapter\n"}
+,{"stream_name":"stderr","time":218.623237649,"data":"2026-11-25 09:02:38 [INFO]   Compute dtype : bf16\n"}
+,{"stream_name":"stderr","time":218.623250363,"data":"2026-11-25 09:02:38 [INFO] ════════════════════════════════════════════════════════════════════\n"}
+,{"stream_name":"stderr","time":218.688329401,"data":"2026-11-25 09:02:38 [INFO] Loaded threshold config: best_threshold = 0.7\n"}
+,{"stream_name":"stderr","time":223.784942284,"data":"2026-11-25 09:02:43 [INFO] NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stderr","time":224.229769234,"data":"2026-11-25 09:02:44 [INFO] ==\u003e [1/3] Đang nạp tokenizer...\n"}
+,{"stream_name":"stderr","time":227.306269608,"data":"2026-11-25 09:02:47 [INFO] ==\u003e [2/3] Đang nạp backbone từ /tmp/Qwen2.5-Coder-14B-Instruct...\n"}
+,{"stream_name":"stderr","time":227.310253871,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":332.632518956,"data":"\rLoading weights:   0%|          | 0/579 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/579 [00:06\u003c1:01:01,  6.34s/it]\rLoading weights:   0%|          | 2/579 [00:12\u003c1:00:23,  6.28s/it]\rLoading weights:   1%|          | 4/579 [00:13\u003c24:43,  2.58s/it]  \rLoading weights:   1%|          | 5/579 [00:13\u003c18:29,  1.93s/it]\rLoading weights:   1%|          | 6/579 [00:14\u003c14:26,  1.51s/it]\rLoading weights:   2%|▏         | 10/579 [00:14\u003c05:34,  1.70it/s]\rLoading weights:   2%|▏         | 12/579 [00:14\u003c04:05,  2.30it/s]\rLoading weights:   3%|▎         | 16/579 [00:15\u003c02:46,  3.38it/s]\rLoading weights:   3%|▎         | 17/579 [00:15\u003c03:01,  3.09it/s]\rLoading weights:   3%|▎         | 18/579 [00:16\u003c03:21,  2.78it/s]\rLoading weights:   4%|▍         | 22/579 [00:16\u003c01:53,  4.92it/s]\rLoading weights:   4%|▍         | 24/579 [00:16\u003c01:35,  5.82it/s]\rLoading weights:   5%|▍         | 28/579 [00:17\u003c01:22,  6.71it/s]\rLoading weights:   5%|▌         | 30/579 [00:18\u003c02:03,  4.46it/s]\rLoading weights:   6%|▌         | 34/579 [00:18\u003c01:25,  6.37it/s]\rLoading weights:   6%|▌         | 36/579 [00:18\u003c01:17,  7.04it/s]\rLoading weights:   7%|▋         | 40/579 [00:18\u003c01:08,  7.88it/s]\rLoading weights:   7%|▋         | 42/579 [00:19\u003c01:00,  8.93it/s]\rLoading weights:   9%|▉         | 53/579 [00:19\u003c00:25, 20.28it/s]\rLoading weights:  11%|█         | 64/579 [00:19\u003c00:16, 32.05it/s]\rLoading weights:  12%|█▏        | 70/579 [00:19\u003c00:13, 36.52it/s]\rLoading weights:  13%|█▎        | 76/579 [00:19\u003c00:20, 24.39it/s]\rLoading weights:  14%|█▍        | 81/579 [00:20\u003c00:41, 12.13it/s]\rLoading weights:  15%|█▌        | 88/579 [00:21\u003c00:30, 16.34it/s]\rLoading weights:  16%|█▌        | 92/579 [00:21\u003c00:26, 18.32it/s]\rLoading weights:  17%|█▋        | 101/579 [00:21\u003c00:18, 26.40it/s]\rLoading weights:  19%|█▉        | 112/579 [00:21\u003c00:12, 37.40it/s]\rLoading weights:  21%|██        | 119/579 [00:21\u003c00:10, 42.44it/s]\rLoading weights:  22%|██▏       | 126/579 [00:23\u003c00:37, 11.95it/s]\rLoading weights:  23%|██▎       | 131/579 [00:23\u003c00:34, 13.16it/s]\rLoading weights:  23%|██▎       | 135/579 [00:23\u003c00:32, 13.66it/s]\rLoading weights:  24%|██▍       | 139/579 [00:25\u003c01:06,  6.62it/s]\rLoading weights:  25%|██▍       | 142/579 [00:25\u003c01:00,  7.28it/s]\rLoading weights:  25%|██▍       | 144/579 [00:25\u003c00:57,  7.57it/s]\rLoading weights:  26%|██▌       | 148/579 [00:26\u003c00:59,  7.26it/s]\rLoading weights:  26%|██▌       | 150/579 [00:27\u003c01:31,  4.68it/s]\rLoading weights:  27%|██▋       | 154/579 [00:27\u003c01:08,  6.17it/s]\rLoading weights:  27%|██▋       | 156/579 [00:28\u003c01:03,  6.63it/s]\rLoading weights:  28%|██▊       | 160/579 [00:28\u003c01:03,  6.61it/s]\rLoading weights:  28%|██▊       | 161/579 [00:29\u003c01:22,  5.05it/s]\rLoading weights:  28%|██▊       | 162/579 [00:29\u003c01:42,  4.08it/s]\rLoading weights:  29%|██▊       | 166/579 [00:29\u003c01:06,  6.17it/s]\rLoading weights:  29%|██▉       | 168/579 [00:30\u003c01:00,  6.83it/s]\rLoading weights:  30%|██▉       | 172/579 [00:30\u003c01:00,  6.77it/s]\rLoading weights:  30%|██▉       | 173/579 [00:31\u003c01:18,  5.17it/s]\rLoading weights:  30%|███       | 174/579 [00:31\u003c01:38,  4.11it/s]\rLoading weights:  31%|███       | 178/579 [00:32\u003c01:03,  6.33it/s]\rLoading weights:  31%|███       | 180/579 [00:32\u003c00:57,  6.97it/s]\rLoading weights:  32%|███▏      | 184/579 [00:32\u003c00:58,  6.78it/s]\rLoading weights:  32%|███▏      | 185/579 [00:33\u003c01:19,  4.96it/s]\rLoading weights:  32%|███▏      | 186/579 [00:33\u003c01:41,  3.87it/s]\rLoading weights:  33%|███▎      | 190/579 [00:34\u003c01:04,  6.04it/s]\rLoading weights:  33%|███▎      | 192/579 [00:34\u003c00:57,  6.68it/s]\rLoading weights:  34%|███▍      | 196/579 [00:35\u003c00:57,  6.62it/s]\rLoading weights:  34%|███▍      | 197/579 [00:35\u003c01:18,  4.89it/s]\rLoading weights:  34%|███▍      | 198/579 [00:36\u003c01:39,  3.84it/s]\rLoading weights:  35%|███▍      | 202/579 [00:36\u003c01:02,  6.01it/s]\rLoading weights:  35%|███▌      | 204/579 [00:36\u003c00:56,  6.63it/s]\rLoading weights:  36%|███▌      | 208/579 [00:37\u003c00:56,  6.56it/s]\rLoading weights:  36%|███▌      | 209/579 [00:37\u003c01:16,  4.86it/s]\rLoading weights:  36%|███▋      | 210/579 [00:38\u003c01:36,  3.81it/s]\rLoading weights:  37%|███▋      | 214/579 [00:38\u003c01:01,  5.96it/s]\rLoading weights:  37%|███▋      | 216/579 [00:38\u003c00:55,  6.58it/s]\rLoading weights:  38%|███▊      | 220/579 [00:39\u003c00:54,  6.54it/s]\rLoading weights:  38%|███▊      | 221/579 [00:39\u003c01:13,  4.84it/s]\rLoading weights:  38%|███▊      | 222/579 [00:40\u003c01:33,  3.80it/s]\rLoading weights:  39%|███▉      | 226/579 [00:40\u003c00:59,  5.95it/s]\rLoading weights:  39%|███▉      | 228/579 [00:41\u003c00:53,  6.58it/s]\rLoading weights:  40%|████      | 232/579 [00:41\u003c00:52,  6.58it/s]\rLoading weights:  40%|████      | 233/579 [00:42\u003c01:11,  4.87it/s]\rLoading weights:  40%|████      | 234/579 [00:42\u003c01:30,  3.83it/s]\rLoading weights:  41%|████      | 238/579 [00:42\u003c00:56,  5.98it/s]\rLoading weights:  41%|████▏     | 240/579 [00:43\u003c00:51,  6.61it/s]\rLoading weights:  42%|████▏     | 244/579 [00:43\u003c00:50,  6.59it/s]\rLoading weights:  42%|████▏     | 245/579 [00:44\u003c01:08,  4.87it/s]\rLoading weights:  42%|████▏     | 246/579 [00:44\u003c01:26,  3.84it/s]\rLoading weights:  43%|████▎     | 250/579 [00:45\u003c00:54,  6.01it/s]\rLoading weights:  44%|████▎     | 252/579 [00:45\u003c00:49,  6.63it/s]\rLoading weights:  44%|████▍     | 256/579 [00:45\u003c00:48,  6.60it/s]\rLoading weights:  44%|████▍     | 257/579 [00:46\u003c01:06,  4.87it/s]\rLoading weights:  45%|████▍     | 258/579 [00:47\u003c01:23,  3.83it/s]\rLoading weights:  45%|████▌     | 262/579 [00:47\u003c00:52,  5.99it/s]\rLoading weights:  46%|████▌     | 264/579 [00:47\u003c00:47,  6.60it/s]\rLoading weights:  46%|████▋     | 268/579 [00:48\u003c00:47,  6.57it/s]\rLoading weights:  46%|████▋     | 269/579 [00:48\u003c01:03,  4.89it/s]\rLoading weights:  47%|████▋     | 270/579 [00:49\u003c01:20,  3.85it/s]\rLoading weights:  47%|████▋     | 274/579 [00:49\u003c00:50,  6.05it/s]\rLoading weights:  48%|████▊     | 276/579 [00:49\u003c00:45,  6.68it/s]\rLoading weights:  48%|████▊     | 280/579 [00:50\u003c00:45,  6.52it/s]\rLoading weights:  49%|████▊     | 281/579 [00:50\u003c01:01,  4.83it/s]\rLoading weights:  49%|████▊     | 282/579 [00:51\u003c01:18,  3.79it/s]\rLoading weights:  49%|████▉     | 286/579 [00:51\u003c00:48,  6.04it/s]\rLoading weights:  50%|████▉     | 288/579 [00:51\u003c00:43,  6.70it/s]\rLoading weights:  50%|█████     | 292/579 [00:52\u003c00:42,  6.71it/s]\rLoading weights:  51%|█████     | 293/579 [00:53\u003c00:57,  4.96it/s]\rLoading weights:  51%|█████     | 294/579 [00:53\u003c01:13,  3.89it/s]\rLoading weights:  51%|█████▏    | 298/579 [00:53\u003c00:46,  6.09it/s]\rLoading weights:  52%|█████▏    | 300/579 [00:54\u003c00:41,  6.75it/s]\rLoading weights:  53%|█████▎    | 304/579 [00:54\u003c00:41,  6.69it/s]\rLoading weights:  53%|█████▎    | 305/579 [00:55\u003c00:56,  4.88it/s]\rLoading weights:  53%|█████▎    | 306/579 [00:55\u003c01:11,  3.84it/s]\rLoading weights:  54%|█████▎    | 310/579 [00:56\u003c00:44,  6.00it/s]\rLoading weights:  54%|█████▍    | 312/579 [00:56\u003c00:40,  6.64it/s]\rLoading weights:  55%|█████▍    | 316/579 [00:56\u003c00:39,  6.63it/s]\rLoading weights:  55%|█████▍    | 317/579 [00:57\u003c00:53,  4.90it/s]\rLoading weights:  55%|█████▍    | 318/579 [00:57\u003c01:07,  3.85it/s]\rLoading weights:  56%|█████▌    | 322/579 [00:58\u003c00:42,  6.02it/s]\rLoading weights:  56%|█████▌    | 324/579 [00:58\u003c00:38,  6.65it/s]\rLoading weights:  57%|█████▋    | 328/579 [00:59\u003c00:37,  6.61it/s]\rLoading weights:  57%|█████▋    | 329/579 [00:59\u003c00:51,  4.87it/s]\rLoading weights:  57%|█████▋    | 330/579 [01:00\u003c01:05,  3.82it/s]\rLoading weights:  58%|█████▊    | 334/579 [01:00\u003c00:41,  5.97it/s]\rLoading weights:  58%|█████▊    | 336/579 [01:00\u003c00:36,  6.59it/s]\rLoading weights:  59%|█████▊    | 340/579 [01:01\u003c00:36,  6.57it/s]\rLoading weights:  59%|█████▉    | 341/579 [01:01\u003c00:48,  4.86it/s]\rLoading weights:  59%|█████▉    | 342/579 [01:02\u003c01:02,  3.82it/s]\rLoading weights:  60%|█████▉    | 346/579 [01:02\u003c00:39,  5.97it/s]\rLoading weights:  60%|██████    | 348/579 [01:02\u003c00:35,  6.60it/s]\rLoading weights:  61%|██████    | 352/579 [01:03\u003c00:34,  6.58it/s]\rLoading weights:  61%|██████    | 353/579 [01:04\u003c00:46,  4.87it/s]\rLoading weights:  61%|██████    | 354/579 [01:04\u003c00:58,  3.82it/s]\rLoading weights:  62%|██████▏   | 358/579 [01:04\u003c00:36,  5.98it/s]\rLoading weights:  62%|██████▏   | 360/579 [01:05\u003c00:33,  6.62it/s]\rLoading weights:  63%|██████▎   | 364/579 [01:05\u003c00:32,  6.58it/s]\rLoading weights:  63%|██████▎   | 365/579 [01:06\u003c00:43,  4.87it/s]\rLoading weights:  63%|██████▎   | 366/579 [01:06\u003c00:55,  3.82it/s]\rLoading weights:  64%|██████▍   | 370/579 [01:07\u003c00:34,  5.98it/s]\rLoading weights:  64%|██████▍   | 372/579 [01:07\u003c00:31,  6.61it/s]\rLoading weights:  65%|██████▍   | 376/579 [01:07\u003c00:30,  6.60it/s]\rLoading weights:  65%|██████▌   | 377/579 [01:08\u003c00:41,  4.88it/s]\rLoading weights:  65%|██████▌   | 378/579 [01:08\u003c00:52,  3.84it/s]\rLoading weights:  66%|██████▌   | 382/579 [01:09\u003c00:32,  5.99it/s]\rLoading weights:  66%|██████▋   | 384/579 [01:09\u003c00:29,  6.57it/s]\rLoading weights:  67%|██████▋   | 388/579 [01:10\u003c00:29,  6.48it/s]\rLoading weights:  67%|██████▋   | 389/579 [01:10\u003c00:39,  4.82it/s]\rLoading weights:  67%|██████▋   | 390/579 [01:11\u003c00:49,  3.80it/s]\rLoading weights:  68%|██████▊   | 394/579 [01:11\u003c00:31,  5.95it/s]\rLoading weights:  68%|██████▊   | 396/579 [01:11\u003c00:27,  6.59it/s]\rLoading weights:  69%|██████▉   | 400/579 [01:12\u003c00:27,  6.55it/s]\rLoading weights:  69%|██████▉   | 401/579 [01:12\u003c00:37,  4.81it/s]\rLoading weights:  69%|██████▉   | 402/579 [01:13\u003c00:46,  3.77it/s]\rLoading weights:  70%|███████   | 406/579 [01:13\u003c00:29,  5.91it/s]\rLoading weights:  70%|███████   | 408/579 [01:13\u003c00:26,  6.55it/s]\rLoading weights:  71%|███████   | 412/579 [01:14\u003c00:25,  6.54it/s]\rLoading weights:  71%|███████▏  | 413/579 [01:15\u003c00:34,  4.83it/s]\rLoading weights:  72%|███████▏  | 414/579 [01:15\u003c00:43,  3.78it/s]\rLoading weights:  72%|███████▏  | 418/579 [01:15\u003c00:27,  5.91it/s]\rLoading weights:  73%|███████▎  | 420/579 [01:16\u003c00:24,  6.53it/s]\rLoading weights:  73%|███████▎  | 424/579 [01:16\u003c00:23,  6.53it/s]\rLoading weights:  73%|███████▎  | 425/579 [01:17\u003c00:31,  4.82it/s]\rLoading weights:  74%|███████▎  | 426/579 [01:17\u003c00:40,  3.79it/s]\rLoading weights:  74%|███████▍  | 430/579 [01:18\u003c00:25,  5.93it/s]\rLoading weights:  75%|███████▍  | 432/579 [01:18\u003c00:22,  6.56it/s]\rLoading weights:  75%|███████▌  | 436/579 [01:18\u003c00:21,  6.56it/s]\rLoading weights:  75%|███████▌  | 437/579 [01:19\u003c00:29,  4.85it/s]\rLoading weights:  76%|███████▌  | 438/579 [01:20\u003c00:36,  3.82it/s]\rLoading weights:  76%|███████▋  | 442/579 [01:20\u003c00:22,  5.97it/s]\rLoading weights:  77%|███████▋  | 444/579 [01:20\u003c00:20,  6.60it/s]\rLoading weights:  77%|███████▋  | 448/579 [01:21\u003c00:19,  6.57it/s]\rLoading weights:  78%|███████▊  | 449/579 [01:21\u003c00:26,  4.85it/s]\rLoading weights:  78%|███████▊  | 450/579 [01:22\u003c00:33,  3.81it/s]\rLoading weights:  78%|███████▊  | 454/579 [01:22\u003c00:20,  5.96it/s]\rLoading weights:  79%|███████▉  | 456/579 [01:22\u003c00:18,  6.58it/s]\rLoading weights:  79%|███████▉  | 460/579 [01:23\u003c00:18,  6.58it/s]\rLoading weights:  80%|███████▉  | 461/579 [01:23\u003c00:24,  4.85it/s]\rLoading weights:  80%|███████▉  | 462/579 [01:24\u003c00:30,  3.81it/s]\rLoading weights:  80%|████████  | 466/579 [01:24\u003c00:18,  5.97it/s]\rLoading weights:  81%|████████  | 468/579 [01:24\u003c00:16,  6.58it/s]\rLoading weights:  82%|████████▏ | 472/579 [01:25\u003c00:16,  6.56it/s]\rLoading weights:  82%|████████▏ | 473/579 [01:26\u003c00:21,  4.85it/s]\rLoading weights:  82%|████████▏ | 474/579 [01:26\u003c00:27,  3.80it/s]\rLoading weights:  83%|████████▎ | 478/579 [01:26\u003c00:17,  5.93it/s]\rLoading weights:  83%|████████▎ | 480/579 [01:27\u003c00:15,  6.51it/s]\rLoading weights:  84%|████████▎ | 484/579 [01:27\u003c00:14,  6.47it/s]\rLoading weights:  84%|████████▍ | 485/579 [01:28\u003c00:19,  4.81it/s]\rLoading weights:  84%|████████▍ | 486/579 [01:28\u003c00:24,  3.80it/s]\rLoading weights:  85%|████████▍ | 490/579 [01:29\u003c00:14,  5.95it/s]\rLoading weights:  85%|████████▍ | 492/579 [01:29\u003c00:13,  6.57it/s]\rLoading weights:  86%|████████▌ | 496/579 [01:29\u003c00:12,  6.58it/s]\rLoading weights:  86%|████████▌ | 497/579 [01:30\u003c00:16,  4.87it/s]\rLoading weights:  86%|████████▌ | 498/579 [01:31\u003c00:21,  3.82it/s]\rLoading weights:  87%|████████▋ | 502/579 [01:31\u003c00:12,  5.99it/s]\rLoading weights:  87%|████████▋ | 504/579 [01:31\u003c00:11,  6.61it/s]\rLoading weights:  88%|████████▊ | 508/579 [01:32\u003c00:10,  6.62it/s]\rLoading weights:  88%|████████▊ | 509/579 [01:32\u003c00:14,  4.90it/s]\rLoading weights:  88%|████████▊ | 510/579 [01:33\u003c00:17,  3.86it/s]\rLoading weights:  89%|████████▉ | 514/579 [01:33\u003c00:10,  6.03it/s]\rLoading weights:  89%|████████▉ | 516/579 [01:33\u003c00:09,  6.65it/s]\rLoading weights:  90%|████████▉ | 520/579 [01:34\u003c00:08,  6.65it/s]\rLoading weights:  90%|████████▉ | 521/579 [01:34\u003c00:11,  4.90it/s]\rLoading weights:  90%|█████████ | 522/579 [01:35\u003c00:14,  3.85it/s]\rLoading weights:  91%|█████████ | 526/579 [01:35\u003c00:08,  6.02it/s]\rLoading weights:  91%|█████████ | 528/579 [01:35\u003c00:07,  6.64it/s]\rLoading weights:  92%|█████████▏| 532/579 [01:36\u003c00:07,  6.64it/s]\rLoading weights:  92%|█████████▏| 533/579 [01:37\u003c00:09,  4.90it/s]\rLoading weights:  92%|█████████▏| 534/579 [01:37\u003c00:11,  3.85it/s]\rLoading weights:  93%|█████████▎| 538/579 [01:37\u003c00:06,  6.02it/s]\rLoading weights:  93%|█████████▎| 540/579 [01:38\u003c00:05,  6.65it/s]\rLoading weights:  94%|█████████▍| 544/579 [01:38\u003c00:05,  6.64it/s]\rLoading weights:  94%|█████████▍| 545/579 [01:39\u003c00:06,  4.90it/s]\rLoading weights:  94%|█████████▍| 546/579 [01:39\u003c00:08,  3.85it/s]\rLoading weights:  95%|█████████▍| 550/579 [01:39\u003c00:04,  6.03it/s]\rLoading weights:  95%|█████████▌| 552/579 [01:40\u003c00:04,  6.65it/s]\rLoading weights:  96%|█████████▌| 556/579 [01:40\u003c00:03,  6.62it/s]\rLoading weights:  96%|█████████▌| 557/579 [01:41\u003c00:04,  4.89it/s]\rLoading weights:  96%|█████████▋| 558/579 [01:41\u003c00:05,  3.84it/s]\rLoading weights:  97%|█████████▋| 562/579 [01:42\u003c00:02,  6.02it/s]\rLoading weights:  97%|█████████▋| 564/579 [01:42\u003c00:02,  6.67it/s]\rLoading weights:  98%|█████████▊| 568/579 [01:42\u003c00:01,  6.64it/s]\rLoading weights:  98%|█████████▊| 569/579 [01:43\u003c00:02,  4.90it/s]\rLoading weights:  98%|█████████▊| 570/579 [01:44\u003c00:02,  3.84it/s]\rLoading weights:  99%|█████████▉| 574/579 [01:44\u003c00:00,  6.01it/s]\rLoading weights:  99%|█████████▉| 576/579 [01:44\u003c00:00,  6.66it/s]\rLoading weights: 100%|██████████| 579/579 [01:44\u003c00:00,  5.54it/s]\n"}
+,{"stream_name":"stderr","time":332.779904393,"data":"2026-11-25 09:04:32 [INFO] ==\u003e [3/3] Đang gắn LoRA adapter từ /kaggle/input/datasets/thanhphuocjr/llm-bscvm-v13-adapter...\n"}
+,{"stream_name":"stderr","time":342.243825163,"data":"2026-11-25 09:04:42 [INFO]   • Đã nạp thành công score_head tensor: base_model.model.score.weight torch.Size([2, 5120])\n"}
+,{"stream_name":"stderr","time":342.35967599,"data":"2026-11-25 09:04:42 [INFO]   • Đã nạp thành công line_head từ /kaggle/input/datasets/thanhphuocjr/llm-bscvm-v13-adapter/line_head.pt\n"}
+,{"stream_name":"stderr","time":342.359714455,"data":"2026-11-25 09:04:42 [INFO] ✅ KHỞI ĐỘNG XONG MÔ HÌNH V13 TRONG 123.7s! ĐÃ SẴN SÀNG PHỤC VỤ API.\n"}
+,{"stream_name":"stderr","time":342.557186734,"data":"INFO:     Started server process [165]\n"}
+,{"stream_name":"stderr","time":342.557222237,"data":"INFO:     Waiting for application startup.\n"}
+,{"stream_name":"stderr","time":342.558538328,"data":"INFO:     Application startup complete.\n"}
+,{"stream_name":"stderr","time":342.563426235,"data":"INFO:     Uvicorn running on http://127.0.0.1:6868 (Press CTRL+C to quit)\n"}
+,{"stream_name":"stdout","time":346.160773451,"data":"INFO:     127.0.0.1:36136 - \"GET /api/v1/health HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":346.161635433,"data":"[09:04:46] Server sẵn sàng sau 130s: {'status': 'ready', 'gpu_device': 'Tesla T4', 'vram_used_mb': 10522.3, 'vram_total_mb': 14911.7, 'model_name': 'qwen25-v13-14b-detector-final', 'base_model': '/tmp/Qwen2.5-Coder-14B-Instruct', 'best_threshold': 0.7, 'dtype': 'bf16', 'uptime_seconds': 127.8}\n"}
+,{"stream_name":"stdout","time":348.946341587,"data":"INFO:     127.0.0.1:36140 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":348.947402525,"data":"[09:04:48]   detect {'unit_id': 'VulnerableBank.deposit', 'score_176': 0.6759, 'score': 0.6557, 'diff': -0.0202, 'same_label': True, 'elapsed_s': 2.79}\n"}
+,{"stream_name":"stdout","time":350.59258233,"data":"INFO:     127.0.0.1:36144 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":350.5931082,"data":"[09:04:50]   detect {'unit_id': 'VulnerableBank.withdraw', 'score_176': 0.8853, 'score': 0.8696, 'diff': -0.0157, 'same_label': True, 'elapsed_s': 1.65}\n"}
+,{"stream_name":"stdout","time":352.269309813,"data":"INFO:     127.0.0.1:41032 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":352.269855935,"data":"[09:04:52]   detect {'unit_id': 'SafeBank.withdraw', 'score_176': 0.3879, 'score': 0.3661, 'diff': -0.0218, 'same_label': True, 'elapsed_s': 1.68}\n"}
+,{"stream_name":"stdout","time":353.230929374,"data":"INFO:     127.0.0.1:41038 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":353.23137707,"data":"[09:04:53]   detect {'unit_id': 'VulnerableToken.constructor', 'score_176': 0.9774, 'score': 0.9769, 'diff': -0.0005, 'same_label': True, 'elapsed_s': 0.96}\n"}
+,{"stream_name":"stdout","time":354.864383751,"data":"INFO:     127.0.0.1:41044 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":354.864833201,"data":"[09:04:54]   detect {'unit_id': 'VulnerableToken.mint', 'score_176': 0.8397, 'score': 0.8452, 'diff': 0.0055, 'same_label': True, 'elapsed_s': 1.63}\n"}
+,{"stream_name":"stdout","time":356.511382965,"data":"INFO:     127.0.0.1:41050 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":356.512185965,"data":"[09:04:56]   detect {'unit_id': 'VulnerableToken.transfer', 'score_176': 0.8591, 'score': 0.8425, 'diff': -0.0166, 'same_label': True, 'elapsed_s': 1.65}\n"}
+,{"stream_name":"stdout","time":376.368624111,"data":"INFO:     127.0.0.1:41066 - \"POST /api/v1/generate HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":376.370530433,"data":"[09:05:16]   generate short: {'elapsed_s': 19.8, 'new_tokens': 108, 'tokens_per_s': 5.45, 'text': \"A reentrancy vulnerability in Solidity occurs when an external contract calls back into the calling contract before the first call is completed, potentially allowing malicious actors to withdraw funds repeatedly. To prevent this, developers should ensure that all state changes are made before any external calls are executed, using the Checks-Effects-Interactions pattern. Additionally, using the `reentrancyGuard` modifier or employing the OpenZeppelin library's `ReentrancyGuard` contract can help protect against reentrancy attacks by locking critical sections of code during execution.\"}\n"}
+,{"stream_name":"stdout","time":383.276196379,"data":"INFO:     127.0.0.1:36394 - \"POST /api/v1/generate HTTP/1.1\" 500 Internal Server Error\n"}
+,{"stream_name":"stdout","time":383.276716948,"data":"[09:05:23]   generate long_prompt: {'error': 'HTTPError: HTTP Error 500: Internal Server Error', 'elapsed_s': 6.9}\n"}
+,{"stream_name":"stderr","time":383.316000077,"data":"ERROR:    Exception in ASGI application\n"}
+,{"stream_name":"stderr","time":383.316040361,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":383.31604702,"data":"  File \"/usr/local/lib/python3.13/dist-packages/uvicorn/protocols/http/httptools_impl.py\", line 422, in run_asgi\n"}
+,{"stream_name":"stderr","time":383.316052128,"data":"    result = await app(  # type: ignore[func-returns-value]\n"}
+,{"stream_name":"stderr","time":383.316057408,"data":"             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316062121,"data":"        self.scope, self.receive, self.send\n"}
+,{"stream_name":"stderr","time":383.316066785,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316071643,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316076113,"data":"    ^\n"}
+,{"stream_name":"stderr","time":383.316081151,"data":"  File \"/usr/local/lib/python3.13/dist-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__\n"}
+,{"stream_name":"stderr","time":383.31609703,"data":"    return await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316100413,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.31610351,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/applications.py\", line 1163, in __call__\n"}
+,{"stream_name":"stderr","time":383.31611041,"data":"    await super().__call__(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.3161143,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/applications.py\", line 96, in __call__\n"}
+,{"stream_name":"stderr","time":383.316118003,"data":"    await self.middleware_stack(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316121335,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/errors.py\", line 186, in __call__\n"}
+,{"stream_name":"stderr","time":383.316125164,"data":"    raise exc\n"}
+,{"stream_name":"stderr","time":383.316128181,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/errors.py\", line 164, in __call__\n"}
+,{"stream_name":"stderr","time":383.316131498,"data":"    await self.app(scope, receive, _send)\n"}
+,{"stream_name":"stderr","time":383.316134779,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/base.py\", line 203, in __call__\n"}
+,{"stream_name":"stderr","time":383.316138445,"data":"    response = await self.dispatch_func(request, call_next)\n"}
+,{"stream_name":"stderr","time":383.31614209,"data":"               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316145766,"data":"  File \"/kaggle/working/serve_v13_api.py\", line 136, in require_api_key\n"}
+,{"stream_name":"stderr","time":383.316149414,"data":"    return await call_next(request)\n"}
+,{"stream_name":"stderr","time":383.316152877,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316156272,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/base.py\", line 179, in call_next\n"}
+,{"stream_name":"stderr","time":383.3161601,"data":"    raise app_exc from app_exc.__cause__ or app_exc.__context__\n"}
+,{"stream_name":"stderr","time":383.316163648,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/base.py\", line 149, in coro\n"}
+,{"stream_name":"stderr","time":383.316167604,"data":"    await self.app(scope, receive_or_disconnect, send_no_error)\n"}
+,{"stream_name":"stderr","time":383.316171121,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/cors.py\", line 91, in __call__\n"}
+,{"stream_name":"stderr","time":383.316174866,"data":"    await self.simple_response(scope, receive, send, request_headers=headers)\n"}
+,{"stream_name":"stderr","time":383.316179355,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/cors.py\", line 149, in simple_response\n"}
+,{"stream_name":"stderr","time":383.316183225,"data":"    await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316186736,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n"}
+,{"stream_name":"stderr","time":383.316190512,"data":"    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316194264,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n"}
+,{"stream_name":"stderr","time":383.316198148,"data":"    raise exc\n"}
+,{"stream_name":"stderr","time":383.316201546,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n"}
+,{"stream_name":"stderr","time":383.316209193,"data":"    await app(scope, receive, sender)\n"}
+,{"stream_name":"stderr","time":383.316212688,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n"}
+,{"stream_name":"stderr","time":383.316216472,"data":"    await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316219886,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/routing.py\", line 678, in __call__\n"}
+,{"stream_name":"stderr","time":383.316223594,"data":"    await self.middleware_stack(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316227283,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 2734, in app\n"}
+,{"stream_name":"stderr","time":383.316230801,"data":"    await route.handle(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316234552,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 1281, in handle\n"}
+,{"stream_name":"stderr","time":383.3162382,"data":"    await super().handle(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316241618,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/routing.py\", line 284, in handle\n"}
+,{"stream_name":"stderr","time":383.316245079,"data":"    await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316248488,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 158, in app\n"}
+,{"stream_name":"stderr","time":383.316252253,"data":"    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":383.316255718,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n"}
+,{"stream_name":"stderr","time":383.316259628,"data":"    raise exc\n"}
+,{"stream_name":"stderr","time":383.316263041,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n"}
+,{"stream_name":"stderr","time":383.316266724,"data":"    await app(scope, receive, sender)\n"}
+,{"stream_name":"stderr","time":383.316270086,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 144, in app\n"}
+,{"stream_name":"stderr","time":383.316273674,"data":"    response = await f(request)\n"}
+,{"stream_name":"stderr","time":383.316276855,"data":"               ^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316280744,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 706, in app\n"}
+,{"stream_name":"stderr","time":383.316284125,"data":"    raw_response = await run_endpoint_function(\n"}
+,{"stream_name":"stderr","time":383.316287885,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316291806,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.316295635,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316298845,"data":"    ^\n"}
+,{"stream_name":"stderr","time":383.316302106,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 354, in run_endpoint_function\n"}
+,{"stream_name":"stderr","time":383.316305947,"data":"    return await run_in_threadpool(dependant.call, **values)\n"}
+,{"stream_name":"stderr","time":383.316309725,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316313115,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n"}
+,{"stream_name":"stderr","time":383.316320186,"data":"    return await anyio.to_thread.run_sync(func)\n"}
+,{"stream_name":"stderr","time":383.316323803,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316327207,"data":"  File \"/usr/local/lib/python3.13/dist-packages/anyio/to_thread.py\", line 65, in run_sync\n"}
+,{"stream_name":"stderr","time":383.316330773,"data":"    return await get_async_backend().run_sync_in_worker_thread(\n"}
+,{"stream_name":"stderr","time":383.316334207,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316338119,"data":"        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter\n"}
+,{"stream_name":"stderr","time":383.316341747,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316345153,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316348481,"data":"    ^\n"}
+,{"stream_name":"stderr","time":383.316351644,"data":"  File \"/usr/local/lib/python3.13/dist-packages/anyio/_backends/_asyncio.py\", line 2706, in run_sync_in_worker_thread\n"}
+,{"stream_name":"stderr","time":383.31635545,"data":"    return await future\n"}
+,{"stream_name":"stderr","time":383.31635875,"data":"           ^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316362065,"data":"  File \"/usr/local/lib/python3.13/dist-packages/anyio/_backends/_asyncio.py\", line 1100, in run\n"}
+,{"stream_name":"stderr","time":383.316365728,"data":"    result = context.run(func, *args)\n"}
+,{"stream_name":"stderr","time":383.316369265,"data":"  File \"/kaggle/working/serve_v13_api.py\", line 437, in generate_text\n"}
+,{"stream_name":"stderr","time":383.316372838,"data":"    output_ids = CONTAINER.causal_model.generate(\n"}
+,{"stream_name":"stderr","time":383.316376217,"data":"        **inputs,\n"}
+,{"stream_name":"stderr","time":383.316379423,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.31638288,"data":"        pad_token_id=CONTAINER.tokenizer.pad_token_id or CONTAINER.tokenizer.eos_token_id,\n"}
+,{"stream_name":"stderr","time":383.316386381,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316389403,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 1035, in generate\n"}
+,{"stream_name":"stderr","time":383.316393166,"data":"    return self.get_base_model().generate(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316396682,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316400004,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":383.316403853,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316407595,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 2802, in generate\n"}
+,{"stream_name":"stderr","time":383.316411435,"data":"    result = decoding_method(\n"}
+,{"stream_name":"stderr","time":383.316414769,"data":"        self,\n"}
+,{"stream_name":"stderr","time":383.316418154,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.31642165,"data":"        **model_kwargs,\n"}
+,{"stream_name":"stderr","time":383.316425084,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316428343,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 3002, in _sample\n"}
+,{"stream_name":"stderr","time":383.316432681,"data":"    outputs = self._prefill(\n"}
+,{"stream_name":"stderr","time":383.316436025,"data":"        input_ids,\n"}
+,{"stream_name":"stderr","time":383.316442856,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.316446399,"data":"        is_first_iteration=not generation_config.is_assistant,\n"}
+,{"stream_name":"stderr","time":383.316449916,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316453173,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 4109, in _prefill\n"}
+,{"stream_name":"stderr","time":383.316456683,"data":"    return self(**model_inputs, return_dict=True)\n"}
+,{"stream_name":"stderr","time":383.3164606,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":383.316464262,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316467715,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316471107,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":383.316474784,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316478643,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 939, in wrapper\n"}
+,{"stream_name":"stderr","time":383.316483115,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316486634,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 452, in forward\n"}
+,{"stream_name":"stderr","time":383.316490537,"data":"    outputs: BaseModelOutputWithPast = self.model(\n"}
+,{"stream_name":"stderr","time":383.316493883,"data":"                                       ~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":383.316497504,"data":"        input_ids=input_ids,\n"}
+,{"stream_name":"stderr","time":383.316500927,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316504182,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.316507556,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":383.316510985,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.31651439,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316517768,"data":"    ^\n"}
+,{"stream_name":"stderr","time":383.31652097,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":383.31652471,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316528271,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316531884,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":383.316535579,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316539061,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1068, in wrapper\n"}
+,{"stream_name":"stderr","time":383.316542889,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316546577,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 286, in wrapper\n"}
+,{"stream_name":"stderr","time":383.316550188,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316553686,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 388, in forward\n"}
+,{"stream_name":"stderr","time":383.316560418,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":383.316564016,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":383.316567428,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.316571251,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":383.316574569,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316578159,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 109, in __call__\n"}
+,{"stream_name":"stderr","time":383.316581851,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.31658543,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316588838,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":383.316592487,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316596081,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316616158,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":383.316620084,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":383.316624224,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":383.316627779,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.316631309,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 282, in forward\n"}
+,{"stream_name":"stderr","time":383.316635416,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":383.31663903,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":383.316642583,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":383.316646507,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316650446,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.316656562,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":383.316693884,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.316710253,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.316727374,"data":"    ^\n"}
+,{"stream_name":"stderr","time":383.31674248,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":383.316760904,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.31712353,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.317160418,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":383.317220761,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":383.317282739,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":383.317343004,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":383.317383801,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 220, in forward\n"}
+,{"stream_name":"stderr","time":383.317441559,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":383.317501557,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":383.317529953,"data":"        self,\n"}
+,{"stream_name":"stderr","time":383.317559381,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":383.317622833,"data":"    ...\u003c7 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.317662522,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":383.317692768,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":383.317726643,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.317783443,"data":"    ^\n"}
+,{"stream_name":"stderr","time":383.317856795,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 158, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":383.317918204,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":383.317987649,"data":"        query,\n"}
+,{"stream_name":"stderr","time":383.318052155,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":383.318096463,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":383.318141381,"data":"    )\n"}
+,{"stream_name":"stderr","time":383.31817218,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 396.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 360.81 MiB is free. Including non-PyTorch memory, this process has 14.21 GiB memory in use. Of the allocated memory 13.90 GiB is allocated by PyTorch, and 186.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":383.318220592,"data":"INFO:     Shutting down\n"}
+,{"stream_name":"stderr","time":383.416700716,"data":"INFO:     Waiting for application shutdown.\n"}
+,{"stream_name":"stderr","time":383.416722387,"data":"INFO:     Application shutdown complete.\n"}
+,{"stream_name":"stderr","time":383.416790118,"data":"INFO:     Finished server process [165]\n"}
+,{"stream_name":"stdout","time":383.691937584,"data":"[09:05:23] Khởi động server (dtype fp16)...\n"}
+,{"stream_name":"stderr","time":386.097050842,"data":"2026-11-25 09:05:26 [INFO] ════════════════════════════════════════════════════════════════════\n"}
+,{"stream_name":"stderr","time":386.097096158,"data":"2026-11-25 09:05:26 [INFO]   KHỞI TẠO MÔ HÌNH V13 TRÊN GPU 0\n"}
+,{"stream_name":"stderr","time":386.097102806,"data":"2026-11-25 09:05:26 [INFO]   Target Device : cuda:0\n"}
+,{"stream_name":"stderr","time":386.09710687,"data":"2026-11-25 09:05:26 [INFO]   Base Model    : /tmp/Qwen2.5-Coder-14B-Instruct\n"}
+,{"stream_name":"stderr","time":386.097110096,"data":"2026-11-25 09:05:26 [INFO]   Adapter Dir   : /kaggle/input/datasets/thanhphuocjr/llm-bscvm-v13-adapter\n"}
+,{"stream_name":"stderr","time":386.097114872,"data":"2026-11-25 09:05:26 [INFO]   Compute dtype : fp16\n"}
+,{"stream_name":"stderr","time":386.097310405,"data":"2026-11-25 09:05:26 [INFO] ════════════════════════════════════════════════════════════════════\n"}
+,{"stream_name":"stderr","time":386.157176896,"data":"2026-11-25 09:05:26 [INFO] Loaded threshold config: best_threshold = 0.7\n"}
+,{"stream_name":"stderr","time":391.42276795,"data":"2026-11-25 09:05:31 [INFO] NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stderr","time":391.887488446,"data":"2026-11-25 09:05:31 [INFO] ==\u003e [1/3] Đang nạp tokenizer...\n"}
+,{"stream_name":"stderr","time":394.747840817,"data":"2026-11-25 09:05:34 [INFO] ==\u003e [2/3] Đang nạp backbone từ /tmp/Qwen2.5-Coder-14B-Instruct...\n"}
+,{"stream_name":"stderr","time":394.751843512,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":510.573731558,"data":"\rLoading weights:   0%|          | 0/579 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/579 [00:06\u003c1:02:47,  6.52s/it]\rLoading weights:   0%|          | 2/579 [00:13\u003c1:02:46,  6.53s/it]\rLoading weights:   1%|          | 4/579 [00:13\u003c25:20,  2.64s/it]  \rLoading weights:   1%|          | 5/579 [00:14\u003c19:01,  1.99s/it]\rLoading weights:   1%|          | 6/579 [00:14\u003c14:48,  1.55s/it]\rLoading weights:   2%|▏         | 10/579 [00:15\u003c05:40,  1.67it/s]\rLoading weights:   2%|▏         | 12/579 [00:15\u003c04:11,  2.25it/s]\rLoading weights:   3%|▎         | 16/579 [00:15\u003c02:53,  3.24it/s]\rLoading weights:   3%|▎         | 17/579 [00:16\u003c03:13,  2.90it/s]\rLoading weights:   3%|▎         | 18/579 [00:16\u003c03:34,  2.62it/s]\rLoading weights:   4%|▍         | 22/579 [00:17\u003c02:03,  4.51it/s]\rLoading weights:   4%|▍         | 24/579 [00:17\u003c01:45,  5.26it/s]\rLoading weights:   5%|▍         | 28/579 [00:18\u003c01:37,  5.67it/s]\rLoading weights:   5%|▌         | 29/579 [00:18\u003c02:05,  4.39it/s]\rLoading weights:   5%|▌         | 30/579 [00:19\u003c02:34,  3.55it/s]\rLoading weights:   6%|▌         | 34/579 [00:19\u003c01:35,  5.68it/s]\rLoading weights:   6%|▌         | 36/579 [00:19\u003c01:23,  6.51it/s]\rLoading weights:   7%|▋         | 40/579 [00:20\u003c01:23,  6.45it/s]\rLoading weights:   7%|▋         | 41/579 [00:20\u003c01:51,  4.81it/s]\rLoading weights:   7%|▋         | 42/579 [00:21\u003c02:21,  3.80it/s]\rLoading weights:   8%|▊         | 48/579 [00:21\u003c01:04,  8.18it/s]\rLoading weights:   9%|▉         | 52/579 [00:21\u003c01:06,  7.89it/s]\rLoading weights:   9%|▉         | 54/579 [00:23\u003c01:51,  4.70it/s]\rLoading weights:  10%|█         | 58/579 [00:23\u003c01:20,  6.47it/s]\rLoading weights:  10%|█         | 60/579 [00:23\u003c01:14,  6.94it/s]\rLoading weights:  11%|█         | 64/579 [00:24\u003c01:17,  6.65it/s]\rLoading weights:  11%|█▏        | 66/579 [00:25\u003c02:01,  4.21it/s]\rLoading weights:  12%|█▏        | 70/579 [00:25\u003c01:26,  5.90it/s]\rLoading weights:  12%|█▏        | 72/579 [00:25\u003c01:19,  6.38it/s]\rLoading weights:  13%|█▎        | 76/579 [00:26\u003c01:16,  6.54it/s]\rLoading weights:  13%|█▎        | 77/579 [00:26\u003c01:41,  4.97it/s]\rLoading weights:  13%|█▎        | 78/579 [00:27\u003c01:44,  4.78it/s]\rLoading weights:  14%|█▍        | 82/579 [00:27\u003c01:08,  7.29it/s]\rLoading weights:  15%|█▍        | 84/579 [00:27\u003c01:03,  7.85it/s]\rLoading weights:  15%|█▌        | 88/579 [00:28\u003c01:04,  7.56it/s]\rLoading weights:  15%|█▌        | 89/579 [00:28\u003c01:31,  5.34it/s]\rLoading weights:  16%|█▌        | 90/579 [00:29\u003c02:00,  4.07it/s]\rLoading weights:  16%|█▌        | 94/579 [00:29\u003c01:17,  6.26it/s]\rLoading weights:  17%|█▋        | 96/579 [00:29\u003c01:08,  7.04it/s]\rLoading weights:  17%|█▋        | 100/579 [00:30\u003c01:11,  6.74it/s]\rLoading weights:  17%|█▋        | 101/579 [00:30\u003c01:36,  4.96it/s]\rLoading weights:  18%|█▊        | 102/579 [00:31\u003c02:03,  3.87it/s]\rLoading weights:  18%|█▊        | 106/579 [00:31\u003c01:16,  6.15it/s]\rLoading weights:  19%|█▊        | 108/579 [00:31\u003c01:10,  6.72it/s]\rLoading weights:  19%|█▉        | 112/579 [00:32\u003c01:10,  6.60it/s]\rLoading weights:  20%|█▉        | 113/579 [00:33\u003c01:35,  4.88it/s]\rLoading weights:  20%|█▉        | 114/579 [00:33\u003c02:01,  3.83it/s]\rLoading weights:  20%|██        | 118/579 [00:33\u003c01:15,  6.10it/s]\rLoading weights:  21%|██        | 120/579 [00:34\u003c01:08,  6.73it/s]\rLoading weights:  21%|██▏       | 124/579 [00:34\u003c01:09,  6.56it/s]\rLoading weights:  22%|██▏       | 125/579 [00:35\u003c01:33,  4.86it/s]\rLoading weights:  22%|██▏       | 126/579 [00:35\u003c01:59,  3.80it/s]\rLoading weights:  22%|██▏       | 130/579 [00:35\u003c01:13,  6.09it/s]\rLoading weights:  23%|██▎       | 132/579 [00:36\u003c01:06,  6.70it/s]\rLoading weights:  23%|██▎       | 136/579 [00:36\u003c01:07,  6.55it/s]\rLoading weights:  24%|██▎       | 137/579 [00:37\u003c01:31,  4.86it/s]\rLoading weights:  24%|██▍       | 138/579 [00:37\u003c01:55,  3.83it/s]\rLoading weights:  25%|██▍       | 142/579 [00:38\u003c01:11,  6.11it/s]\rLoading weights:  25%|██▍       | 144/579 [00:38\u003c01:04,  6.72it/s]\rLoading weights:  26%|██▌       | 148/579 [00:38\u003c01:05,  6.57it/s]\rLoading weights:  26%|██▌       | 149/579 [00:39\u003c01:28,  4.87it/s]\rLoading weights:  26%|██▌       | 150/579 [00:40\u003c01:52,  3.83it/s]\rLoading weights:  27%|██▋       | 154/579 [00:40\u003c01:09,  6.11it/s]\rLoading weights:  27%|██▋       | 156/579 [00:40\u003c01:02,  6.72it/s]\rLoading weights:  28%|██▊       | 160/579 [00:41\u003c01:03,  6.55it/s]\rLoading weights:  28%|██▊       | 161/579 [00:41\u003c01:26,  4.86it/s]\rLoading weights:  28%|██▊       | 162/579 [00:42\u003c01:49,  3.82it/s]\rLoading weights:  29%|██▊       | 166/579 [00:42\u003c01:07,  6.10it/s]\rLoading weights:  29%|██▉       | 168/579 [00:42\u003c01:01,  6.72it/s]\rLoading weights:  30%|██▉       | 172/579 [00:43\u003c01:02,  6.52it/s]\rLoading weights:  30%|██▉       | 173/579 [00:43\u003c01:23,  4.84it/s]\rLoading weights:  30%|███       | 174/579 [00:44\u003c01:45,  3.84it/s]\rLoading weights:  31%|███       | 178/579 [00:44\u003c01:04,  6.20it/s]\rLoading weights:  31%|███       | 180/579 [00:44\u003c00:58,  6.79it/s]\rLoading weights:  32%|███▏      | 184/579 [00:45\u003c00:59,  6.62it/s]\rLoading weights:  32%|███▏      | 185/579 [00:46\u003c01:20,  4.91it/s]\rLoading weights:  32%|███▏      | 186/579 [00:46\u003c01:42,  3.85it/s]\rLoading weights:  33%|███▎      | 190/579 [00:46\u003c01:03,  6.13it/s]\rLoading weights:  33%|███▎      | 192/579 [00:47\u003c00:57,  6.77it/s]\rLoading weights:  34%|███▍      | 196/579 [00:47\u003c00:58,  6.52it/s]\rLoading weights:  34%|███▍      | 197/579 [00:48\u003c01:18,  4.89it/s]\rLoading weights:  34%|███▍      | 198/579 [00:48\u003c01:39,  3.84it/s]\rLoading weights:  35%|███▍      | 202/579 [00:49\u003c01:02,  6.03it/s]\rLoading weights:  35%|███▌      | 204/579 [00:49\u003c00:56,  6.68it/s]\rLoading weights:  36%|███▌      | 208/579 [00:49\u003c00:56,  6.57it/s]\rLoading weights:  36%|███▌      | 209/579 [00:50\u003c01:16,  4.85it/s]\rLoading weights:  36%|███▋      | 210/579 [00:51\u003c01:36,  3.84it/s]\rLoading weights:  37%|███▋      | 214/579 [00:51\u003c01:00,  6.08it/s]\rLoading weights:  37%|███▋      | 216/579 [00:51\u003c00:53,  6.74it/s]\rLoading weights:  38%|███▊      | 220/579 [00:52\u003c00:54,  6.55it/s]\rLoading weights:  38%|███▊      | 221/579 [00:52\u003c01:13,  4.85it/s]\rLoading weights:  38%|███▊      | 222/579 [00:53\u003c01:33,  3.81it/s]\rLoading weights:  39%|███▉      | 226/579 [00:53\u003c00:57,  6.09it/s]\rLoading weights:  39%|███▉      | 228/579 [00:53\u003c00:52,  6.70it/s]\rLoading weights:  40%|████      | 232/579 [00:54\u003c00:53,  6.54it/s]\rLoading weights:  40%|████      | 233/579 [00:54\u003c01:11,  4.85it/s]\rLoading weights:  40%|████      | 234/579 [00:55\u003c01:30,  3.81it/s]\rLoading weights:  41%|████      | 238/579 [00:55\u003c00:55,  6.09it/s]\rLoading weights:  41%|████▏     | 240/579 [00:55\u003c00:50,  6.70it/s]\rLoading weights:  42%|████▏     | 244/579 [00:56\u003c00:51,  6.54it/s]\rLoading weights:  42%|████▏     | 245/579 [00:57\u003c01:08,  4.84it/s]\rLoading weights:  42%|████▏     | 246/579 [00:57\u003c01:27,  3.82it/s]\rLoading weights:  43%|████▎     | 250/579 [00:57\u003c00:54,  6.09it/s]\rLoading weights:  44%|████▎     | 252/579 [00:58\u003c00:48,  6.69it/s]\rLoading weights:  44%|████▍     | 256/579 [00:58\u003c00:49,  6.53it/s]\rLoading weights:  44%|████▍     | 257/579 [00:59\u003c01:06,  4.85it/s]\rLoading weights:  45%|████▍     | 258/579 [00:59\u003c01:24,  3.82it/s]\rLoading weights:  45%|████▌     | 262/579 [00:59\u003c00:52,  6.07it/s]\rLoading weights:  46%|████▌     | 264/579 [01:00\u003c00:47,  6.69it/s]\rLoading weights:  46%|████▋     | 268/579 [01:00\u003c00:47,  6.53it/s]\rLoading weights:  46%|████▋     | 269/579 [01:01\u003c01:04,  4.84it/s]\rLoading weights:  47%|████▋     | 270/579 [01:01\u003c01:21,  3.81it/s]\rLoading weights:  47%|████▋     | 274/579 [01:02\u003c00:50,  6.08it/s]\rLoading weights:  48%|████▊     | 276/579 [01:02\u003c00:45,  6.73it/s]\rLoading weights:  48%|████▊     | 280/579 [01:02\u003c00:44,  6.65it/s]\rLoading weights:  49%|████▊     | 281/579 [01:03\u003c01:00,  4.91it/s]\rLoading weights:  49%|████▊     | 282/579 [01:04\u003c01:17,  3.83it/s]\rLoading weights:  49%|████▉     | 286/579 [01:04\u003c00:47,  6.15it/s]\rLoading weights:  50%|████▉     | 288/579 [01:04\u003c00:42,  6.78it/s]\rLoading weights:  50%|█████     | 292/579 [01:05\u003c00:43,  6.59it/s]\rLoading weights:  51%|█████     | 293/579 [01:05\u003c00:58,  4.85it/s]\rLoading weights:  51%|█████     | 294/579 [01:06\u003c01:14,  3.83it/s]\rLoading weights:  51%|█████▏    | 298/579 [01:06\u003c00:45,  6.15it/s]\rLoading weights:  52%|█████▏    | 300/579 [01:06\u003c00:41,  6.80it/s]\rLoading weights:  53%|█████▎    | 304/579 [01:07\u003c00:41,  6.59it/s]\rLoading weights:  53%|█████▎    | 305/579 [01:07\u003c00:57,  4.79it/s]\rLoading weights:  53%|█████▎    | 306/579 [01:08\u003c01:11,  3.83it/s]\rLoading weights:  54%|█████▎    | 310/579 [01:08\u003c00:43,  6.12it/s]\rLoading weights:  54%|█████▍    | 312/579 [01:08\u003c00:39,  6.75it/s]\rLoading weights:  55%|█████▍    | 316/579 [01:09\u003c00:40,  6.56it/s]\rLoading weights:  55%|█████▍    | 317/579 [01:10\u003c00:53,  4.86it/s]\rLoading weights:  55%|█████▍    | 318/579 [01:10\u003c01:08,  3.83it/s]\rLoading weights:  56%|█████▌    | 322/579 [01:10\u003c00:42,  6.11it/s]\rLoading weights:  56%|█████▌    | 324/579 [01:11\u003c00:37,  6.73it/s]\rLoading weights:  57%|█████▋    | 328/579 [01:11\u003c00:38,  6.57it/s]\rLoading weights:  57%|█████▋    | 329/579 [01:12\u003c00:51,  4.88it/s]\rLoading weights:  57%|█████▋    | 330/579 [01:12\u003c01:04,  3.83it/s]\rLoading weights:  58%|█████▊    | 334/579 [01:13\u003c00:39,  6.13it/s]\rLoading weights:  58%|█████▊    | 336/579 [01:13\u003c00:36,  6.74it/s]\rLoading weights:  59%|█████▊    | 340/579 [01:13\u003c00:36,  6.56it/s]\rLoading weights:  59%|█████▉    | 341/579 [01:14\u003c00:49,  4.85it/s]\rLoading weights:  59%|█████▉    | 342/579 [01:15\u003c01:02,  3.82it/s]\rLoading weights:  60%|█████▉    | 346/579 [01:15\u003c00:38,  6.09it/s]\rLoading weights:  60%|██████    | 348/579 [01:15\u003c00:34,  6.71it/s]\rLoading weights:  61%|██████    | 352/579 [01:16\u003c00:34,  6.54it/s]\rLoading weights:  61%|██████    | 353/579 [01:16\u003c00:46,  4.86it/s]\rLoading weights:  61%|██████    | 354/579 [01:17\u003c00:58,  3.81it/s]\rLoading weights:  62%|██████▏   | 358/579 [01:17\u003c00:36,  6.09it/s]\rLoading weights:  62%|██████▏   | 360/579 [01:17\u003c00:32,  6.71it/s]\rLoading weights:  63%|██████▎   | 364/579 [01:18\u003c00:32,  6.54it/s]\rLoading weights:  63%|██████▎   | 365/579 [01:18\u003c00:44,  4.85it/s]\rLoading weights:  63%|██████▎   | 366/579 [01:19\u003c00:55,  3.81it/s]\rLoading weights:  64%|██████▍   | 370/579 [01:19\u003c00:34,  6.07it/s]\rLoading weights:  64%|██████▍   | 372/579 [01:19\u003c00:30,  6.72it/s]\rLoading weights:  65%|██████▍   | 376/579 [01:20\u003c00:30,  6.59it/s]\rLoading weights:  65%|██████▌   | 377/579 [01:20\u003c00:40,  4.96it/s]\rLoading weights:  65%|██████▌   | 378/579 [01:21\u003c00:51,  3.92it/s]\rLoading weights:  66%|██████▌   | 382/579 [01:21\u003c00:31,  6.28it/s]\rLoading weights:  66%|██████▋   | 384/579 [01:21\u003c00:28,  6.93it/s]\rLoading weights:  67%|██████▋   | 388/579 [01:22\u003c00:28,  6.82it/s]\rLoading weights:  67%|██████▋   | 389/579 [01:23\u003c00:37,  5.09it/s]\rLoading weights:  67%|██████▋   | 390/579 [01:23\u003c00:46,  4.02it/s]\rLoading weights:  68%|██████▊   | 394/579 [01:23\u003c00:28,  6.40it/s]\rLoading weights:  68%|██████▊   | 396/579 [01:23\u003c00:25,  7.07it/s]\rLoading weights:  69%|██████▉   | 400/579 [01:24\u003c00:26,  6.84it/s]\rLoading weights:  69%|██████▉   | 401/579 [01:25\u003c00:35,  5.05it/s]\rLoading weights:  69%|██████▉   | 402/579 [01:25\u003c00:44,  3.95it/s]\rLoading weights:  70%|███████   | 406/579 [01:25\u003c00:27,  6.34it/s]\rLoading weights:  70%|███████   | 408/579 [01:26\u003c00:24,  6.99it/s]\rLoading weights:  71%|███████   | 412/579 [01:26\u003c00:24,  6.80it/s]\rLoading weights:  71%|███████▏  | 413/579 [01:27\u003c00:32,  5.06it/s]\rLoading weights:  72%|███████▏  | 414/579 [01:27\u003c00:41,  3.99it/s]\rLoading weights:  72%|███████▏  | 418/579 [01:27\u003c00:25,  6.36it/s]\rLoading weights:  73%|███████▎  | 420/579 [01:28\u003c00:22,  7.02it/s]\rLoading weights:  73%|███████▎  | 424/579 [01:28\u003c00:22,  6.82it/s]\rLoading weights:  73%|███████▎  | 425/579 [01:29\u003c00:30,  5.05it/s]\rLoading weights:  74%|███████▎  | 426/579 [01:29\u003c00:38,  3.96it/s]\rLoading weights:  74%|███████▍  | 430/579 [01:30\u003c00:23,  6.31it/s]\rLoading weights:  75%|███████▍  | 432/579 [01:30\u003c00:21,  6.98it/s]\rLoading weights:  75%|███████▌  | 436/579 [01:30\u003c00:20,  6.85it/s]\rLoading weights:  75%|███████▌  | 437/579 [01:31\u003c00:27,  5.09it/s]\rLoading weights:  76%|███████▌  | 438/579 [01:31\u003c00:35,  4.02it/s]\rLoading weights:  76%|███████▋  | 442/579 [01:32\u003c00:21,  6.44it/s]\rLoading weights:  77%|███████▋  | 444/579 [01:32\u003c00:19,  7.08it/s]\rLoading weights:  77%|███████▋  | 448/579 [01:32\u003c00:19,  6.83it/s]\rLoading weights:  78%|███████▊  | 449/579 [01:33\u003c00:25,  5.12it/s]\rLoading weights:  78%|███████▊  | 450/579 [01:34\u003c00:32,  4.02it/s]\rLoading weights:  78%|███████▊  | 454/579 [01:34\u003c00:19,  6.40it/s]\rLoading weights:  79%|███████▉  | 456/579 [01:34\u003c00:17,  7.04it/s]\rLoading weights:  79%|███████▉  | 460/579 [01:35\u003c00:17,  6.89it/s]\rLoading weights:  80%|███████▉  | 461/579 [01:35\u003c00:23,  5.07it/s]\rLoading weights:  80%|███████▉  | 462/579 [01:36\u003c00:29,  3.99it/s]\rLoading weights:  80%|████████  | 466/579 [01:36\u003c00:17,  6.38it/s]\rLoading weights:  81%|████████  | 468/579 [01:36\u003c00:15,  7.04it/s]\rLoading weights:  82%|████████▏ | 472/579 [01:37\u003c00:15,  6.83it/s]\rLoading weights:  82%|████████▏ | 473/579 [01:37\u003c00:20,  5.08it/s]\rLoading weights:  82%|████████▏ | 474/579 [01:38\u003c00:26,  4.00it/s]\rLoading weights:  83%|████████▎ | 478/579 [01:38\u003c00:15,  6.38it/s]\rLoading weights:  83%|████████▎ | 480/579 [01:38\u003c00:14,  7.04it/s]\rLoading weights:  84%|████████▎ | 484/579 [01:39\u003c00:13,  6.84it/s]\rLoading weights:  84%|████████▍ | 485/579 [01:39\u003c00:18,  5.06it/s]\rLoading weights:  84%|████████▍ | 486/579 [01:40\u003c00:23,  3.98it/s]\rLoading weights:  85%|████████▍ | 490/579 [01:40\u003c00:13,  6.36it/s]\rLoading weights:  85%|████████▍ | 492/579 [01:40\u003c00:12,  7.02it/s]\rLoading weights:  86%|████████▌ | 496/579 [01:41\u003c00:12,  6.91it/s]\rLoading weights:  86%|████████▌ | 497/579 [01:41\u003c00:15,  5.14it/s]\rLoading weights:  86%|████████▌ | 498/579 [01:42\u003c00:19,  4.06it/s]\rLoading weights:  87%|████████▋ | 502/579 [01:42\u003c00:11,  6.49it/s]\rLoading weights:  87%|████████▋ | 504/579 [01:42\u003c00:10,  7.12it/s]\rLoading weights:  88%|████████▊ | 508/579 [01:43\u003c00:10,  6.89it/s]\rLoading weights:  88%|████████▊ | 509/579 [01:43\u003c00:13,  5.11it/s]\rLoading weights:  88%|████████▊ | 510/579 [01:44\u003c00:17,  4.00it/s]\rLoading weights:  89%|████████▉ | 514/579 [01:44\u003c00:10,  6.40it/s]\rLoading weights:  89%|████████▉ | 516/579 [01:44\u003c00:08,  7.06it/s]\rLoading weights:  90%|████████▉ | 520/579 [01:45\u003c00:08,  6.86it/s]\rLoading weights:  90%|████████▉ | 521/579 [01:45\u003c00:11,  5.09it/s]\rLoading weights:  90%|█████████ | 522/579 [01:46\u003c00:14,  4.03it/s]\rLoading weights:  91%|█████████ | 526/579 [01:46\u003c00:08,  6.45it/s]\rLoading weights:  91%|█████████ | 528/579 [01:46\u003c00:07,  7.08it/s]\rLoading weights:  92%|█████████▏| 532/579 [01:47\u003c00:06,  6.88it/s]\rLoading weights:  92%|█████████▏| 533/579 [01:48\u003c00:08,  5.12it/s]\rLoading weights:  92%|█████████▏| 534/579 [01:48\u003c00:11,  4.03it/s]\rLoading weights:  93%|█████████▎| 538/579 [01:48\u003c00:06,  6.44it/s]\rLoading weights:  93%|█████████▎| 540/579 [01:48\u003c00:05,  7.08it/s]\rLoading weights:  94%|█████████▍| 544/579 [01:49\u003c00:05,  6.93it/s]\rLoading weights:  94%|█████████▍| 545/579 [01:50\u003c00:06,  5.13it/s]\rLoading weights:  94%|█████████▍| 546/579 [01:50\u003c00:08,  4.02it/s]\rLoading weights:  95%|█████████▍| 550/579 [01:50\u003c00:04,  6.43it/s]\rLoading weights:  95%|█████████▌| 552/579 [01:51\u003c00:03,  7.10it/s]\rLoading weights:  96%|█████████▌| 556/579 [01:51\u003c00:03,  6.90it/s]\rLoading weights:  96%|█████████▌| 557/579 [01:52\u003c00:04,  5.10it/s]\rLoading weights:  96%|█████████▋| 558/579 [01:52\u003c00:05,  4.00it/s]\rLoading weights:  97%|█████████▋| 562/579 [01:52\u003c00:02,  6.37it/s]\rLoading weights:  97%|█████████▋| 564/579 [01:53\u003c00:02,  7.04it/s]\rLoading weights:  98%|█████████▊| 568/579 [01:53\u003c00:01,  6.85it/s]\rLoading weights:  98%|█████████▊| 569/579 [01:54\u003c00:01,  5.10it/s]\rLoading weights:  98%|█████████▊| 570/579 [01:54\u003c00:02,  4.03it/s]\rLoading weights:  99%|█████████▉| 574/579 [01:55\u003c00:00,  6.46it/s]\rLoading weights:  99%|█████████▉| 576/579 [01:55\u003c00:00,  7.11it/s]\rLoading weights: 100%|██████████| 579/579 [01:55\u003c00:00,  5.02it/s]\n"}
+,{"stream_name":"stderr","time":510.771621711,"data":"2026-11-25 09:07:30 [INFO] ==\u003e [3/3] Đang gắn LoRA adapter từ /kaggle/input/datasets/thanhphuocjr/llm-bscvm-v13-adapter...\n"}
+,{"stream_name":"stderr","time":519.991217003,"data":"2026-11-25 09:07:39 [INFO]   • Đã nạp thành công score_head tensor: base_model.model.score.weight torch.Size([2, 5120])\n"}
+,{"stream_name":"stderr","time":520.004192956,"data":"2026-11-25 09:07:39 [INFO]   • Đã nạp thành công line_head từ /kaggle/input/datasets/thanhphuocjr/llm-bscvm-v13-adapter/line_head.pt\n"}
+,{"stream_name":"stderr","time":520.004220774,"data":"2026-11-25 09:07:39 [INFO] ✅ KHỞI ĐỘNG XONG MÔ HÌNH V13 TRONG 133.9s! ĐÃ SẴN SÀNG PHỤC VỤ API.\n"}
+,{"stream_name":"stderr","time":520.094930918,"data":"INFO:     Started server process [190]\n"}
+,{"stream_name":"stderr","time":520.094972128,"data":"INFO:     Waiting for application startup.\n"}
+,{"stream_name":"stderr","time":520.096457921,"data":"INFO:     Application startup complete.\n"}
+,{"stream_name":"stderr","time":520.101996741,"data":"INFO:     Uvicorn running on http://127.0.0.1:6868 (Press CTRL+C to quit)\n"}
+,{"stream_name":"stdout","time":523.720919274,"data":"INFO:     127.0.0.1:49040 - \"GET /api/v1/health HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":523.72141207,"data":"[09:07:43] Server sẵn sàng sau 140s: {'status': 'ready', 'gpu_device': 'Tesla T4', 'vram_used_mb': 10522.3, 'vram_total_mb': 14911.7, 'model_name': 'qwen25-v13-14b-detector-final', 'base_model': '/tmp/Qwen2.5-Coder-14B-Instruct', 'best_threshold': 0.7, 'dtype': 'fp16', 'uptime_seconds': 137.8}\n"}
+,{"stream_name":"stdout","time":525.949544553,"data":"INFO:     127.0.0.1:49046 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":525.950591133,"data":"[09:07:45]   detect {'unit_id': 'VulnerableBank.deposit', 'score_176': 0.6759, 'score': 0.6355, 'diff': -0.0404, 'same_label': True, 'elapsed_s': 2.23}\n"}
+,{"stream_name":"stdout","time":526.450005345,"data":"INFO:     127.0.0.1:49048 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":526.450545718,"data":"[09:07:46]   detect {'unit_id': 'VulnerableBank.withdraw', 'score_176': 0.8853, 'score': 0.8691, 'diff': -0.0162, 'same_label': True, 'elapsed_s': 0.5}\n"}
+,{"stream_name":"stdout","time":526.957536021,"data":"INFO:     127.0.0.1:49064 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":526.958090358,"data":"[09:07:46]   detect {'unit_id': 'SafeBank.withdraw', 'score_176': 0.3879, 'score': 0.3536, 'diff': -0.0343, 'same_label': True, 'elapsed_s': 0.51}\n"}
+,{"stream_name":"stdout","time":527.244295845,"data":"INFO:     127.0.0.1:49080 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":527.245003716,"data":"[09:07:47]   detect {'unit_id': 'VulnerableToken.constructor', 'score_176': 0.9774, 'score': 0.9788, 'diff': 0.0014, 'same_label': True, 'elapsed_s': 0.29}\n"}
+,{"stream_name":"stdout","time":527.733234591,"data":"INFO:     127.0.0.1:49086 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":527.734056183,"data":"[09:07:47]   detect {'unit_id': 'VulnerableToken.mint', 'score_176': 0.8397, 'score': 0.8378, 'diff': -0.0019, 'same_label': True, 'elapsed_s': 0.49}\n"}
+,{"stream_name":"stdout","time":528.228761779,"data":"INFO:     127.0.0.1:49090 - \"POST /api/v1/detect HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":528.229259142,"data":"[09:07:48]   detect {'unit_id': 'VulnerableToken.transfer', 'score_176': 0.8591, 'score': 0.8587, 'diff': -0.0004, 'same_label': True, 'elapsed_s': 0.5}\n"}
+,{"stream_name":"stdout","time":540.384532618,"data":"INFO:     127.0.0.1:49096 - \"POST /api/v1/generate HTTP/1.1\" 200 OK\n"}
+,{"stream_name":"stdout","time":540.386319413,"data":"[09:08:00]   generate short: {'elapsed_s': 12.1, 'new_tokens': 110, 'tokens_per_s': 9.09, 'text': \"A reentrancy vulnerability in Solidity occurs when an external contract calls back into the calling contract before the first call is completed, potentially allowing malicious actors to withdraw funds repeatedly. To prevent this, developers should ensure that all state changes are made before any external calls are executed, using the Checks-Effects-Interactions pattern. Additionally, using the `reentrancyGuard` modifier or employing the OpenZeppelin library's `ReentrancyGuard` can help protect against such vulnerabilities by ensuring that a function cannot be re-entered during its execution.\"}\n"}
+,{"stream_name":"stdout","time":542.586504782,"data":"INFO:     127.0.0.1:44640 - \"POST /api/v1/generate HTTP/1.1\" 500 Internal Server Error\n"}
+,{"stream_name":"stdout","time":542.587252143,"data":"[09:08:02]   generate long_prompt: {'error': 'HTTPError: HTTP Error 500: Internal Server Error', 'elapsed_s': 2.2}\n"}
+,{"stream_name":"stderr","time":542.62791195,"data":"ERROR:    Exception in ASGI application\n"}
+,{"stream_name":"stderr","time":542.62795913,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":542.627966794,"data":"  File \"/usr/local/lib/python3.13/dist-packages/uvicorn/protocols/http/httptools_impl.py\", line 422, in run_asgi\n"}
+,{"stream_name":"stderr","time":542.627971882,"data":"    result = await app(  # type: ignore[func-returns-value]\n"}
+,{"stream_name":"stderr","time":542.627976508,"data":"             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.627981675,"data":"        self.scope, self.receive, self.send\n"}
+,{"stream_name":"stderr","time":542.6279866,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.627991214,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.627997292,"data":"    ^\n"}
+,{"stream_name":"stderr","time":542.628001598,"data":"  File \"/usr/local/lib/python3.13/dist-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__\n"}
+,{"stream_name":"stderr","time":542.628005872,"data":"    return await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628010543,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628015609,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/applications.py\", line 1163, in __call__\n"}
+,{"stream_name":"stderr","time":542.628020208,"data":"    await super().__call__(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628024777,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/applications.py\", line 96, in __call__\n"}
+,{"stream_name":"stderr","time":542.628029154,"data":"    await self.middleware_stack(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628034278,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/errors.py\", line 186, in __call__\n"}
+,{"stream_name":"stderr","time":542.628040124,"data":"    raise exc\n"}
+,{"stream_name":"stderr","time":542.628044558,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/errors.py\", line 164, in __call__\n"}
+,{"stream_name":"stderr","time":542.628049102,"data":"    await self.app(scope, receive, _send)\n"}
+,{"stream_name":"stderr","time":542.628054134,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/base.py\", line 203, in __call__\n"}
+,{"stream_name":"stderr","time":542.628071579,"data":"    response = await self.dispatch_func(request, call_next)\n"}
+,{"stream_name":"stderr","time":542.628075727,"data":"               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628079201,"data":"  File \"/kaggle/working/serve_v13_api.py\", line 136, in require_api_key\n"}
+,{"stream_name":"stderr","time":542.628083052,"data":"    return await call_next(request)\n"}
+,{"stream_name":"stderr","time":542.628086835,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628090478,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/base.py\", line 179, in call_next\n"}
+,{"stream_name":"stderr","time":542.628094389,"data":"    raise app_exc from app_exc.__cause__ or app_exc.__context__\n"}
+,{"stream_name":"stderr","time":542.62809807,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/base.py\", line 149, in coro\n"}
+,{"stream_name":"stderr","time":542.628101897,"data":"    await self.app(scope, receive_or_disconnect, send_no_error)\n"}
+,{"stream_name":"stderr","time":542.628105651,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/cors.py\", line 91, in __call__\n"}
+,{"stream_name":"stderr","time":542.628109654,"data":"    await self.simple_response(scope, receive, send, request_headers=headers)\n"}
+,{"stream_name":"stderr","time":542.628114577,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/cors.py\", line 149, in simple_response\n"}
+,{"stream_name":"stderr","time":542.628118666,"data":"    await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628122387,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n"}
+,{"stream_name":"stderr","time":542.628126383,"data":"    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628130142,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n"}
+,{"stream_name":"stderr","time":542.628134084,"data":"    raise exc\n"}
+,{"stream_name":"stderr","time":542.628137654,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n"}
+,{"stream_name":"stderr","time":542.62814191,"data":"    await app(scope, receive, sender)\n"}
+,{"stream_name":"stderr","time":542.628145325,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n"}
+,{"stream_name":"stderr","time":542.628149278,"data":"    await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628153468,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/routing.py\", line 678, in __call__\n"}
+,{"stream_name":"stderr","time":542.628157577,"data":"    await self.middleware_stack(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628160987,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 2734, in app\n"}
+,{"stream_name":"stderr","time":542.628164737,"data":"    await route.handle(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.62816841,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 1281, in handle\n"}
+,{"stream_name":"stderr","time":542.62817267,"data":"    await super().handle(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628176313,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/routing.py\", line 284, in handle\n"}
+,{"stream_name":"stderr","time":542.628185018,"data":"    await self.app(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628188712,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 158, in app\n"}
+,{"stream_name":"stderr","time":542.628193014,"data":"    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n"}
+,{"stream_name":"stderr","time":542.628197115,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n"}
+,{"stream_name":"stderr","time":542.62820114,"data":"    raise exc\n"}
+,{"stream_name":"stderr","time":542.628204656,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n"}
+,{"stream_name":"stderr","time":542.628208924,"data":"    await app(scope, receive, sender)\n"}
+,{"stream_name":"stderr","time":542.628212715,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 144, in app\n"}
+,{"stream_name":"stderr","time":542.628216732,"data":"    response = await f(request)\n"}
+,{"stream_name":"stderr","time":542.628220468,"data":"               ^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628224011,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 706, in app\n"}
+,{"stream_name":"stderr","time":542.628227878,"data":"    raw_response = await run_endpoint_function(\n"}
+,{"stream_name":"stderr","time":542.628231481,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628235614,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628239602,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.62824306,"data":"    ^\n"}
+,{"stream_name":"stderr","time":542.62824654,"data":"  File \"/usr/local/lib/python3.13/dist-packages/fastapi/routing.py\", line 354, in run_endpoint_function\n"}
+,{"stream_name":"stderr","time":542.628250593,"data":"    return await run_in_threadpool(dependant.call, **values)\n"}
+,{"stream_name":"stderr","time":542.628254592,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628258357,"data":"  File \"/usr/local/lib/python3.13/dist-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n"}
+,{"stream_name":"stderr","time":542.6282623,"data":"    return await anyio.to_thread.run_sync(func)\n"}
+,{"stream_name":"stderr","time":542.628265936,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628269632,"data":"  File \"/usr/local/lib/python3.13/dist-packages/anyio/to_thread.py\", line 65, in run_sync\n"}
+,{"stream_name":"stderr","time":542.628273432,"data":"    return await get_async_backend().run_sync_in_worker_thread(\n"}
+,{"stream_name":"stderr","time":542.628277143,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.62828089,"data":"        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter\n"}
+,{"stream_name":"stderr","time":542.628284724,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628288456,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.62829192,"data":"    ^\n"}
+,{"stream_name":"stderr","time":542.628295403,"data":"  File \"/usr/local/lib/python3.13/dist-packages/anyio/_backends/_asyncio.py\", line 2706, in run_sync_in_worker_thread\n"}
+,{"stream_name":"stderr","time":542.628299474,"data":"    return await future\n"}
+,{"stream_name":"stderr","time":542.628303049,"data":"           ^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628310034,"data":"  File \"/usr/local/lib/python3.13/dist-packages/anyio/_backends/_asyncio.py\", line 1100, in run\n"}
+,{"stream_name":"stderr","time":542.62831461,"data":"    result = context.run(func, *args)\n"}
+,{"stream_name":"stderr","time":542.628318224,"data":"  File \"/kaggle/working/serve_v13_api.py\", line 437, in generate_text\n"}
+,{"stream_name":"stderr","time":542.628322001,"data":"    output_ids = CONTAINER.causal_model.generate(\n"}
+,{"stream_name":"stderr","time":542.628325614,"data":"        **inputs,\n"}
+,{"stream_name":"stderr","time":542.628329135,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628332736,"data":"        pad_token_id=CONTAINER.tokenizer.pad_token_id or CONTAINER.tokenizer.eos_token_id,\n"}
+,{"stream_name":"stderr","time":542.628336701,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.628340226,"data":"  File \"/usr/local/lib/python3.13/dist-packages/peft/peft_model.py\", line 1035, in generate\n"}
+,{"stream_name":"stderr","time":542.628344117,"data":"    return self.get_base_model().generate(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628347862,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628351525,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":542.628355655,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.62835928,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 2802, in generate\n"}
+,{"stream_name":"stderr","time":542.628363474,"data":"    result = decoding_method(\n"}
+,{"stream_name":"stderr","time":542.628367371,"data":"        self,\n"}
+,{"stream_name":"stderr","time":542.628370878,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628374467,"data":"        **model_kwargs,\n"}
+,{"stream_name":"stderr","time":542.62837808,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.628381582,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 3002, in _sample\n"}
+,{"stream_name":"stderr","time":542.628385866,"data":"    outputs = self._prefill(\n"}
+,{"stream_name":"stderr","time":542.628389691,"data":"        input_ids,\n"}
+,{"stream_name":"stderr","time":542.628393166,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628396917,"data":"        is_first_iteration=not generation_config.is_assistant,\n"}
+,{"stream_name":"stderr","time":542.628400562,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.628404152,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 4109, in _prefill\n"}
+,{"stream_name":"stderr","time":542.628408232,"data":"    return self(**model_inputs, return_dict=True)\n"}
+,{"stream_name":"stderr","time":542.62841184,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":542.628415706,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628419306,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628422944,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":542.628427438,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628431117,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 939, in wrapper\n"}
+,{"stream_name":"stderr","time":542.628438763,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628442484,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 452, in forward\n"}
+,{"stream_name":"stderr","time":542.628446612,"data":"    outputs: BaseModelOutputWithPast = self.model(\n"}
+,{"stream_name":"stderr","time":542.628450562,"data":"                                       ~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":542.628454205,"data":"        input_ids=input_ids,\n"}
+,{"stream_name":"stderr","time":542.628457738,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628461356,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628465109,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":542.628468625,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628472138,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.628475628,"data":"    ^\n"}
+,{"stream_name":"stderr","time":542.628479093,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":542.628483021,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628486692,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628490365,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":542.62849437,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628498059,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1068, in wrapper\n"}
+,{"stream_name":"stderr","time":542.628502432,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628506098,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 286, in wrapper\n"}
+,{"stream_name":"stderr","time":542.628510114,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628513734,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 388, in forward\n"}
+,{"stream_name":"stderr","time":542.628517642,"data":"    hidden_states = decoder_layer(\n"}
+,{"stream_name":"stderr","time":542.628521314,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":542.628524866,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628528593,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":542.628532306,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.628536306,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 109, in __call__\n"}
+,{"stream_name":"stderr","time":542.628540362,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628543872,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628547599,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":542.628551546,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628555316,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628558975,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":542.628566416,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":542.628570456,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":542.628574507,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628578216,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 282, in forward\n"}
+,{"stream_name":"stderr","time":542.628582313,"data":"    hidden_states, _ = self.self_attn(\n"}
+,{"stream_name":"stderr","time":542.628585984,"data":"                       ~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":542.628589632,"data":"        hidden_states=hidden_states,\n"}
+,{"stream_name":"stderr","time":542.628593578,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628597138,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628600782,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":542.62860436,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628607826,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.62861129,"data":"    ^\n"}
+,{"stream_name":"stderr","time":542.62861503,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":542.628619097,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628622755,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.628626464,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1885, in _call_impl\n"}
+,{"stream_name":"stderr","time":542.628630394,"data":"    return inner()\n"}
+,{"stream_name":"stderr","time":542.628633992,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1833, in inner\n"}
+,{"stream_name":"stderr","time":542.628637842,"data":"    result = forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":542.628641483,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py\", line 220, in forward\n"}
+,{"stream_name":"stderr","time":542.628645549,"data":"    attn_output, attn_weights = attention_interface(\n"}
+,{"stream_name":"stderr","time":542.628649196,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":542.628652916,"data":"        self,\n"}
+,{"stream_name":"stderr","time":542.628656321,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":542.628659822,"data":"    ...\u003c7 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628663582,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":542.628667148,"data":"        ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":542.62867109,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.62867462,"data":"    ^\n"}
+,{"stream_name":"stderr","time":542.628678278,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 158, in sdpa_attention_forward\n"}
+,{"stream_name":"stderr","time":542.62868257,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
+,{"stream_name":"stderr","time":542.628686391,"data":"        query,\n"}
+,{"stream_name":"stderr","time":542.628689777,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":542.628693436,"data":"        **sdpa_kwargs,\n"}
+,{"stream_name":"stderr","time":542.628697094,"data":"    )\n"}
+,{"stream_name":"stderr","time":542.628704549,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 396.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 356.81 MiB is free. Including non-PyTorch memory, this process has 14.21 GiB memory in use. Of the allocated memory 13.90 GiB is allocated by PyTorch, and 186.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":542.678484963,"data":"INFO:     Shutting down\n"}
+,{"stream_name":"stderr","time":542.778982902,"data":"INFO:     Waiting for application shutdown.\n"}
+,{"stream_name":"stderr","time":542.779014225,"data":"INFO:     Application shutdown complete.\n"}
+,{"stream_name":"stderr","time":542.779230399,"data":"INFO:     Finished server process [190]\n"}
+,{"stream_name":"stdout","time":543.153385205,"data":"[09:08:03] Selftest xong: /kaggle/working/selftest.json\n"}
+,{"stream_name":"stderr","time":549.511880445,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":549.511920658,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":549.775880483,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":549.775943695,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":550.625826759,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":551.748506273,"data":"[NbConvertApp] Writing 361500 bytes to __results__.html\n"}
+]

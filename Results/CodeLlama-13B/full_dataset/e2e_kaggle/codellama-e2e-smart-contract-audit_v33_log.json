@@ -1,0 +1,343 @@
+[{"stream_name":"stderr","time":8.283163812,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.283257347,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.283261722,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.283264342,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.898312324,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.898348191,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.898351788,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.898355107,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.199085288,"data":"[2026-09-23 09:02:03] [KaggleRuntime] === CodeLlama E2E Smart Contract Audit Worker Starting ===\n"}
+,{"stream_name":"stdout","time":10.199882447,"data":"[2026-09-23 09:02:03] [KaggleRuntime] Installing bitsandbytes\u003e=0.46.1 with 90s timeout...\n"}
+,{"stream_name":"stdout","time":16.1680755,"data":"[2026-09-23 09:02:09] [KaggleRuntime] bitsandbytes\u003e=0.46.1 installed successfully.\n"}
+,{"stream_name":"stderr","time":45.267846806,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":45.267880679,"data":"\n"}
+,{"stream_name":"stderr","time":45.267886898,"data":"`torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":84.197266375,"data":"LlamaForSequenceClassification LOAD REPORT from: /kaggle/input/models/metaresearch/codellama/pytorch/13b-hf/1\n"}
+,{"stream_name":"stderr","time":84.197320218,"data":"Key            | Status     | \n"}
+,{"stream_name":"stderr","time":84.197326383,"data":"---------------+------------+-\n"}
+,{"stream_name":"stderr","time":84.197330565,"data":"lm_head.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":84.197334679,"data":"score.weight   | MISSING    | \n"}
+,{"stream_name":"stderr","time":84.197338783,"data":"\n"}
+,{"stream_name":"stderr","time":84.197342696,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":84.19734674,"data":"- UNEXPECTED\t:can be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":84.197351198,"data":"- MISSING\t:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":84.197355513,"data":"\n"}
+,{"stream_name":"stderr","time":84.19735939,"data":"LlamaForSequenceClassification LOAD REPORT from: /kaggle/input/models/metaresearch/codellama/pytorch/13b-hf/1\n"}
+,{"stream_name":"stderr","time":84.197363541,"data":"Key            | Status     | \n"}
+,{"stream_name":"stderr","time":84.197367445,"data":"---------------+------------+-\n"}
+,{"stream_name":"stderr","time":84.197371467,"data":"lm_head.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":84.197375369,"data":"score.weight   | MISSING    | \n"}
+,{"stream_name":"stderr","time":84.197379276,"data":"\n"}
+,{"stream_name":"stderr","time":84.197383421,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":84.197387711,"data":"- UNEXPECTED\t:can be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":84.197391943,"data":"- MISSING\t:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":84.655002197,"data":"/usr/local/lib/python3.12/dist-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['monteclora_config', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).\n"}
+,{"stream_name":"stderr","time":84.655044747,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":84.655049731,"data":"\n"}
+,{"stream_name":"stderr","time":84.655053345,"data":"/usr/local/lib/python3.12/dist-packages/peft/config.py:220: UserWarning: Unexpected keyword arguments ['monteclora_config', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).\n"}
+,{"stream_name":"stderr","time":84.655058223,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":305.235883863,"data":"[2026-09-23 09:06:57] [KaggleRuntime] Cleaning up model handles and freeing GPU VRAM...\n"}
+,{"stream_name":"stdout","time":305.634310803,"data":"[2026-09-23 09:06:58] [KaggleRuntime] Result successfully saved to /kaggle/working/result.json (status=ok, elapsed=295434ms)\n"}
+,{"stream_name":"stdout","time":305.635837405,"data":"{\n"}
+,{"stream_name":"stdout","time":305.635857521,"data":"  \"schema_version\": \"1.0.0\",\n"}
+,{"stream_name":"stdout","time":305.635863159,"data":"  \"run_id\": \"20260923-152717-VulnerableBank-abd2a1ac\",\n"}
+,{"stream_name":"stdout","time":305.635868602,"data":"  \"source_sha256\": \"abd2a1acb07db992d807c698cfafc38c568124578ca1762bc2de9fde8bf651a0\",\n"}
+,{"stream_name":"stdout","time":305.635874217,"data":"  \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.635879223,"data":"  \"phases\": {\n"}
+,{"stream_name":"stdout","time":305.635884084,"data":"    \"detector\": {\n"}
+,{"stream_name":"stdout","time":305.635888959,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.635893735,"data":"      \"original\": {\n"}
+,{"stream_name":"stdout","time":305.635898271,"data":"        \"component\": \"llm_detector\",\n"}
+,{"stream_name":"stdout","time":305.635903645,"data":"        \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.63590853,"data":"        \"threshold\": 0.525,\n"}
+,{"stream_name":"stdout","time":305.635913474,"data":"        \"score\": 0.995836,\n"}
+,{"stream_name":"stdout","time":305.635918199,"data":"        \"verdict\": \"Vulnerable\",\n"}
+,{"stream_name":"stdout","time":305.635939424,"data":"        \"unit_results\": [\n"}
+,{"stream_name":"stdout","time":305.635945949,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.63595107,"data":"            \"unit_id\": \"IERC20.balanceOf\",\n"}
+,{"stream_name":"stdout","time":305.635956252,"data":"            \"start_line\": 4,\n"}
+,{"stream_name":"stdout","time":305.635961204,"data":"            \"end_line\": 4,\n"}
+,{"stream_name":"stdout","time":305.635973547,"data":"            \"vulnerability_probability\": 0.989002,\n"}
+,{"stream_name":"stdout","time":305.635979031,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.635983887,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.635988512,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636006224,"data":"            \"unit_id\": \"IERC20.transfer\",\n"}
+,{"stream_name":"stdout","time":305.636010291,"data":"            \"start_line\": 5,\n"}
+,{"stream_name":"stdout","time":305.636014302,"data":"            \"end_line\": 5,\n"}
+,{"stream_name":"stdout","time":305.636018231,"data":"            \"vulnerability_probability\": 0.995836,\n"}
+,{"stream_name":"stdout","time":305.636022061,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636026054,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636029944,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636033675,"data":"            \"unit_id\": \"IPricePool.getTokenPrice\",\n"}
+,{"stream_name":"stdout","time":305.636037332,"data":"            \"start_line\": 9,\n"}
+,{"stream_name":"stdout","time":305.636040951,"data":"            \"end_line\": 9,\n"}
+,{"stream_name":"stdout","time":305.636044543,"data":"            \"vulnerability_probability\": 0.985461,\n"}
+,{"stream_name":"stdout","time":305.636048312,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636052203,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636055933,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636060044,"data":"            \"unit_id\": \"VulnerableLending.constructor\",\n"}
+,{"stream_name":"stdout","time":305.636064421,"data":"            \"start_line\": 18,\n"}
+,{"stream_name":"stdout","time":305.636068099,"data":"            \"end_line\": 21,\n"}
+,{"stream_name":"stdout","time":305.636071898,"data":"            \"vulnerability_probability\": 0.986598,\n"}
+,{"stream_name":"stdout","time":305.636075606,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636079343,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636082901,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636086497,"data":"            \"unit_id\": \"VulnerableLending.deposit\",\n"}
+,{"stream_name":"stdout","time":305.636090587,"data":"            \"start_line\": 23,\n"}
+,{"stream_name":"stdout","time":305.636094208,"data":"            \"end_line\": 26,\n"}
+,{"stream_name":"stdout","time":305.636098479,"data":"            \"vulnerability_probability\": 0.815306,\n"}
+,{"stream_name":"stdout","time":305.636102499,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636106313,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636109817,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636113537,"data":"            \"unit_id\": \"VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.636117586,"data":"            \"start_line\": 29,\n"}
+,{"stream_name":"stdout","time":305.636121399,"data":"            \"end_line\": 39,\n"}
+,{"stream_name":"stdout","time":305.636125358,"data":"            \"vulnerability_probability\": 0.901314,\n"}
+,{"stream_name":"stdout","time":305.636129675,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636133866,"data":"          }\n"}
+,{"stream_name":"stdout","time":305.636137274,"data":"        ],\n"}
+,{"stream_name":"stdout","time":305.636140911,"data":"        \"input_format\": \"{code}\",\n"}
+,{"stream_name":"stdout","time":305.636145104,"data":"        \"elapsed_ms\": 74638\n"}
+,{"stream_name":"stdout","time":305.636148976,"data":"      },\n"}
+,{"stream_name":"stdout","time":305.636152557,"data":"      \"fixed\": {\n"}
+,{"stream_name":"stdout","time":305.63615621,"data":"        \"component\": \"llm_detector\",\n"}
+,{"stream_name":"stdout","time":305.636163617,"data":"        \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.636167509,"data":"        \"threshold\": 0.525,\n"}
+,{"stream_name":"stdout","time":305.636171329,"data":"        \"score\": 0.986598,\n"}
+,{"stream_name":"stdout","time":305.636175055,"data":"        \"verdict\": \"Vulnerable\",\n"}
+,{"stream_name":"stdout","time":305.636178936,"data":"        \"unit_results\": [\n"}
+,{"stream_name":"stdout","time":305.636182718,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636187991,"data":"            \"unit_id\": \"IERC20.balanceOf\",\n"}
+,{"stream_name":"stdout","time":305.636191862,"data":"            \"start_line\": 4,\n"}
+,{"stream_name":"stdout","time":305.636195658,"data":"            \"end_line\": 4,\n"}
+,{"stream_name":"stdout","time":305.636199425,"data":"            \"vulnerability_probability\": 0.917525,\n"}
+,{"stream_name":"stdout","time":305.636203123,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.63620715,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636210993,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636215057,"data":"            \"unit_id\": \"IERC20.transfer\",\n"}
+,{"stream_name":"stdout","time":305.636219082,"data":"            \"start_line\": 5,\n"}
+,{"stream_name":"stdout","time":305.636222731,"data":"            \"end_line\": 5,\n"}
+,{"stream_name":"stdout","time":305.636226316,"data":"            \"vulnerability_probability\": 0.903805,\n"}
+,{"stream_name":"stdout","time":305.63623005,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636233758,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636237259,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.63624094,"data":"            \"unit_id\": \"IPricePool.getTokenPrice\",\n"}
+,{"stream_name":"stdout","time":305.636245144,"data":"            \"start_line\": 9,\n"}
+,{"stream_name":"stdout","time":305.636248926,"data":"            \"end_line\": 9,\n"}
+,{"stream_name":"stdout","time":305.636253036,"data":"            \"vulnerability_probability\": 0.924279,\n"}
+,{"stream_name":"stdout","time":305.636256945,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636260761,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636264174,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636272511,"data":"            \"unit_id\": \"VulnerableLending.constructor\",\n"}
+,{"stream_name":"stdout","time":305.636276782,"data":"            \"start_line\": 18,\n"}
+,{"stream_name":"stdout","time":305.636280686,"data":"            \"end_line\": 21,\n"}
+,{"stream_name":"stdout","time":305.636284623,"data":"            \"vulnerability_probability\": 0.986598,\n"}
+,{"stream_name":"stdout","time":305.636288417,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636292267,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636295906,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.636299827,"data":"            \"unit_id\": \"VulnerableLending.deposit\",\n"}
+,{"stream_name":"stdout","time":305.636303947,"data":"            \"start_line\": 23,\n"}
+,{"stream_name":"stdout","time":305.636307727,"data":"            \"end_line\": 26,\n"}
+,{"stream_name":"stdout","time":305.636339889,"data":"            \"vulnerability_probability\": 0.815306,\n"}
+,{"stream_name":"stdout","time":305.636343969,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636348317,"data":"          },\n"}
+,{"stream_name":"stdout","time":305.636356129,"data":"          {\n"}
+,{"stream_name":"stdout","time":305.6363605,"data":"            \"unit_id\": \"VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.636364732,"data":"            \"start_line\": 29,\n"}
+,{"stream_name":"stdout","time":305.636368955,"data":"            \"end_line\": 39,\n"}
+,{"stream_name":"stdout","time":305.636373612,"data":"            \"vulnerability_probability\": 0.716814,\n"}
+,{"stream_name":"stdout","time":305.63637828,"data":"            \"label\": \"Vulnerable\"\n"}
+,{"stream_name":"stdout","time":305.636382733,"data":"          }\n"}
+,{"stream_name":"stdout","time":305.636387356,"data":"        ],\n"}
+,{"stream_name":"stdout","time":305.636391485,"data":"        \"input_format\": \"{code}\",\n"}
+,{"stream_name":"stdout","time":305.636395899,"data":"        \"elapsed_ms\": 2509,\n"}
+,{"stream_name":"stdout","time":305.636401403,"data":"        \"vulnerability_reason\": \"The fixed-code binary detector remains above threshold for IERC20.balanceOf (0.918), IERC20.transfer (0.904), IPricePool.getTokenPrice (0.924), VulnerableLending.constructor (0.987), VulnerableLending.deposit (0.815), VulnerableLending.borrow (0.717).\"\n"}
+,{"stream_name":"stdout","time":305.636408189,"data":"      }\n"}
+,{"stream_name":"stdout","time":305.636412478,"data":"    },\n"}
+,{"stream_name":"stdout","time":305.636416955,"data":"    \"advisor\": {\n"}
+,{"stream_name":"stdout","time":305.636421155,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.636425612,"data":"      \"suggestions\": [\n"}
+,{"stream_name":"stdout","time":305.636430363,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.636434555,"data":"          \"finding_id\": \"STATIC-UNCHECKED-ERC20:contract\",\n"}
+,{"stream_name":"stdout","time":305.636439226,"data":"          \"swc\": \"STATIC-UNCHECKED-ERC20\",\n"}
+,{"stream_name":"stdout","time":305.63644371,"data":"          \"unit_id\": \"\",\n"}
+,{"stream_name":"stdout","time":305.636448121,"data":"          \"title\": \"Unchecked Erc20 Transfer\",\n"}
+,{"stream_name":"stdout","time":305.636453297,"data":"          \"root_cause\": \"The detector evidence identifies an unsafe implementation pattern.\",\n"}
+,{"stream_name":"stdout","time":305.636458389,"data":"          \"impact\": \"High severity finding requiring remediation.\",\n"}
+,{"stream_name":"stdout","time":305.636463641,"data":"          \"repair_steps\": [\n"}
+,{"stream_name":"stdout","time":305.636468041,"data":"            \"Apply the documented secure pattern.\"\n"}
+,{"stream_name":"stdout","time":305.636472035,"data":"          ],\n"}
+,{"stream_name":"stdout","time":305.636476424,"data":"          \"secure_pattern\": \"Use the SWC-recommended secure implementation pattern.\"\n"}
+,{"stream_name":"stdout","time":305.636480954,"data":"        },\n"}
+,{"stream_name":"stdout","time":305.636485196,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.636489664,"data":"          \"finding_id\": \"STATIC-INCORRECT-EXP:contract\",\n"}
+,{"stream_name":"stdout","time":305.636494338,"data":"          \"swc\": \"STATIC-INCORRECT-EXP\",\n"}
+,{"stream_name":"stdout","time":305.636499209,"data":"          \"unit_id\": \"\",\n"}
+,{"stream_name":"stdout","time":305.636503612,"data":"          \"title\": \"Incorrect Exponentiation Operator\",\n"}
+,{"stream_name":"stdout","time":305.636508245,"data":"          \"root_cause\": \"The detector evidence identifies an unsafe implementation pattern.\",\n"}
+,{"stream_name":"stdout","time":305.63651316,"data":"          \"impact\": \"High severity finding requiring remediation.\",\n"}
+,{"stream_name":"stdout","time":305.636522397,"data":"          \"repair_steps\": [\n"}
+,{"stream_name":"stdout","time":305.63652707,"data":"            \"Apply the documented secure pattern.\"\n"}
+,{"stream_name":"stdout","time":305.636531846,"data":"          ],\n"}
+,{"stream_name":"stdout","time":305.636535966,"data":"          \"secure_pattern\": \"Use the SWC-recommended secure implementation pattern.\"\n"}
+,{"stream_name":"stdout","time":305.636540939,"data":"        },\n"}
+,{"stream_name":"stdout","time":305.636545229,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.636549398,"data":"          \"finding_id\": \"SWC-FLASHLOAN:VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.636554038,"data":"          \"swc\": \"SWC-FLASHLOAN\",\n"}
+,{"stream_name":"stdout","time":305.636558701,"data":"          \"unit_id\": \"VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.636563226,"data":"          \"title\": \"Flash Loan Vulnerability\",\n"}
+,{"stream_name":"stdout","time":305.636567668,"data":"          \"root_cause\": \"The detector evidence identifies an unsafe implementation pattern.\",\n"}
+,{"stream_name":"stdout","time":305.636572563,"data":"          \"impact\": \"High severity finding requiring remediation.\",\n"}
+,{"stream_name":"stdout","time":305.636577081,"data":"          \"repair_steps\": [\n"}
+,{"stream_name":"stdout","time":305.636581333,"data":"            \"Apply the documented secure pattern.\"\n"}
+,{"stream_name":"stdout","time":305.636586098,"data":"          ],\n"}
+,{"stream_name":"stdout","time":305.636590632,"data":"          \"secure_pattern\": \"Use the SWC-recommended secure implementation pattern.\"\n"}
+,{"stream_name":"stdout","time":305.636595158,"data":"        }\n"}
+,{"stream_name":"stdout","time":305.636599592,"data":"      ],\n"}
+,{"stream_name":"stdout","time":305.636604063,"data":"      \"generation_mode\": \"grounded_deterministic_fallback\",\n"}
+,{"stream_name":"stdout","time":305.636608589,"data":"      \"llm_errors\": [\n"}
+,{"stream_name":"stdout","time":305.636613263,"data":"        \"ValueError: Model response did not contain valid JSON\"\n"}
+,{"stream_name":"stdout","time":305.636617721,"data":"      ],\n"}
+,{"stream_name":"stdout","time":305.63662199,"data":"      \"raw_response_previews\": [\n"}
+,{"stream_name":"stdout","time":305.636629014,"data":"        \" ```\\n{\\n  \\\"id\\\": \\\"know_12643\\\",\\n  \\\"swc\\\": \\\"SWC-104\\\",\\n  \\\"title\\\": \\\"Unchecked Return Value\\\",\\n  \\\"severity\\\": \\\"Medium\\\",\\n  \\\"root_cause\\\": \\\"The issue in the `wrap` and `unwrap` functions is that they are using the assignment operator (`=`) instead of the equality operator (`==`) in the if statement to check the return value of the `ICERC20` functions\\\",\\n  \\\"description\\\": \\\"The issue in the `wrap` and `unwrap` functions is that they are using the assignment operator (`=`) instead of the equality operator (`==`) in the if statement to check the return value of the `ICERC20` functions. This means that the condition will always evaluate to true and the code will always revert.\\\\n\\\\nHere is the corrected code for the `wrap` function:\\\\n\\\\n```solidity\\\\nfunction wrap(\\\\n    uint256 amount,\\\\n    address recipient\\\\n) external onlyAlchemist returns (uint256) {\\\\n    SafeERC20.safeTransferFrom(underlyingToken, msg.sender, address(this), amount);\\\\n    SafeERC20.safeApprove(underlyingToken, token, amount);\\\\n\\\\n    uint256 startingBalance = IERC20(token).balanceOf(address(this));\\\\n\\\\n    uint256 error = ICERC20(token).mint(amount);\\\\n    if (error != NO_ERROR) {\\\\n        revert FuseError(error);\\\\n    }\\\\n\\\\n    uint256 endingBalance = IERC20(token).balanceOf(address(this));\\\\n    uint256 mintedAmount = endingBalance - startingBalance;\\\\n\\\\n    SafeERC20.safeTransfer(token, recipient, mintedAmount);\\\\n\\\\n    return mintedAmount;\\\\n}\\\\n```\\\\n\\\\nAnd here is the corrected code for the `unwrap` function:\\\\n\\\\n```solidity\\\\nfunction unwrap(\\\\n    uint256 amount,\\\\n    address recipient\\\\n) external lock onlyAlchemist returns (uint256) {\\\\n    SafeERC20.safeTransferFrom(token, msg.sender, address(this), amount);\\\\n    SafeERC20.safeApprove(token, underlyingToken, amount);\\\\n\\\\n    uint256 startingBalance = IERC20(underlyingToken).balanceOf(address(this));\\\\n\\\\n    uint256 error = ICERC20(underlyingToken).burn(amount);\\\\n    if (error != NO_ERROR) {\\\\n        revert FuseError(error);\\\\n    }\\\\n\\\\n    uint256 endingBalance = IERC20(underlyi\"\n"}
+,{"stream_name":"stdout","time":305.636661954,"data":"      ]\n"}
+,{"stream_name":"stdout","time":305.636666213,"data":"    },\n"}
+,{"stream_name":"stdout","time":305.636670579,"data":"    \"assessor\": {\n"}
+,{"stream_name":"stdout","time":305.636674734,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.636678945,"data":"      \"assessments\": [\n"}
+,{"stream_name":"stdout","time":305.636683746,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.636687971,"data":"          \"finding_id\": \"STATIC-UNCHECKED-ERC20:contract\",\n"}
+,{"stream_name":"stdout","time":305.636692301,"data":"          \"swc\": \"STATIC-UNCHECKED-ERC20\",\n"}
+,{"stream_name":"stdout","time":305.636697236,"data":"          \"unit_id\": \"\",\n"}
+,{"stream_name":"stdout","time":305.6367015,"data":"          \"severity\": \"High\",\n"}
+,{"stream_name":"stdout","time":305.636706235,"data":"          \"cvss_score\": 7.5,\n"}
+,{"stream_name":"stdout","time":305.636710586,"data":"          \"impact\": \"Impact requires targeted manual assessment.\",\n"}
+,{"stream_name":"stdout","time":305.636715282,"data":"          \"likelihood\": \"Requires manual exploitability assessment.\",\n"}
+,{"stream_name":"stdout","time":305.636719711,"data":"          \"repair_priority\": \"High\",\n"}
+,{"stream_name":"stdout","time":305.636724368,"data":"          \"rationale\": \"Fallback score derived conservatively from detector severity because the CodeLlama assessor response did not satisfy the output contract.\"\n"}
+,{"stream_name":"stdout","time":305.636729465,"data":"        },\n"}
+,{"stream_name":"stdout","time":305.63673353,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.63673775,"data":"          \"finding_id\": \"STATIC-INCORRECT-EXP:contract\",\n"}
+,{"stream_name":"stdout","time":305.636742521,"data":"          \"swc\": \"STATIC-INCORRECT-EXP\",\n"}
+,{"stream_name":"stdout","time":305.636746768,"data":"          \"unit_id\": \"\",\n"}
+,{"stream_name":"stdout","time":305.636750922,"data":"          \"severity\": \"High\",\n"}
+,{"stream_name":"stdout","time":305.636755539,"data":"          \"cvss_score\": 7.5,\n"}
+,{"stream_name":"stdout","time":305.636763277,"data":"          \"impact\": \"Impact requires targeted manual assessment.\",\n"}
+,{"stream_name":"stdout","time":305.636767782,"data":"          \"likelihood\": \"Requires manual exploitability assessment.\",\n"}
+,{"stream_name":"stdout","time":305.636772462,"data":"          \"repair_priority\": \"High\",\n"}
+,{"stream_name":"stdout","time":305.636777217,"data":"          \"rationale\": \"Fallback score derived conservatively from detector severity because the CodeLlama assessor response did not satisfy the output contract.\"\n"}
+,{"stream_name":"stdout","time":305.636782307,"data":"        },\n"}
+,{"stream_name":"stdout","time":305.636786657,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.636790856,"data":"          \"finding_id\": \"SWC-FLASHLOAN:VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.63679938,"data":"          \"swc\": \"SWC-FLASHLOAN\",\n"}
+,{"stream_name":"stdout","time":305.636803759,"data":"          \"unit_id\": \"VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.636808318,"data":"          \"severity\": \"High\",\n"}
+,{"stream_name":"stdout","time":305.636813014,"data":"          \"cvss_score\": 7.5,\n"}
+,{"stream_name":"stdout","time":305.636817786,"data":"          \"impact\": \"Impact requires targeted manual assessment.\",\n"}
+,{"stream_name":"stdout","time":305.636822599,"data":"          \"likelihood\": \"Requires manual exploitability assessment.\",\n"}
+,{"stream_name":"stdout","time":305.636827062,"data":"          \"repair_priority\": \"High\",\n"}
+,{"stream_name":"stdout","time":305.63683212,"data":"          \"rationale\": \"Fallback score derived conservatively from detector severity because the CodeLlama assessor response did not satisfy the output contract.\"\n"}
+,{"stream_name":"stdout","time":305.636837035,"data":"        }\n"}
+,{"stream_name":"stdout","time":305.636841192,"data":"      ],\n"}
+,{"stream_name":"stdout","time":305.636845445,"data":"      \"generation_mode\": \"grounded_deterministic_fallback\",\n"}
+,{"stream_name":"stdout","time":305.636850302,"data":"      \"llm_errors\": [\n"}
+,{"stream_name":"stdout","time":305.636854742,"data":"        \"ValueError: Response assessments[0].unit_id must be str\"\n"}
+,{"stream_name":"stdout","time":305.636859435,"data":"      ],\n"}
+,{"stream_name":"stdout","time":305.636863529,"data":"      \"raw_response_previews\": [\n"}
+,{"stream_name":"stdout","time":305.636868471,"data":"        \" Here is the JSON output for the provided findings:\\n\\n{\\n\\\"assessments\\\": [\\n{\\n\\\"finding_id\\\": \\\"STATIC-UNCHECKED-ERC20:contract\\\",\\n\\\"swc\\\": \\\"STATIC-UNCHECKED-ERC20\\\",\\n\\\"unit_id\\\": null,\\n\\\"title\\\": \\\"Unchecked Erc20 Transfer\\\",\\n\\\"severity\\\": \\\"High\\\",\\n\\\"confidence\\\": 1.0,\\n\\\"description\\\": \\\"\\\",\\n\\\"remediation\\\": \\\"\\\"\\n},\\n{\\n\\\"finding_id\\\": \\\"STATIC-INCORRECT-EXP:contract\\\",\\n\\\"swc\\\": \\\"STATIC-INCORRECT-EXP\\\",\\n\\\"unit_id\\\": null,\\n\\\"title\\\": \\\"Incorrect Exponentiation Operator\\\",\\n\\\"severity\\\": \\\"High\\\",\\n\\\"confidence\\\": 0.7,\\n\\\"description\\\": \\\"\\\",\\n\\\"remediation\\\": \\\"\\\"\\n},\\n{\\n\\\"finding_id\\\": \\\"SWC-FLASHLOAN:VulnerableLending.borrow\\\",\\n\\\"swc\\\": \\\"SWC-FLASHLOAN\\\",\\n\\\"unit_id\\\": \\\"VulnerableLending.borrow\\\",\\n\\\"title\\\": \\\"Flash Loan Vulnerability\\\",\\n\\\"severity\\\": \\\"High\\\",\\n\\\"confidence\\\": 0.4,\\n\\\"description\\\": \\\"\\\",\\n\\\"remediation\\\": \\\"\\\"\\n}\\n]\\n}\"\n"}
+,{"stream_name":"stdout","time":305.636884218,"data":"      ]\n"}
+,{"stream_name":"stdout","time":305.636888408,"data":"    },\n"}
+,{"stream_name":"stdout","time":305.636892539,"data":"    \"fixer\": {\n"}
+,{"stream_name":"stdout","time":305.636896846,"data":"      \"patches\": [\n"}
+,{"stream_name":"stdout","time":305.636901295,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.636906069,"data":"          \"unit_id\": \"VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.636911005,"data":"          \"replacement\": \"function borrow(uint256 collateralAmount) external {\\\\n    uint256 price = pool.getTokenPrice();\\\\n    uint256 loanAmount = collateralAmount * price;\\\\n\\\\n    require(\\\\n        token.balanceOf(address(this)) \u003e= loanAmount,\\\\n        \\\"Insufficient liquidity\\\"\\\\n    );\\\\n\\\\n    token.transfer(msg.sender, loanAmount);\\\\n}\",\n"}
+,{"stream_name":"stdout","time":305.636918426,"data":"          \"summary\": \"Apply checks-effects-interactions\"\n"}
+,{"stream_name":"stdout","time":305.636927786,"data":"        }\n"}
+,{"stream_name":"stdout","time":305.636932012,"data":"      ],\n"}
+,{"stream_name":"stdout","time":305.636936038,"data":"      \"notes\": [],\n"}
+,{"stream_name":"stdout","time":305.636940692,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.636945479,"data":"      \"attempts\": 1,\n"}
+,{"stream_name":"stdout","time":305.636975242,"data":"      \"fixed_code\": \"pragma solidity ^0.8.20;\\n\\ninterface IERC20 {\\n    function balanceOf(address account) external view returns (uint256);\\n    function transfer(address to, uint256 amount) external returns (bool);\\n}\\n\\ninterface IPricePool {\\n    function getTokenPrice() external view returns (uint256);\\n}\\n\\ncontract VulnerableLending {\\n    IERC20 public immutable token;\\n    IPricePool public immutable pool;\\n\\n    mapping(address =\u003e uint256) public deposits;\\n\\n    constructor(address _token, address _pool) {\\n        token = IERC20(_token);\\n        pool = IPricePool(_pool);\\n    }\\n\\n    function deposit(uint256 amount) external {\\n        token.transferFrom(msg.sender, address(this), amount);\\n        deposits[msg.sender] += amount;\\n    }\\n\\n\\n    function borrow(uint256 collateralAmount) external {\\\\n    uint256 price = pool.getTokenPrice();\\\\n    uint256 loanAmount = collateralAmount * price;\\\\n\\\\n    require(\\\\n        token.balanceOf(address(this)) \u003e= loanAmount,\\\\n        \\\"Insufficient liquidity\\\"\\\\n    );\\\\n\\\\n    token.transfer(msg.sender, loanAmount);\\\\n}\\n}\",\n"}
+,{"stream_name":"stdout","time":305.636992162,"data":"      \"patch_outcomes\": [\n"}
+,{"stream_name":"stdout","time":305.636996871,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.637001341,"data":"          \"unit_id\": \"VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.637005963,"data":"          \"status\": \"applied\",\n"}
+,{"stream_name":"stdout","time":305.637010807,"data":"          \"summary\": \"Apply checks-effects-interactions\"\n"}
+,{"stream_name":"stdout","time":305.637015627,"data":"        }\n"}
+,{"stream_name":"stdout","time":305.637019966,"data":"      ]\n"}
+,{"stream_name":"stdout","time":305.637024327,"data":"    },\n"}
+,{"stream_name":"stdout","time":305.637029144,"data":"    \"verifier\": {\n"}
+,{"stream_name":"stdout","time":305.637033524,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.637038227,"data":"      \"verdict\": \"Inconclusive\",\n"}
+,{"stream_name":"stdout","time":305.63704312,"data":"      \"vulnerability_reason\": \"The fixed-code binary detector remains above threshold for IERC20.balanceOf (0.918), IERC20.transfer (0.904), IPricePool.getTokenPrice (0.924), VulnerableLending.constructor (0.987), VulnerableLending.deposit (0.815), VulnerableLending.borrow (0.717).\",\n"}
+,{"stream_name":"stdout","time":305.637048587,"data":"      \"verifications\": [\n"}
+,{"stream_name":"stdout","time":305.637052878,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.63705713,"data":"          \"finding_id\": \"STATIC-UNCHECKED-ERC20:contract\",\n"}
+,{"stream_name":"stdout","time":305.637061814,"data":"          \"swc\": \"STATIC-UNCHECKED-ERC20\",\n"}
+,{"stream_name":"stdout","time":305.637066376,"data":"          \"unit_id\": \"\",\n"}
+,{"stream_name":"stdout","time":305.637070964,"data":"          \"status\": \"Inconclusive\",\n"}
+,{"stream_name":"stdout","time":305.637075358,"data":"          \"evidence\": \"No patch outcome was mapped to this finding.\",\n"}
+,{"stream_name":"stdout","time":305.637080007,"data":"          \"behavioral_regression\": \"Pending local compiler and project-level tests.\",\n"}
+,{"stream_name":"stdout","time":305.637088519,"data":"          \"residual_risk\": \"Pending deterministic local verification.\"\n"}
+,{"stream_name":"stdout","time":305.637093233,"data":"        },\n"}
+,{"stream_name":"stdout","time":305.637097373,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.637101815,"data":"          \"finding_id\": \"STATIC-INCORRECT-EXP:contract\",\n"}
+,{"stream_name":"stdout","time":305.63710625,"data":"          \"swc\": \"STATIC-INCORRECT-EXP\",\n"}
+,{"stream_name":"stdout","time":305.63711107,"data":"          \"unit_id\": \"\",\n"}
+,{"stream_name":"stdout","time":305.637115584,"data":"          \"status\": \"Inconclusive\",\n"}
+,{"stream_name":"stdout","time":305.637120076,"data":"          \"evidence\": \"No patch outcome was mapped to this finding.\",\n"}
+,{"stream_name":"stdout","time":305.637124704,"data":"          \"behavioral_regression\": \"Pending local compiler and project-level tests.\",\n"}
+,{"stream_name":"stdout","time":305.637129432,"data":"          \"residual_risk\": \"Pending deterministic local verification.\"\n"}
+,{"stream_name":"stdout","time":305.637134194,"data":"        },\n"}
+,{"stream_name":"stdout","time":305.637138507,"data":"        {\n"}
+,{"stream_name":"stdout","time":305.63714275,"data":"          \"finding_id\": \"SWC-FLASHLOAN:VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.637147296,"data":"          \"swc\": \"SWC-FLASHLOAN\",\n"}
+,{"stream_name":"stdout","time":305.637151776,"data":"          \"unit_id\": \"VulnerableLending.borrow\",\n"}
+,{"stream_name":"stdout","time":305.63715637,"data":"          \"status\": \"Inconclusive\",\n"}
+,{"stream_name":"stdout","time":305.637160722,"data":"          \"evidence\": \"A patch was applied; deterministic compilation, behavior checks, and the security tool matrix must decide acceptance.\",\n"}
+,{"stream_name":"stdout","time":305.637165964,"data":"          \"behavioral_regression\": \"Pending local compiler and project-level tests.\",\n"}
+,{"stream_name":"stdout","time":305.637170776,"data":"          \"residual_risk\": \"Pending deterministic local verification.\"\n"}
+,{"stream_name":"stdout","time":305.637175315,"data":"        }\n"}
+,{"stream_name":"stdout","time":305.637179621,"data":"      ],\n"}
+,{"stream_name":"stdout","time":305.637184102,"data":"      \"overall_verdict\": \"Inconclusive pending deterministic local verification\",\n"}
+,{"stream_name":"stdout","time":305.637188866,"data":"      \"generation_mode\": \"grounded_deterministic_fallback\",\n"}
+,{"stream_name":"stdout","time":305.63719367,"data":"      \"llm_errors\": [\n"}
+,{"stream_name":"stdout","time":305.637198216,"data":"        \"ValueError: Response verifications[0].unit_id must be str\",\n"}
+,{"stream_name":"stdout","time":305.637203611,"data":"        \"ValueError: Response verifications[0].unit_id must be str\"\n"}
+,{"stream_name":"stdout","time":305.637208324,"data":"      ]\n"}
+,{"stream_name":"stdout","time":305.637212575,"data":"    },\n"}
+,{"stream_name":"stdout","time":305.637217213,"data":"    \"reporter\": {\n"}
+,{"stream_name":"stdout","time":305.637221894,"data":"      \"status\": \"ok\",\n"}
+,{"stream_name":"stdout","time":305.6372263,"data":"      \"executive_summary\": \"The audit identified 3 finding(s). Verification status: Inconclusive pending deterministic local verification. The deterministic local report renderer provides the final evidence tables and patch decision.\",\n"}
+,{"stream_name":"stdout","time":305.637231642,"data":"      \"recommendations\": [\n"}
+,{"stream_name":"stdout","time":305.637236025,"data":"        \"Review every generated patch before deployment.\",\n"}
+,{"stream_name":"stdout","time":305.637240918,"data":"        \"Run compilation, Slither, and the configured security tool matrix after patching.\",\n"}
+,{"stream_name":"stdout","time":305.637259926,"data":"        \"Execute the project test suite for behavior-specific coverage.\"\n"}
+,{"stream_name":"stdout","time":305.637264734,"data":"      ],\n"}
+,{"stream_name":"stdout","time":305.637268957,"data":"      \"generation_mode\": \"deterministic_fallback\",\n"}
+,{"stream_name":"stdout","time":305.637273303,"data":"      \"reason\": \"skipped_llm_reporter\",\n"}
+,{"stream_name":"stdout","time":305.637277766,"data":"      \"assessor_status\": \"ok\"\n"}
+,{"stream_name":"stdout","time":305.637282313,"data":"    }\n"}
+,{"stream_name":"stdout","time":305.637286653,"data":"  },\n"}
+,{"stream_name":"stdout","time":305.637290809,"data":"  \"models\": {\n"}
+,{"stream_name":"stdout","time":305.637295281,"data":"    \"detector_adapter\": \"/kaggle/input/codellama-v11-13b-detector-final\",\n"}
+,{"stream_name":"stdout","time":305.637299888,"data":"    \"detector\": \"/kaggle/input/models/metaresearch/codellama/pytorch/13b-hf/1\",\n"}
+,{"stream_name":"stdout","time":305.637304666,"data":"    \"generator\": \"/kaggle/input/models/metaresearch/codellama/pytorch/7b-instruct-hf/1\"\n"}
+,{"stream_name":"stdout","time":305.637309084,"data":"  },\n"}
+,{"stream_name":"stdout","time":305.637313099,"data":"  \"timings\": {\n"}
+,{"stream_name":"stdout","time":305.637317497,"data":"    \"total_ms\": 295434\n"}
+,{"stream_name":"stdout","time":305.637322007,"data":"  },\n"}
+,{"stream_name":"stdout","time":305.637325974,"data":"  \"errors\": []\n"}
+,{"stream_name":"stdout","time":305.637330354,"data":"}\n"}
+,{"stream_name":"stdout","time":305.932643836,"data":"[2026-09-23 09:06:58] [KaggleRuntime] Audit execution finished. Notebook cell ending successfully.\n"}
+,{"stream_name":"stdout","time":305.933429467,"data":"[2026-09-23 09:06:58] [KaggleRuntime] === All tasks completed. Session ready for automatic cloud shutdown. ===\n"}
+,{"stream_name":"stderr","time":312.004547371,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":312.004591274,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":312.178846998,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":312.178873703,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":312.775551599,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":313.098603812,"data":"[NbConvertApp] Writing 206041 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":315.46403765,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":316.521189081,"data":"[NbConvertApp] Writing 670999 bytes to __results__.html\n"}
+]

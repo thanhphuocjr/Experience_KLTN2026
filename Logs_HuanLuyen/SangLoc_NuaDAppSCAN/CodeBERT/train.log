@@ -1,0 +1,160 @@
+[00:00:04] [INFO] Đã nạp 1324 / 1324 mẫu hợp lệ từ final-dataset-v12-train-dappscan-half.json
+[00:00:04] [INFO] Phân bố các tập:
+[00:00:04] [INFO]   train:  1116 mẫu (Safe   658 / Vulnerable   458)
+[00:00:04] [INFO]   val  :    96 mẫu (Safe    64 / Vulnerable    32)
+[00:00:04] [INFO]   test :   112 mẫu (Safe    72 / Vulnerable    40)
+[00:00:04] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:04] [INFO]   CodeBERT — LoRA baseline (Safe / Vulnerable)
+[00:00:04] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:04] [INFO]   Base model        : microsoft/codebert-base (encoder, 125M)
+[00:00:04] [INFO]   Quantization      : không (LoRA full precision)
+[00:00:04] [INFO]   Dataset           : /home/ai/ExperienceModel/Dataset/final-dataset-v12-train-dappscan-half.json
+[00:00:04] [INFO]   Train/Val/Test    : 1116 / 96 / 112
+[00:00:04] [INFO]   MAX_LEN           : 512 tokens
+[00:00:04] [INFO]   Batch             : 16 × grad_accum 1 = 16 (effective)
+[00:00:04] [INFO]   Epochs            : 10 (early stopping patience=3, chọn best theo val f1_macro)
+[00:00:04] [INFO]   LR / scheduler    : 0.0005 / cosine, warmup 10%, weight_decay 0.01
+[00:00:04] [INFO]   Optimizer         : adamw_torch, max_grad_norm 1.0
+[00:00:04] [INFO]   LoRA              : r=16 alpha=32 dropout=0.05
+[00:00:04] [INFO]   LoRA targets      : .*encoder\.layer\.\d+\.(attention\.self\.(query|key|value)|attention\.output\.dense|intermediate\.dense|output\.dense)
+[00:00:04] [INFO]   Train đầy đủ      : ['classifier'] (classification head)
+[00:00:04] [INFO]   Grad checkpointing: False
+[00:00:04] [INFO]   CUDA_VISIBLE_DEVICES = 0
+[00:00:05] [INFO]     • GPU 0: NVIDIA GeForce RTX 4070 Ti SUPER — free 13.3 / 15.6 GB
+[00:00:05] [INFO]   transformers 5.17.0 | torch 2.9.1+cu128
+[00:00:05] [INFO]   Kết quả lần chạy  : /home/ai/ExperienceModel/Results/CodeBERT/run_01
+[00:00:05] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:10] [INFO] Tokenizer: vocab=50265 pad='<pad>'(1) eos='</s>' bos='<s>'
+[00:00:10] [INFO] Đang nạp base model microsoft/codebert-base ...
+[00:00:21] [INFO] Nạp xong sau 0m10s
+[00:00:21] [INFO] Tham số train được: 3,246,338 / 127,893,508 (2.538%)
+[00:00:21] [INFO]   [sau khi nạp model] GPU 0: allocated=0.00GB reserved=0.00GB
+[00:00:21] [INFO] Tokenize các tập:
+[00:00:21] [INFO]   train: 1116 mẫu | token median=135 max=2903 | bị cắt (> 512): 127 (11.4%)
+[00:00:21] [INFO]   val  : 96 mẫu | token median=149 max=1534 | bị cắt (> 512): 12 (12.5%)
+[00:00:21] [INFO]   test : 112 mẫu | token median=151 max=1401 | bị cắt (> 512): 11 (9.8%)
+[00:00:21] [INFO] Steps/epoch ≈ 70 | Tổng ≈ 700 | Warmup = 70
+[00:00:22] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:22] [INFO] BẮT ĐẦU HUẤN LUYỆN
+[00:00:22] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:22] [INFO] Bắt đầu train: 700 optimizer steps
+[00:00:22] [INFO] [train] epoch  0.01 | step     1/700 (  0.1%) | loss 0.7650 | lr 0.00e+00 | đã chạy 0m00s | ETA ~4m52s
+[00:00:23] [INFO] [train] epoch  0.14 | step    10/700 (  1.4%) | loss 0.7153 | lr 6.43e-05 | đã chạy 0m01s | ETA ~1m25s
+[00:00:24] [INFO] [train] epoch  0.29 | step    20/700 (  2.9%) | loss 0.7183 | lr 1.36e-04 | đã chạy 0m01s | ETA ~1m07s
+[00:00:24] [INFO] [train] epoch  0.43 | step    30/700 (  4.3%) | loss 0.7420 | lr 2.07e-04 | đã chạy 0m02s | ETA ~0m57s
+[00:00:25] [INFO] [train] epoch  0.57 | step    40/700 (  5.7%) | loss 0.7965 | lr 2.79e-04 | đã chạy 0m03s | ETA ~0m57s
+[00:00:26] [INFO] [train] epoch  0.71 | step    50/700 (  7.1%) | loss 0.6673 | lr 3.50e-04 | đã chạy 0m03s | ETA ~0m51s
+[00:00:27] [INFO] [train] epoch  0.86 | step    60/700 (  8.6%) | loss 0.7515 | lr 4.21e-04 | đã chạy 0m04s | ETA ~0m51s
+[00:00:27] [INFO] [train] epoch  1.00 | step    70/700 ( 10.0%) | loss 0.7613 | lr 4.93e-04 | đã chạy 0m05s | ETA ~0m48s
+[00:00:28] [INFO] [val  ] epoch  1.00 | loss 0.8875 | F1-macro 0.4000 | F1-vuln 0.0000 | Acc 0.6667 | best F1-macro đến giờ: 0.4000
+[00:00:28] [INFO]   [epoch 1] GPU 0: allocated=0.52GB reserved=1.17GB
+[00:00:29] [INFO] [train] epoch  1.14 | step    80/700 ( 11.4%) | loss 0.8754 | lr 5.00e-04 | đã chạy 0m07s | ETA ~0m56s
+[00:00:30] [INFO] [train] epoch  1.29 | step    90/700 ( 12.9%) | loss 0.6992 | lr 4.99e-04 | đã chạy 0m07s | ETA ~0m54s
+[00:00:30] [INFO] [train] epoch  1.43 | step   100/700 ( 14.3%) | loss 0.6717 | lr 4.97e-04 | đã chạy 0m08s | ETA ~0m51s
+[00:00:31] [INFO] [train] epoch  1.57 | step   110/700 ( 15.7%) | loss 0.7674 | lr 4.95e-04 | đã chạy 0m09s | ETA ~0m50s
+[00:00:32] [INFO] [train] epoch  1.71 | step   120/700 ( 17.1%) | loss 0.6457 | lr 4.93e-04 | đã chạy 0m09s | ETA ~0m47s
+[00:00:33] [INFO] [train] epoch  1.86 | step   130/700 ( 18.6%) | loss 0.8563 | lr 4.89e-04 | đã chạy 0m10s | ETA ~0m46s
+[00:00:33] [INFO] [train] epoch  2.00 | step   140/700 ( 20.0%) | loss 0.7025 | lr 4.85e-04 | đã chạy 0m11s | ETA ~0m44s
+[00:00:33] [INFO] [val  ] epoch  2.00 | loss 0.6467 | F1-macro 0.4000 | F1-vuln 0.0000 | Acc 0.6667 | best F1-macro đến giờ: 0.4000
+[00:00:33] [INFO]   [epoch 2] GPU 0: allocated=0.52GB reserved=1.17GB
+[00:00:35] [INFO] [train] epoch  2.14 | step   150/700 ( 21.4%) | loss 0.7443 | lr 4.81e-04 | đã chạy 0m13s | ETA ~0m47s
+[00:00:36] [INFO] [train] epoch  2.29 | step   160/700 ( 22.9%) | loss 0.6768 | lr 4.76e-04 | đã chạy 0m13s | ETA ~0m46s
+[00:00:36] [INFO] [train] epoch  2.43 | step   170/700 ( 24.3%) | loss 0.7434 | lr 4.70e-04 | đã chạy 0m14s | ETA ~0m44s
+[00:00:37] [INFO] [train] epoch  2.57 | step   180/700 ( 25.7%) | loss 0.6597 | lr 4.64e-04 | đã chạy 0m15s | ETA ~0m43s
+[00:00:37] [INFO] [train] epoch  2.71 | step   190/700 ( 27.1%) | loss 0.7470 | lr 4.57e-04 | đã chạy 0m15s | ETA ~0m41s
+[00:00:38] [INFO] [train] epoch  2.86 | step   200/700 ( 28.6%) | loss 0.6455 | lr 4.50e-04 | đã chạy 0m16s | ETA ~0m40s
+[00:00:39] [INFO] [train] epoch  3.00 | step   210/700 ( 30.0%) | loss 0.6650 | lr 4.42e-04 | đã chạy 0m16s | ETA ~0m39s
+[00:00:39] [INFO] [val  ] epoch  3.00 | loss 0.6709 | F1-macro 0.6224 | F1-vuln 0.5909 | Acc 0.6250 | best F1-macro đến giờ: 0.6224
+[00:00:39] [INFO]   [epoch 3] GPU 0: allocated=0.52GB reserved=1.18GB
+[00:00:41] [INFO] [train] epoch  3.14 | step   220/700 ( 31.4%) | loss 0.8282 | lr 4.34e-04 | đã chạy 0m18s | ETA ~0m40s
+[00:00:41] [INFO] [train] epoch  3.29 | step   230/700 ( 32.9%) | loss 0.5795 | lr 4.25e-04 | đã chạy 0m19s | ETA ~0m39s
+[00:00:42] [INFO] [train] epoch  3.43 | step   240/700 ( 34.3%) | loss 0.6778 | lr 4.16e-04 | đã chạy 0m19s | ETA ~0m38s
+[00:00:43] [INFO] [train] epoch  3.57 | step   250/700 ( 35.7%) | loss 0.6522 | lr 4.07e-04 | đã chạy 0m20s | ETA ~0m37s
+[00:00:43] [INFO] [train] epoch  3.71 | step   260/700 ( 37.1%) | loss 0.7048 | lr 3.97e-04 | đã chạy 0m21s | ETA ~0m35s
+[00:00:44] [INFO] [train] epoch  3.86 | step   270/700 ( 38.6%) | loss 0.7253 | lr 3.87e-04 | đã chạy 0m22s | ETA ~0m35s
+[00:00:44] [INFO] [train] epoch  4.00 | step   280/700 ( 40.0%) | loss 0.6477 | lr 3.76e-04 | đã chạy 0m22s | ETA ~0m33s
+[00:00:45] [INFO] [val  ] epoch  4.00 | loss 0.6021 | F1-macro 0.4000 | F1-vuln 0.0000 | Acc 0.6667 | best F1-macro đến giờ: 0.6224
+[00:00:45] [INFO]   [epoch 4] GPU 0: allocated=0.52GB reserved=1.17GB
+[00:00:46] [INFO] [train] epoch  4.14 | step   290/700 ( 41.4%) | loss 0.6926 | lr 3.65e-04 | đã chạy 0m24s | ETA ~0m34s
+[00:00:47] [INFO] [train] epoch  4.29 | step   300/700 ( 42.9%) | loss 0.6086 | lr 3.54e-04 | đã chạy 0m25s | ETA ~0m33s
+[00:00:48] [INFO] [train] epoch  4.43 | step   310/700 ( 44.3%) | loss 0.7249 | lr 3.42e-04 | đã chạy 0m25s | ETA ~0m32s
+[00:00:48] [INFO] [train] epoch  4.57 | step   320/700 ( 45.7%) | loss 0.6770 | lr 3.31e-04 | đã chạy 0m26s | ETA ~0m31s
+[00:00:49] [INFO] [train] epoch  4.71 | step   330/700 ( 47.1%) | loss 0.6213 | lr 3.19e-04 | đã chạy 0m26s | ETA ~0m30s
+[00:00:50] [INFO] [train] epoch  4.86 | step   340/700 ( 48.6%) | loss 0.6934 | lr 3.07e-04 | đã chạy 0m27s | ETA ~0m29s
+[00:00:50] [INFO] [train] epoch  5.00 | step   350/700 ( 50.0%) | loss 0.5483 | lr 2.95e-04 | đã chạy 0m28s | ETA ~0m28s
+[00:00:51] [INFO] [val  ] epoch  5.00 | loss 0.6695 | F1-macro 0.6044 | F1-vuln 0.4231 | Acc 0.6875 | best F1-macro đến giờ: 0.6224
+[00:00:51] [INFO]   [epoch 5] GPU 0: allocated=0.52GB reserved=1.17GB
+[00:00:52] [INFO] [train] epoch  5.14 | step   360/700 ( 51.4%) | loss 0.6983 | lr 2.82e-04 | đã chạy 0m30s | ETA ~0m28s
+[00:00:53] [INFO] [train] epoch  5.29 | step   370/700 ( 52.9%) | loss 0.5335 | lr 2.70e-04 | đã chạy 0m30s | ETA ~0m27s
+[00:00:53] [INFO] [train] epoch  5.43 | step   380/700 ( 54.3%) | loss 0.6813 | lr 2.57e-04 | đã chạy 0m31s | ETA ~0m26s
+[00:00:54] [INFO] [train] epoch  5.57 | step   390/700 ( 55.7%) | loss 0.7090 | lr 2.45e-04 | đã chạy 0m32s | ETA ~0m25s
+[00:00:55] [INFO] [train] epoch  5.71 | step   400/700 ( 57.1%) | loss 0.6465 | lr 2.33e-04 | đã chạy 0m32s | ETA ~0m24s
+[00:00:55] [INFO] [train] epoch  5.86 | step   410/700 ( 58.6%) | loss 0.7595 | lr 2.20e-04 | đã chạy 0m33s | ETA ~0m23s
+[00:00:56] [INFO] [train] epoch  6.00 | step   420/700 ( 60.0%) | loss 0.6678 | lr 2.08e-04 | đã chạy 0m34s | ETA ~0m22s
+[00:00:56] [INFO] [val  ] epoch  6.00 | loss 0.6457 | F1-macro 0.4000 | F1-vuln 0.0000 | Acc 0.6667 | best F1-macro đến giờ: 0.6224
+[00:00:56] [INFO]   [epoch 6] GPU 0: allocated=0.52GB reserved=1.17GB
+[00:00:57] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:57] [INFO] KẾT QUẢ TỪNG EPOCH TRÊN VAL (thời gian train: 0m35s)
+[00:00:57] [INFO]   epoch | train_loss | val_loss | val_acc | val_P_macro | val_R_macro | val_F1_macro | val_F1_vuln
+[00:00:57] [INFO]     1.0 |     0.7613 | 0.8875 | 0.6667 | 0.3333      | 0.5000      | 0.4000       | 0.0000
+[00:00:57] [INFO]     2.0 |     0.7025 | 0.6467 | 0.6667 | 0.3333      | 0.5000      | 0.4000       | 0.0000
+[00:00:57] [INFO]     3.0 |     0.6650 | 0.6709 | 0.6250 | 0.6571      | 0.6719      | 0.6224       | 0.5909  ← best
+[00:00:57] [INFO]     4.0 |     0.6477 | 0.6021 | 0.6667 | 0.3333      | 0.5000      | 0.4000       | 0.0000
+[00:00:57] [INFO]     5.0 |     0.5483 | 0.6695 | 0.6875 | 0.6368      | 0.6016      | 0.6044       | 0.4231
+[00:00:57] [INFO]     6.0 |     0.6678 | 0.6457 | 0.6667 | 0.3333      | 0.5000      | 0.4000       | 0.0000
+[00:00:57] [INFO]   Checkpoint tốt nhất: epoch 3.0 (val F1-macro=0.6223776223776224)
+[00:00:57] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:57] [INFO] ĐÁNH GIÁ VỚI CHECKPOINT TỐT NHẤT
+[00:00:57] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:57] [INFO]   VAL  @ threshold 0.5
+[00:00:57] [INFO]     F1-macro=0.6224 | F1-vuln=0.5909 | Acc=0.6250 | P-macro=0.6571 | R-macro=0.6719
+[00:00:57] [INFO]     Vulnerable: P=0.4643 R=0.8125 | TN=34 FP=30 FN=6 TP=26
+[00:00:58] [INFO]   VAL  @ threshold tối ưu trên val = 0.74
+[00:00:58] [INFO]     F1-macro=0.6609 | F1-vuln=0.5867 | Acc=0.6771 | P-macro=0.6615 | R-macro=0.6797
+[00:00:58] [INFO]     Vulnerable: P=0.5116 R=0.6875 | TN=43 FP=21 FN=10 TP=22
+[00:00:58] [INFO] 
+[00:00:58] [INFO]   ★ TEST @ threshold 0.5 (KẾT QUẢ CHÍNH THỨC)
+[00:00:58] [INFO]     F1-macro=0.5582 | F1-vuln=0.5149 | Acc=0.5625 | P-macro=0.5759 | R-macro=0.5819
+[00:00:58] [INFO]     Vulnerable: P=0.4262 R=0.6500 | TN=37 FP=35 FN=14 TP=26
+[00:00:58] [INFO]     TEST @ threshold 0.74 (dò trên val — tham khảo)
+[00:00:58] [INFO]     F1-macro=0.5805 | F1-vuln=0.4944 | Acc=0.5982 | P-macro=0.5816 | R-macro=0.5875
+[00:00:58] [INFO]     Vulnerable: P=0.4490 R=0.5500 | TN=45 FP=27 FN=18 TP=22
+[00:00:58] [INFO] Classification report (test, threshold 0.5):
+              precision    recall  f1-score   support
+
+        Safe     0.7255    0.5139    0.6016        72
+  Vulnerable     0.4262    0.6500    0.5149        40
+
+    accuracy                         0.5625       112
+   macro avg     0.5759    0.5819    0.5582       112
+weighted avg     0.6186    0.5625    0.5706       112
+
+[00:00:58] [INFO] Tỉ lệ phát hiện theo SWC trên test (threshold 0.5):
+[00:00:58] [INFO]     SWC-135-Code With No Effects                                 6/11  recall=0.55
+[00:00:58] [INFO]     SWC-104-Unchecked Call Return Value                          1/5   recall=0.20
+[00:00:58] [INFO]     SWC-107-Reentrancy                                           2/4   recall=0.50
+[00:00:58] [INFO]     SWC-100-Function Default Visibility                          2/3   recall=0.67
+[00:00:58] [INFO]     SWC-101-Integer Overflow and Underflow                       2/2   recall=1.00
+[00:00:58] [INFO]     SWC-105-Unprotected Ether Withdrawal                         1/2   recall=0.50
+[00:00:58] [INFO]     SWC-114-Transaction Order Dependence                         2/2   recall=1.00
+[00:00:58] [INFO]     SWC-102-Outdated Compiler Version                            1/1   recall=1.00
+[00:00:58] [INFO]     SWC-103-Floating Pragma                                      1/1   recall=1.00
+[00:00:58] [INFO]     SWC-108-State Variable Default Visibility                    0/1   recall=0.00
+[00:00:58] [INFO]     SWC-110-Assert Violation                                     0/1   recall=0.00
+[00:00:58] [INFO]     SWC-112-Delegatecall to Untrusted Callee                     1/1   recall=1.00
+[00:00:58] [INFO]     SWC-115-Authorization through tx.origin                      1/1   recall=1.00
+[00:00:58] [INFO]     SWC-123-Requirement Violation                                0/1   recall=0.00
+[00:00:58] [INFO]     SWC-124-Write to Arbitrary Storage Location                  1/1   recall=1.00
+[00:00:58] [INFO]     SWC-126-Insufficient Gas Griefing                            0/1   recall=0.00
+[00:00:58] [INFO]     SWC-128-DoS With Block Gas Limit                             1/1   recall=1.00
+[00:00:58] [INFO]     SWC-131-Presence of unused variables                         1/1   recall=1.00
+[00:00:58] [INFO] Peak VRAM (process này): {'gpu0': 4.79}
+[00:00:58] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:58] [INFO] LƯU MODEL & KẾT QUẢ
+[00:00:58] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:59] [INFO] Đã xoá checkpoint trung gian: /home/ai/ExperienceModel/Model/CodeBERT/_checkpoints
+[00:00:59] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:59] [INFO]   HOÀN TẤT CodeBERT — tổng thời gian 0m54s
+[00:00:59] [INFO]   ★ Test F1-macro = 0.5582 | F1-vuln = 0.5149 | Acc = 0.5625 (threshold 0.5)
+[00:00:59] [INFO]   Kết quả: /home/ai/ExperienceModel/Results/CodeBERT/run_01
+[00:00:59] [INFO] ══════════════════════════════════════════════════════════════════════════════

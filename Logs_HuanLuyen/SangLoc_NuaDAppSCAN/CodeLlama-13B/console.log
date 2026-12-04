@@ -1,0 +1,213 @@
+[00:00:04] [INFO] Đã nạp 1324 / 1324 mẫu hợp lệ từ final-dataset-v12-train-dappscan-half.json
+[00:00:04] [INFO] Phân bố các tập:
+[00:00:04] [INFO]   train:  1116 mẫu (Safe   658 / Vulnerable   458)
+[00:00:04] [INFO]   val  :    96 mẫu (Safe    64 / Vulnerable    32)
+[00:00:04] [INFO]   test :   112 mẫu (Safe    72 / Vulnerable    40)
+[00:00:04] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:04] [INFO]   CodeLlama-13B — LoRA baseline (Safe / Vulnerable)
+[00:00:04] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:04] [INFO]   Base model        : codellama/CodeLlama-13b-hf (decoder, 13B)
+[00:00:04] [INFO]   Quantization      : 4-bit NF4 (QLoRA)
+[00:00:04] [INFO]   Dataset           : /home/ai/ExperienceModel/Dataset/final-dataset-v12-train-dappscan-half.json
+[00:00:04] [INFO]   Train/Val/Test    : 1116 / 96 / 112
+[00:00:04] [INFO]   MAX_LEN           : 1024 tokens
+[00:00:04] [INFO]   Batch             : 2 × grad_accum 8 = 16 (effective)
+[00:00:04] [INFO]   Epochs            : 10 (early stopping patience=3, chọn best theo val f1_macro)
+[00:00:04] [INFO]   LR / scheduler    : 0.0002 / cosine, warmup 10%, weight_decay 0.01
+[00:00:04] [INFO]   Optimizer         : paged_adamw_8bit, max_grad_norm 0.3
+[00:00:04] [INFO]   LoRA              : r=16 alpha=32 dropout=0.05
+[00:00:04] [INFO]   LoRA targets      : ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+[00:00:04] [INFO]   Train đầy đủ      : ['score'] (classification head)
+[00:00:04] [INFO]   Grad checkpointing: True
+[00:00:04] [INFO]   CUDA_VISIBLE_DEVICES = 0,1
+[00:00:05] [INFO]     • GPU 0: NVIDIA GeForce RTX 4070 Ti SUPER — free 13.2 / 15.6 GB
+[00:00:05] [INFO]     • GPU 1: NVIDIA GeForce RTX 4070 Ti SUPER — free 6.9 / 15.6 GB
+[00:00:05] [INFO]   transformers 5.17.0 | torch 2.9.1+cu128
+[00:00:05] [INFO]   Kết quả lần chạy  : /home/ai/ExperienceModel/Results/CodeLlama-13B/run_01
+[00:00:05] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:06] [INFO] Tokenizer: vocab=32017 pad='</s>'(2) eos='</s>' bos='<s>'
+[00:00:07] [INFO] Chia model qua 2 GPU: GPU 0 = embed + 26 layers | GPU 1 = 14 layers + norm + head
+[00:00:07] [INFO] Đang nạp base model codellama/CodeLlama-13b-hf ...
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights:   0%|          | 1/362 [00:00<01:10,  5.10it/s]Loading weights:   1%|          | 3/362 [00:00<00:33, 10.60it/s]Loading weights:   1%|▏         | 5/362 [00:00<00:29, 11.99it/s]Loading weights:   3%|▎         | 10/362 [00:00<00:16, 21.97it/s]Loading weights:   4%|▎         | 13/362 [00:00<00:15, 21.88it/s]Loading weights:   4%|▍         | 16/362 [00:00<00:14, 23.70it/s]Loading weights:   6%|▌         | 21/362 [00:01<00:13, 25.28it/s]Loading weights:   7%|▋         | 24/362 [00:01<00:14, 22.66it/s]Loading weights:   7%|▋         | 27/362 [00:01<00:13, 24.35it/s]Loading weights:   8%|▊         | 30/362 [00:01<00:13, 24.91it/s]Loading weights:   9%|▉         | 33/362 [00:01<00:14, 22.30it/s]Loading weights:  10%|█         | 37/362 [00:01<00:12, 26.25it/s]Loading weights:  11%|█         | 40/362 [00:01<00:13, 23.43it/s]Loading weights:  12%|█▏        | 44/362 [00:01<00:12, 25.72it/s]Loading weights:  13%|█▎        | 48/362 [00:02<00:11, 26.89it/s]Loading weights:  14%|█▍        | 51/362 [00:02<00:13, 23.60it/s]Loading weights:  15%|█▌        | 55/362 [00:02<00:11, 25.72it/s]Loading weights:  16%|█▌        | 58/362 [00:02<00:13, 23.07it/s]Loading weights:  17%|█▋        | 61/362 [00:02<00:12, 23.77it/s]Loading weights:  18%|█▊        | 66/362 [00:02<00:11, 25.25it/s]Loading weights:  19%|█▉        | 69/362 [00:03<00:12, 22.76it/s]Loading weights:  20%|██        | 73/362 [00:03<00:11, 25.56it/s]Loading weights:  21%|██        | 76/362 [00:03<00:12, 23.16it/s]Loading weights:  22%|██▏       | 79/362 [00:03<00:11, 24.40it/s]Loading weights:  23%|██▎       | 84/362 [00:03<00:10, 25.64it/s]Loading weights:  24%|██▍       | 87/362 [00:03<00:11, 23.84it/s]Loading weights:  25%|██▌       | 91/362 [00:03<00:10, 26.25it/s]Loading weights:  26%|██▌       | 94/362 [00:04<00:11, 23.95it/s]Loading weights:  27%|██▋       | 97/362 [00:04<00:10, 24.81it/s]Loading weights:  28%|██▊       | 102/362 [00:04<00:09, 26.39it/s]Loading weights:  29%|██▉       | 105/362 [00:04<00:10, 23.75it/s]Loading weights:  30%|███       | 109/362 [00:04<00:09, 26.78it/s]Loading weights:  31%|███       | 112/362 [00:04<00:10, 24.18it/s]Loading weights:  32%|███▏      | 115/362 [00:04<00:10, 24.56it/s]Loading weights:  33%|███▎      | 120/362 [00:05<00:09, 26.36it/s]Loading weights:  34%|███▍      | 123/362 [00:05<00:09, 24.47it/s]Loading weights:  35%|███▌      | 127/362 [00:05<00:08, 27.30it/s]Loading weights:  36%|███▌      | 130/362 [00:05<00:09, 25.45it/s]Loading weights:  37%|███▋      | 133/362 [00:05<00:08, 26.39it/s]Loading weights:  38%|███▊      | 138/362 [00:05<00:08, 27.91it/s]Loading weights:  39%|███▉      | 141/362 [00:05<00:09, 24.19it/s]Loading weights:  40%|████      | 145/362 [00:05<00:08, 26.68it/s]Loading weights:  41%|████      | 148/362 [00:06<00:08, 24.44it/s]Loading weights:  42%|████▏     | 151/362 [00:06<00:08, 24.95it/s]Loading weights:  43%|████▎     | 156/362 [00:06<00:07, 26.95it/s]Loading weights:  44%|████▍     | 159/362 [00:06<00:08, 24.41it/s]Loading weights:  45%|████▌     | 163/362 [00:06<00:07, 26.80it/s]Loading weights:  46%|████▌     | 166/362 [00:06<00:08, 23.72it/s]Loading weights:  47%|████▋     | 169/362 [00:06<00:08, 23.86it/s]Loading weights:  48%|████▊     | 174/362 [00:07<00:07, 25.10it/s]Loading weights:  49%|████▉     | 177/362 [00:07<00:08, 22.48it/s]Loading weights:  50%|█████     | 181/362 [00:07<00:07, 24.61it/s]Loading weights:  51%|█████     | 184/362 [00:07<00:08, 22.18it/s]Loading weights:  52%|█████▏    | 187/362 [00:07<00:07, 23.49it/s]Loading weights:  53%|█████▎    | 192/362 [00:07<00:06, 26.22it/s]Loading weights:  54%|█████▍    | 195/362 [00:08<00:07, 23.46it/s]Loading weights:  55%|█████▍    | 199/362 [00:08<00:06, 25.50it/s]Loading weights:  56%|█████▌    | 202/362 [00:08<00:07, 22.52it/s]Loading weights:  57%|█████▋    | 205/362 [00:08<00:06, 23.22it/s]Loading weights:  58%|█████▊    | 210/362 [00:08<00:06, 24.74it/s]Loading weights:  59%|█████▉    | 213/362 [00:08<00:06, 22.99it/s]Loading weights:  60%|█████▉    | 217/362 [00:08<00:05, 26.03it/s]Loading weights:  61%|██████    | 220/362 [00:09<00:05, 24.26it/s]Loading weights:  62%|██████▏   | 223/362 [00:09<00:05, 24.79it/s]Loading weights:  63%|██████▎   | 228/362 [00:09<00:05, 25.85it/s]Loading weights:  64%|██████▍   | 231/362 [00:09<00:05, 22.91it/s]Loading weights:  65%|██████▍   | 235/362 [00:09<00:04, 26.49it/s]Loading weights:  66%|██████▌   | 238/362 [00:09<00:05, 21.84it/s]Loading weights:  67%|██████▋   | 242/362 [00:09<00:04, 24.36it/s]Loading weights:  68%|██████▊   | 246/362 [00:10<00:04, 25.71it/s]Loading weights:  69%|██████▉   | 249/362 [00:10<00:04, 22.93it/s]Loading weights:  70%|██████▉   | 253/362 [00:10<00:04, 24.97it/s]Loading weights:  71%|███████   | 256/362 [00:10<00:05, 20.25it/s]Loading weights:  72%|███████▏  | 259/362 [00:10<00:05, 19.71it/s]Loading weights:  72%|███████▏  | 262/362 [00:10<00:04, 20.55it/s]Loading weights:  73%|███████▎  | 265/362 [00:11<00:04, 19.50it/s]Loading weights:  74%|███████▍  | 269/362 [00:11<00:04, 22.43it/s]Loading weights:  75%|███████▌  | 273/362 [00:11<00:03, 24.25it/s]Loading weights:  76%|███████▌  | 276/362 [00:11<00:03, 23.03it/s]Loading weights:  77%|███████▋  | 279/362 [00:11<00:03, 24.51it/s]Loading weights:  78%|███████▊  | 282/362 [00:11<00:03, 24.71it/s]Loading weights:  79%|███████▊  | 285/362 [00:11<00:03, 23.01it/s]Loading weights:  80%|███████▉  | 289/362 [00:12<00:02, 25.76it/s]Loading weights:  81%|████████  | 292/362 [00:12<00:03, 22.97it/s]Loading weights:  82%|████████▏ | 296/362 [00:12<00:02, 25.44it/s]Loading weights:  83%|████████▎ | 300/362 [00:12<00:02, 26.91it/s]Loading weights:  84%|████████▎ | 303/362 [00:12<00:02, 23.87it/s]Loading weights:  85%|████████▍ | 307/362 [00:12<00:02, 26.67it/s]Loading weights:  86%|████████▌ | 310/362 [00:12<00:02, 25.10it/s]Loading weights:  86%|████████▋ | 313/362 [00:12<00:01, 25.22it/s]Loading weights:  87%|████████▋ | 316/362 [00:13<00:01, 26.39it/s]Loading weights:  88%|████████▊ | 319/362 [00:13<00:01, 22.88it/s]Loading weights:  89%|████████▉ | 322/362 [00:13<00:01, 23.63it/s]Loading weights:  90%|█████████ | 327/362 [00:13<00:01, 26.93it/s]Loading weights:  91%|█████████ | 330/362 [00:13<00:01, 25.31it/s]Loading weights:  92%|█████████▏| 334/362 [00:13<00:01, 27.65it/s]Loading weights:  93%|█████████▎| 337/362 [00:13<00:01, 23.99it/s]Loading weights:  94%|█████████▍| 340/362 [00:14<00:00, 24.69it/s]Loading weights:  95%|█████████▌| 345/362 [00:14<00:00, 27.70it/s]Loading weights:  96%|█████████▌| 348/362 [00:14<00:00, 24.55it/s]Loading weights:  97%|█████████▋| 352/362 [00:14<00:00, 26.02it/s]Loading weights:  98%|█████████▊| 355/362 [00:14<00:00, 23.07it/s]Loading weights:  99%|█████████▉| 358/362 [00:14<00:00, 23.67it/s]Loading weights: 100%|██████████| 362/362 [00:14<00:00, 24.29it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: codellama/CodeLlama-13b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[00:00:23] [INFO] Nạp xong sau 0m16s
+[00:00:24] [INFO] Tham số train được: 62,597,120 / 6,570,828,800 (0.953%)
+[00:00:24] [INFO]   [sau khi nạp model] GPU 0: allocated=4.73GB reserved=4.84GB
+[00:00:24] [INFO]   [sau khi nạp model] GPU 1: allocated=2.22GB reserved=2.29GB
+[00:00:24] [INFO] Tokenize các tập:
+[00:00:24] [INFO]   train: 1116 mẫu | token median=105 max=2222 | bị cắt (> 1024): 4 (0.4%)
+[00:00:24] [INFO]   val  : 96 mẫu | token median=114 max=931 | bị cắt (> 1024): 0 (0.0%)
+[00:00:24] [INFO]   test : 112 mẫu | token median=119 max=996 | bị cắt (> 1024): 0 (0.0%)
+[00:00:24] [INFO] Steps/epoch ≈ 70 | Tổng ≈ 700 | Warmup = 70
+[00:00:24] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:24] [INFO] BẮT ĐẦU HUẤN LUYỆN
+[00:00:24] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[00:00:24] [INFO] Bắt đầu train: 700 optimizer steps
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[00:00:46] [INFO] [train] epoch  0.01 | step     1/700 (  0.1%) | loss 5.9438 | lr 0.00e+00 | đã chạy 0m22s | ETA ~4h16m41s
+[00:01:47] [INFO] [train] epoch  0.14 | step    10/700 (  1.4%) | loss 7.6479 | lr 2.57e-05 | đã chạy 1m22s | ETA ~1h34m23s
+[00:02:50] [INFO] [train] epoch  0.29 | step    20/700 (  2.9%) | loss 6.8706 | lr 5.43e-05 | đã chạy 2m25s | ETA ~1h22m33s
+[00:03:37] [INFO] [train] epoch  0.43 | step    30/700 (  4.3%) | loss 6.6265 | lr 8.29e-05 | đã chạy 3m12s | ETA ~1h11m45s
+[00:04:46] [INFO] [train] epoch  0.57 | step    40/700 (  5.7%) | loss 6.8005 | lr 1.11e-04 | đã chạy 4m21s | ETA ~1h11m59s
+[00:05:24] [INFO] [train] epoch  0.72 | step    50/700 (  7.1%) | loss 5.8227 | lr 1.40e-04 | đã chạy 4m59s | ETA ~1h04m53s
+[00:06:42] [INFO] [train] epoch  0.86 | step    60/700 (  8.6%) | loss 5.6381 | lr 1.69e-04 | đã chạy 6m17s | ETA ~1h07m04s
+[00:07:16] [INFO] [train] epoch  1.00 | step    70/700 ( 10.0%) | loss 4.4393 | lr 1.97e-04 | đã chạy 6m51s | ETA ~1h01m44s
+[00:07:29] [INFO] [val  ] epoch  1.00 | loss 0.7165 | F1-macro 0.6298 | F1-vuln 0.5526 | Acc 0.6458 | best F1-macro đến giờ: 0.6298
+[00:07:29] [INFO]   [epoch 1] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:07:29] [INFO]   [epoch 1] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:08:45] [INFO] [train] epoch  1.14 | step    80/700 ( 11.4%) | loss 5.8228 | lr 2.00e-04 | đã chạy 8m20s | ETA ~1h04m39s
+[00:09:45] [INFO] [train] epoch  1.29 | step    90/700 ( 12.9%) | loss 4.9628 | lr 2.00e-04 | đã chạy 9m20s | ETA ~1h03m21s
+[00:10:31] [INFO] [train] epoch  1.43 | step   100/700 ( 14.3%) | loss 4.1456 | lr 1.99e-04 | đã chạy 10m06s | ETA ~1h00m41s
+[00:11:46] [INFO] [train] epoch  1.57 | step   110/700 ( 15.7%) | loss 5.4850 | lr 1.98e-04 | đã chạy 11m21s | ETA ~1h00m56s
+[00:12:25] [INFO] [train] epoch  1.72 | step   120/700 ( 17.1%) | loss 3.7481 | lr 1.97e-04 | đã chạy 12m00s | ETA ~58m01s
+[00:13:47] [INFO] [train] epoch  1.86 | step   130/700 ( 18.6%) | loss 4.5201 | lr 1.96e-04 | đã chạy 13m22s | ETA ~58m38s
+[00:14:22] [INFO] [train] epoch  2.00 | step   140/700 ( 20.0%) | loss 4.2590 | lr 1.94e-04 | đã chạy 13m57s | ETA ~55m50s
+[00:14:35] [INFO] [val  ] epoch  2.00 | loss 0.5402 | F1-macro 0.6284 | F1-vuln 0.4348 | Acc 0.7292 | best F1-macro đến giờ: 0.6298
+[00:14:35] [INFO]   [epoch 2] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:14:35] [INFO]   [epoch 2] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:15:54] [INFO] [train] epoch  2.14 | step   150/700 ( 21.4%) | loss 3.5615 | lr 1.92e-04 | đã chạy 15m29s | ETA ~56m46s
+[00:16:56] [INFO] [train] epoch  2.29 | step   160/700 ( 22.9%) | loss 2.3851 | lr 1.90e-04 | đã chạy 16m31s | ETA ~55m46s
+[00:17:45] [INFO] [train] epoch  2.43 | step   170/700 ( 24.3%) | loss 3.9678 | lr 1.88e-04 | đã chạy 17m20s | ETA ~54m03s
+[00:19:05] [INFO] [train] epoch  2.57 | step   180/700 ( 25.7%) | loss 2.9426 | lr 1.86e-04 | đã chạy 18m40s | ETA ~53m57s
+[00:19:43] [INFO] [train] epoch  2.72 | step   190/700 ( 27.1%) | loss 2.5799 | lr 1.83e-04 | đã chạy 19m18s | ETA ~51m49s
+[00:20:55] [INFO] [train] epoch  2.86 | step   200/700 ( 28.6%) | loss 5.1916 | lr 1.80e-04 | đã chạy 20m30s | ETA ~51m16s
+[00:21:35] [INFO] [train] epoch  3.00 | step   210/700 ( 30.0%) | loss 2.2037 | lr 1.77e-04 | đã chạy 21m10s | ETA ~49m24s
+[00:21:48] [INFO] [val  ] epoch  3.00 | loss 0.6706 | F1-macro 0.6848 | F1-vuln 0.5667 | Acc 0.7292 | best F1-macro đến giờ: 0.6848
+[00:21:48] [INFO]   [epoch 3] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:21:48] [INFO]   [epoch 3] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:23:08] [INFO] [train] epoch  3.14 | step   220/700 ( 31.4%) | loss 1.7247 | lr 1.74e-04 | đã chạy 22m43s | ETA ~49m34s
+[00:24:10] [INFO] [train] epoch  3.29 | step   230/700 ( 32.9%) | loss 1.0219 | lr 1.70e-04 | đã chạy 23m45s | ETA ~48m33s
+[00:24:58] [INFO] [train] epoch  3.43 | step   240/700 ( 34.3%) | loss 2.5145 | lr 1.67e-04 | đã chạy 24m33s | ETA ~47m03s
+[00:26:08] [INFO] [train] epoch  3.57 | step   250/700 ( 35.7%) | loss 4.7508 | lr 1.63e-04 | đã chạy 25m43s | ETA ~46m19s
+[00:26:45] [INFO] [train] epoch  3.72 | step   260/700 ( 37.1%) | loss 0.9651 | lr 1.59e-04 | đã chạy 26m20s | ETA ~44m35s
+[00:28:05] [INFO] [train] epoch  3.86 | step   270/700 ( 38.6%) | loss 3.0062 | lr 1.55e-04 | đã chạy 27m40s | ETA ~44m04s
+[00:28:41] [INFO] [train] epoch  4.00 | step   280/700 ( 40.0%) | loss 1.7012 | lr 1.50e-04 | đã chạy 28m16s | ETA ~42m25s
+[00:28:54] [INFO] [val  ] epoch  4.00 | loss 0.8563 | F1-macro 0.7142 | F1-vuln 0.6486 | Acc 0.7292 | best F1-macro đến giờ: 0.7142
+[00:28:54] [INFO]   [epoch 4] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:28:54] [INFO]   [epoch 4] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:30:18] [INFO] [train] epoch  4.14 | step   290/700 ( 41.4%) | loss 1.4743 | lr 1.46e-04 | đã chạy 29m53s | ETA ~42m16s
+[00:31:18] [INFO] [train] epoch  4.29 | step   300/700 ( 42.9%) | loss 0.9141 | lr 1.42e-04 | đã chạy 30m54s | ETA ~41m12s
+[00:32:05] [INFO] [train] epoch  4.43 | step   310/700 ( 44.3%) | loss 0.8580 | lr 1.37e-04 | đã chạy 31m40s | ETA ~39m51s
+[00:33:16] [INFO] [train] epoch  4.57 | step   320/700 ( 45.7%) | loss 0.2907 | lr 1.32e-04 | đã chạy 32m51s | ETA ~39m01s
+[00:33:54] [INFO] [train] epoch  4.72 | step   330/700 ( 47.1%) | loss 1.0780 | lr 1.28e-04 | đã chạy 33m29s | ETA ~37m32s
+[00:35:09] [INFO] [train] epoch  4.86 | step   340/700 ( 48.6%) | loss 3.1350 | lr 1.23e-04 | đã chạy 34m44s | ETA ~36m47s
+[00:35:48] [INFO] [train] epoch  5.00 | step   350/700 ( 50.0%) | loss 1.3534 | lr 1.18e-04 | đã chạy 35m23s | ETA ~35m23s
+[00:36:01] [INFO] [val  ] epoch  5.00 | loss 2.2105 | F1-macro 0.6145 | F1-vuln 0.6105 | Acc 0.6146 | best F1-macro đến giờ: 0.7142
+[00:36:01] [INFO]   [epoch 5] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:36:01] [INFO]   [epoch 5] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:37:25] [INFO] [train] epoch  5.14 | step   360/700 ( 51.4%) | loss 0.4141 | lr 1.13e-04 | đã chạy 37m00s | ETA ~34m57s
+[00:38:27] [INFO] [train] epoch  5.29 | step   370/700 ( 52.9%) | loss 3.4678 | lr 1.08e-04 | đã chạy 38m02s | ETA ~33m56s
+[00:39:17] [INFO] [train] epoch  5.43 | step   380/700 ( 54.3%) | loss 0.6894 | lr 1.03e-04 | đã chạy 38m52s | ETA ~32m44s
+[00:40:32] [INFO] [train] epoch  5.57 | step   390/700 ( 55.7%) | loss 0.4500 | lr 9.80e-05 | đã chạy 40m07s | ETA ~31m53s
+[00:41:08] [INFO] [train] epoch  5.72 | step   400/700 ( 57.1%) | loss 0.0113 | lr 9.30e-05 | đã chạy 40m43s | ETA ~30m32s
+[00:42:19] [INFO] [train] epoch  5.86 | step   410/700 ( 58.6%) | loss 1.4423 | lr 8.81e-05 | đã chạy 41m55s | ETA ~29m38s
+[00:42:56] [INFO] [train] epoch  6.00 | step   420/700 ( 60.0%) | loss 0.8218 | lr 8.31e-05 | đã chạy 42m31s | ETA ~28m20s
+[00:43:09] [INFO] [val  ] epoch  6.00 | loss 1.4456 | F1-macro 0.7268 | F1-vuln 0.6471 | Acc 0.7500 | best F1-macro đến giờ: 0.7268
+[00:43:09] [INFO]   [epoch 6] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:43:09] [INFO]   [epoch 6] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:44:26] [INFO] [train] epoch  6.14 | step   430/700 ( 61.4%) | loss 0.0487 | lr 7.82e-05 | đã chạy 44m01s | ETA ~27m38s
+[00:45:30] [INFO] [train] epoch  6.29 | step   440/700 ( 62.9%) | loss 0.1632 | lr 7.34e-05 | đã chạy 45m05s | ETA ~26m38s
+[00:46:20] [INFO] [train] epoch  6.43 | step   450/700 ( 64.3%) | loss 0.4098 | lr 6.86e-05 | đã chạy 45m55s | ETA ~25m30s
+[00:47:31] [INFO] [train] epoch  6.57 | step   460/700 ( 65.7%) | loss 0.1345 | lr 6.39e-05 | đã chạy 47m06s | ETA ~24m34s
+[00:48:07] [INFO] [train] epoch  6.72 | step   470/700 ( 67.1%) | loss 0.0606 | lr 5.93e-05 | đã chạy 47m42s | ETA ~23m20s
+[00:49:26] [INFO] [train] epoch  6.86 | step   480/700 ( 68.6%) | loss 0.2434 | lr 5.48e-05 | đã chạy 49m01s | ETA ~22m28s
+[00:50:03] [INFO] [train] epoch  7.00 | step   490/700 ( 70.0%) | loss 1.2527 | lr 5.04e-05 | đã chạy 49m38s | ETA ~21m16s
+[00:50:16] [INFO] [val  ] epoch  7.00 | loss 3.1516 | F1-macro 0.6544 | F1-vuln 0.6292 | Acc 0.6562 | best F1-macro đến giờ: 0.7268
+[00:50:16] [INFO]   [epoch 7] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:50:16] [INFO]   [epoch 7] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:51:32] [INFO] [train] epoch  7.14 | step   500/700 ( 71.4%) | loss 0.0088 | lr 4.62e-05 | đã chạy 51m07s | ETA ~20m26s
+[00:52:37] [INFO] [train] epoch  7.29 | step   510/700 ( 72.9%) | loss 0.0000 | lr 4.20e-05 | đã chạy 52m12s | ETA ~19m27s
+[00:53:25] [INFO] [train] epoch  7.43 | step   520/700 ( 74.3%) | loss 0.3863 | lr 3.80e-05 | đã chạy 53m00s | ETA ~18m20s
+[00:54:45] [INFO] [train] epoch  7.57 | step   530/700 ( 75.7%) | loss 0.0003 | lr 3.42e-05 | đã chạy 54m20s | ETA ~17m25s
+[00:55:21] [INFO] [train] epoch  7.72 | step   540/700 ( 77.1%) | loss 0.0009 | lr 3.05e-05 | đã chạy 54m56s | ETA ~16m16s
+[00:56:38] [INFO] [train] epoch  7.86 | step   550/700 ( 78.6%) | loss 0.0073 | lr 2.70e-05 | đã chạy 56m13s | ETA ~15m19s
+[00:57:14] [INFO] [train] epoch  8.00 | step   560/700 ( 80.0%) | loss 0.0000 | lr 2.37e-05 | đã chạy 56m49s | ETA ~14m12s
+[00:57:27] [INFO] [val  ] epoch  8.00 | loss 2.1483 | F1-macro 0.7111 | F1-vuln 0.6389 | Acc 0.7292 | best F1-macro đến giờ: 0.7268
+[00:57:27] [INFO]   [epoch 8] GPU 0: allocated=4.79GB reserved=6.17GB
+[00:57:27] [INFO]   [epoch 8] GPU 1: allocated=2.26GB reserved=3.46GB
+[00:58:46] [INFO] [train] epoch  8.14 | step   570/700 ( 81.4%) | loss 0.0000 | lr 2.06e-05 | đã chạy 58m21s | ETA ~13m18s
+[00:59:46] [INFO] [train] epoch  8.29 | step   580/700 ( 82.9%) | loss 0.0001 | lr 1.77e-05 | đã chạy 59m21s | ETA ~12m16s
+[01:00:33] [INFO] [train] epoch  8.43 | step   590/700 ( 84.3%) | loss 0.1117 | lr 1.49e-05 | đã chạy 1h00m08s | ETA ~11m12s
+[01:01:46] [INFO] [train] epoch  8.57 | step   600/700 ( 85.7%) | loss 0.0001 | lr 1.24e-05 | đã chạy 1h01m21s | ETA ~10m13s
+[01:02:22] [INFO] [train] epoch  8.72 | step   610/700 ( 87.1%) | loss 0.0102 | lr 1.01e-05 | đã chạy 1h01m57s | ETA ~9m08s
+[01:03:41] [INFO] [train] epoch  8.86 | step   620/700 ( 88.6%) | loss 0.0001 | lr 8.05e-06 | đã chạy 1h03m16s | ETA ~8m09s
+[01:04:21] [INFO] [train] epoch  9.00 | step   630/700 ( 90.0%) | loss 0.0000 | lr 6.20e-06 | đã chạy 1h03m56s | ETA ~7m06s
+[01:04:34] [INFO] [val  ] epoch  9.00 | loss 2.1924 | F1-macro 0.7016 | F1-vuln 0.6301 | Acc 0.7188 | best F1-macro đến giờ: 0.7268
+[01:04:34] [INFO]   [epoch 9] GPU 0: allocated=4.79GB reserved=6.17GB
+[01:04:34] [INFO]   [epoch 9] GPU 1: allocated=2.26GB reserved=3.46GB
+[01:04:35] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[01:04:35] [INFO] KẾT QUẢ TỪNG EPOCH TRÊN VAL (thời gian train: 1h04m11s)
+[01:04:35] [INFO]   epoch | train_loss | val_loss | val_acc | val_P_macro | val_R_macro | val_F1_macro | val_F1_vuln
+[01:04:35] [INFO]     1.0 |     4.4393 | 0.7165 | 0.6458 | 0.6329      | 0.6484      | 0.6298       | 0.5526
+[01:04:35] [INFO]     2.0 |     4.2590 | 0.5402 | 0.7292 | 0.7230      | 0.6250      | 0.6284       | 0.4348
+[01:04:35] [INFO]     3.0 |     2.2037 | 0.6706 | 0.7292 | 0.6933      | 0.6797      | 0.6848       | 0.5667
+[01:04:35] [INFO]     4.0 |     1.7012 | 0.8563 | 0.7292 | 0.7116      | 0.7344      | 0.7142       | 0.6486
+[01:04:35] [INFO]     5.0 |     1.3534 | 2.2105 | 0.6146 | 0.6847      | 0.6875      | 0.6145       | 0.6105
+[01:04:35] [INFO]     6.0 |     0.8218 | 1.4456 | 0.7500 | 0.7222      | 0.7344      | 0.7268       | 0.6471  ← best
+[01:04:35] [INFO]     7.0 |     1.2527 | 3.1516 | 0.6562 | 0.6943      | 0.7109      | 0.6544       | 0.6292
+[01:04:35] [INFO]     8.0 |     0.0000 | 2.1483 | 0.7292 | 0.7071      | 0.7266      | 0.7111       | 0.6389
+[01:04:35] [INFO]     9.0 |     0.0000 | 2.1924 | 0.7188 | 0.6987      | 0.7188      | 0.7016       | 0.6301
+[01:04:35] [INFO]   Checkpoint tốt nhất: epoch 6.0 (val F1-macro=0.7267552182163188)
+[01:04:35] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[01:04:35] [INFO] ĐÁNH GIÁ VỚI CHECKPOINT TỐT NHẤT
+[01:04:35] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[01:04:48] [INFO]   VAL  @ threshold 0.5
+[01:04:48] [INFO]     F1-macro=0.7268 | F1-vuln=0.6471 | Acc=0.7500 | P-macro=0.7222 | R-macro=0.7344
+[01:04:48] [INFO]     Vulnerable: P=0.6111 R=0.6875 | TN=50 FP=14 FN=10 TP=22
+[01:04:48] [INFO]   VAL  @ threshold tối ưu trên val = 0.70
+[01:04:48] [INFO]     F1-macro=0.7422 | F1-vuln=0.6562 | Acc=0.7708 | P-macro=0.7422 | R-macro=0.7422
+[01:04:48] [INFO]     Vulnerable: P=0.6562 R=0.6562 | TN=53 FP=11 FN=11 TP=21
+[01:05:03] [INFO] 
+[01:05:03] [INFO]   ★ TEST @ threshold 0.5 (KẾT QUẢ CHÍNH THỨC)
+[01:05:03] [INFO]     F1-macro=0.5693 | F1-vuln=0.4578 | Acc=0.5982 | P-macro=0.5688 | R-macro=0.5708
+[01:05:03] [INFO]     Vulnerable: P=0.4419 R=0.4750 | TN=48 FP=24 FN=21 TP=19
+[01:05:03] [INFO]     TEST @ threshold 0.70 (dò trên val — tham khảo)
+[01:05:03] [INFO]     F1-macro=0.5818 | F1-vuln=0.4474 | Acc=0.6250 | P-macro=0.5848 | R-macro=0.5806
+[01:05:03] [INFO]     Vulnerable: P=0.4722 R=0.4250 | TN=53 FP=19 FN=23 TP=17
+[01:05:03] [INFO] Classification report (test, threshold 0.5):
+              precision    recall  f1-score   support
+
+        Safe     0.6957    0.6667    0.6809        72
+  Vulnerable     0.4419    0.4750    0.4578        40
+
+    accuracy                         0.5982       112
+   macro avg     0.5688    0.5708    0.5693       112
+weighted avg     0.6050    0.5982    0.6012       112
+
+[01:05:03] [INFO] Tỉ lệ phát hiện theo SWC trên test (threshold 0.5):
+[01:05:03] [INFO]     SWC-135-Code With No Effects                                 4/11  recall=0.36
+[01:05:03] [INFO]     SWC-104-Unchecked Call Return Value                          1/5   recall=0.20
+[01:05:03] [INFO]     SWC-107-Reentrancy                                           1/4   recall=0.25
+[01:05:03] [INFO]     SWC-100-Function Default Visibility                          1/3   recall=0.33
+[01:05:03] [INFO]     SWC-101-Integer Overflow and Underflow                       0/2   recall=0.00
+[01:05:03] [INFO]     SWC-105-Unprotected Ether Withdrawal                         1/2   recall=0.50
+[01:05:03] [INFO]     SWC-114-Transaction Order Dependence                         1/2   recall=0.50
+[01:05:03] [INFO]     SWC-102-Outdated Compiler Version                            1/1   recall=1.00
+[01:05:03] [INFO]     SWC-103-Floating Pragma                                      0/1   recall=0.00
+[01:05:03] [INFO]     SWC-108-State Variable Default Visibility                    0/1   recall=0.00
+[01:05:03] [INFO]     SWC-110-Assert Violation                                     0/1   recall=0.00
+[01:05:03] [INFO]     SWC-112-Delegatecall to Untrusted Callee                     1/1   recall=1.00
+[01:05:03] [INFO]     SWC-115-Authorization through tx.origin                      0/1   recall=0.00
+[01:05:03] [INFO]     SWC-123-Requirement Violation                                0/1   recall=0.00
+[01:05:03] [INFO]     SWC-124-Write to Arbitrary Storage Location                  0/1   recall=0.00
+[01:05:03] [INFO]     SWC-126-Insufficient Gas Griefing                            1/1   recall=1.00
+[01:05:03] [INFO]     SWC-128-DoS With Block Gas Limit                             1/1   recall=1.00
+[01:05:03] [INFO]     SWC-131-Presence of unused variables                         0/1   recall=0.00
+[01:05:03] [INFO] Peak VRAM (process này): {'gpu0': 6.98, 'gpu1': 3.88}
+[01:05:03] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[01:05:03] [INFO] LƯU MODEL & KẾT QUẢ
+[01:05:03] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[01:05:03] [INFO] Đã xoá checkpoint trung gian: /home/ai/ExperienceModel/Model/CodeLlama-13B/_checkpoints
+[01:05:03] [INFO] ══════════════════════════════════════════════════════════════════════════════
+[01:05:03] [INFO]   HOÀN TẤT CodeLlama-13B — tổng thời gian 1h04m59s
+[01:05:03] [INFO]   ★ Test F1-macro = 0.5693 | F1-vuln = 0.4578 | Acc = 0.5982 (threshold 0.5)
+[01:05:03] [INFO]   Kết quả: /home/ai/ExperienceModel/Results/CodeLlama-13B/run_01
+[01:05:03] [INFO] ══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,256 @@
+{
+  "model_name": "CodeLlama-7B",
+  "hf_model": "codellama/CodeLlama-7b-hf",
+  "size": "7B",
+  "arch": "decoder",
+  "dry_run": false,
+  "run_dir": "run_01",
+  "dataset": "final-dataset-v12-train-dappscan-half.json",
+  "n_samples": {
+    "train": 1116,
+    "val": 96,
+    "test": 112
+  },
+  "primary_metric": "test_at_0.5.f1_macro",
+  "test_at_0.5": {
+    "accuracy": 0.5267857142857143,
+    "precision_macro": 0.5570480928689884,
+    "recall_macro": 0.5597222222222222,
+    "f1_macro": 0.5258407221024044,
+    "precision_vuln": 0.40298507462686567,
+    "recall_vuln": 0.675,
+    "f1_vuln": 0.5046728971962616,
+    "tn": 32,
+    "fp": 40,
+    "fn": 13,
+    "tp": 27
+  },
+  "test_at_val_tuned_threshold": {
+    "threshold": 0.69,
+    "accuracy": 0.5982142857142857,
+    "precision_macro": 0.5772504091653028,
+    "recall_macro": 0.5819444444444444,
+    "f1_macro": 0.5771457337024918,
+    "precision_vuln": 0.44680851063829785,
+    "recall_vuln": 0.525,
+    "f1_vuln": 0.4827586206896552,
+    "tn": 46,
+    "fp": 26,
+    "fn": 19,
+    "tp": 21
+  },
+  "val_at_0.5": {
+    "accuracy": 0.6666666666666666,
+    "precision_macro": 0.6666666666666667,
+    "recall_macro": 0.6875,
+    "f1_macro": 0.6571428571428571,
+    "precision_vuln": 0.5,
+    "recall_vuln": 0.75,
+    "f1_vuln": 0.6,
+    "tn": 40,
+    "fp": 24,
+    "fn": 8,
+    "tp": 24
+  },
+  "best_epoch": 1.0,
+  "epochs_run": 4.0,
+  "epoch_history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 2.165729522705078,
+      "val_loss": 0.5964940190315247,
+      "val_accuracy": 0.6666666666666666,
+      "val_precision_macro": 0.6666666666666667,
+      "val_recall_macro": 0.6875,
+      "val_f1_macro": 0.6571428571428571,
+      "val_f1_vuln": 0.6
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 2.1034757614135744,
+      "val_loss": 0.531863808631897,
+      "val_accuracy": 0.71875,
+      "val_precision_macro": 0.6859193438140807,
+      "val_recall_macro": 0.6328125,
+      "val_f1_macro": 0.639549436795995,
+      "val_f1_vuln": 0.47058823529411764
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 1.1843341827392577,
+      "val_loss": 0.8350809216499329,
+      "val_accuracy": 0.6666666666666666,
+      "val_precision_macro": 0.6538461538461539,
+      "val_recall_macro": 0.671875,
+      "val_f1_macro": 0.6515426497277677,
+      "val_f1_vuln": 0.5789473684210527
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.7912890911102295,
+      "val_loss": 1.1643364429473877,
+      "val_accuracy": 0.6666666666666666,
+      "val_precision_macro": 0.5975609756097561,
+      "val_recall_macro": 0.5546875,
+      "val_f1_macro": 0.5425848719475879,
+      "val_f1_vuln": 0.30434782608695654
+    }
+  ],
+  "per_swc_test_recall": [
+    {
+      "swc": "SWC-135-Code With No Effects",
+      "n": 11,
+      "detected": 7,
+      "recall": 0.6363636363636364
+    },
+    {
+      "swc": "SWC-104-Unchecked Call Return Value",
+      "n": 5,
+      "detected": 5,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-107-Reentrancy",
+      "n": 4,
+      "detected": 3,
+      "recall": 0.75
+    },
+    {
+      "swc": "SWC-100-Function Default Visibility",
+      "n": 3,
+      "detected": 1,
+      "recall": 0.3333333333333333
+    },
+    {
+      "swc": "SWC-101-Integer Overflow and Underflow",
+      "n": 2,
+      "detected": 2,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-105-Unprotected Ether Withdrawal",
+      "n": 2,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-114-Transaction Order Dependence",
+      "n": 2,
+      "detected": 1,
+      "recall": 0.5
+    },
+    {
+      "swc": "SWC-102-Outdated Compiler Version",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-103-Floating Pragma",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-108-State Variable Default Visibility",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-110-Assert Violation",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-112-Delegatecall to Untrusted Callee",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-115-Authorization through tx.origin",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-123-Requirement Violation",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-124-Write to Arbitrary Storage Location",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-126-Insufficient Gas Griefing",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    },
+    {
+      "swc": "SWC-128-DoS With Block Gas Limit",
+      "n": 1,
+      "detected": 0,
+      "recall": 0.0
+    },
+    {
+      "swc": "SWC-131-Presence of unused variables",
+      "n": 1,
+      "detected": 1,
+      "recall": 1.0
+    }
+  ],
+  "train_time_sec": 839.5,
+  "total_time_sec": 1034.7,
+  "peak_vram_gb": {
+    "gpu0": 7.48
+  },
+  "hyperparams": {
+    "quantize_4bit": true,
+    "max_len": 1024,
+    "train_bs": 4,
+    "grad_accum": 4,
+    "eval_bs": 8,
+    "lr": 0.0002,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "modules_to_save": [
+      "score"
+    ],
+    "optim": "paged_adamw_8bit",
+    "max_grad_norm": 0.3,
+    "gradient_checkpointing": true,
+    "gpus": "0",
+    "layers_on_gpu0": null,
+    "epochs_max": 10,
+    "patience": 3,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "lr_scheduler": "cosine",
+    "seed": 42,
+    "effective_batch_size": 16
+  },
+  "env": {
+    "transformers": "5.17.0",
+    "torch": "2.9.1+cu128",
+    "gpus": [
+      "NVIDIA GeForce RTX 4070 Ti SUPER"
+    ]
+  }
+}

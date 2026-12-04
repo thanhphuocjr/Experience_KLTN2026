@@ -1,0 +1,578 @@
+﻿HÀM TỐT HƠN MÃ GỐC NHƯNG VẪN CÒN LỖI
+"Định nghĩa: hàm có lỗi thật mà bản sửa cuối cùng không làm mã kém đi, nhưng chưa sửa hết lỗi được báo. Gồm hàm sửa được một phần, và hàm chưa sửa được lỗi được báo nhưng đã sửa thêm điểm yếu khác làm mã an toàn hơn."
+
+1. Số lượng,,,,,,,,,,,
+Nhóm,Lần 1,% / 1.897,Sau 2 lần,% / 1.897,% / tổng 2.628,Chênh lệch (điểm %)
+"Sửa một phần, mã an toàn hơn",258.0,0.136004217185029,164.0,0.08645229309435952,0.0624048706240487,-0.04955192409066948
+"Sửa một phần, độ an toàn không đổi",9.0,0.004744333157617291,12.0,0.006325777543489721,0.0045662100456621,0.00158144438587243
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,51.0,0.02688455455983131,41.0,0.02161307327358988,0.01560121765601218,-0.005271481286241434
+Tổng,318.0,0.1676331049024776,217.0,0.1143911439114391,0.08257229832572298,-0.05324196099103848
+"Số hàm nhóm này giảm từ 318 xuống 217 vì nhiều hàm đã lên mức Đạt ở lần 2: trong 318 hàm thuộc nhóm này ở lần 1, 122 hàm đạt ở lần 2."
+
+2. Bản sửa cuối cùng của nhóm này đến từ lần nào,,,,,,,,,,,
+Nguồn,Số hàm,% / 217
+Bản lần 1 (lần 2 không tốt hơn),195.0,0.8986175115207373
+Bản lần 2,22.0,0.1013824884792627
+
+3. Hàm được lần 2 cải thiện so với lần 1 nhưng chưa đạt (47 hàm),,,,,,,,,,,
+Mức lần 1 → mức lần 2,Số hàm,% / 632
+Gây hại (kém hơn mã gốc) → Chưa sửa được,25.0,0.03955696202531646
+Gây hại (kém hơn mã gốc) → Sửa một phần,7.0,0.01107594936708861
+Chưa sửa được → Sửa một phần,15.0,0.02373417721518987
+
+4. Theo loại lỗ hổng (một hàm nhiều SWC được đếm ở mỗi SWC),,,,,,,,,,,
+SWC (tên lỗ hổng),Hàm có lỗi thật,Tốt hơn nhưng còn lỗi,% trên hàm có lỗi thật,Sửa một phần,Chưa sửa nhưng an toàn hơn
+STATIC-MISSING-ZERO-ADDRESS (Missing Zero Address Validation),866.0,102.0,0.1177829099307159,102.0,0.0
+SWC-111 (Deprecated Solidity Usage / Use of Deprecated Solidity Functions),523.0,97.0,0.1854684512428298,97.0,0.0
+SWC-104 (Unchecked Return Value / Unchecked Low Level Calls),334.0,88.0,0.2634730538922156,88.0,0.0
+SWC-114 (Front Running / Transaction Ordering Dependency / Front-Running / Slippage),138.0,52.0,0.3768115942028986,15.0,37.0
+SWC-116 (Timestamp Dependence),211.0,27.0,0.1279620853080569,26.0,1.0
+SWC-113 (Dos Gas Limit / DoS with Failed Call),90.0,25.0,0.2777777777777778,25.0,0.0
+SWC-107 (Reentrancy),132.0,18.0,0.1363636363636364,18.0,0.0
+STATIC-UNCHECKED-ERC20 (Unchecked Erc20 Transfer),62.0,13.0,0.2096774193548387,13.0,0.0
+SWC-105 (Unprotected Ether Withdrawal / Access Control),77.0,12.0,0.1558441558441558,11.0,1.0
+STATIC-BOOLEAN-CONSTANT (Boolean Constant Misuse),57.0,11.0,0.1929824561403509,11.0,0.0
+SWC-FLASHLOAN (Flash Loan Vulnerability),88.0,10.0,0.1136363636363636,9.0,1.0
+SWC-121 (Signature Replay),40.0,10.0,0.25,10.0,0.0
+SWC-117 (Signature Malleability),38.0,10.0,0.2631578947368421,10.0,0.0
+SWC-110 (Assert Violation),280.0,8.0,0.02857142857142857,8.0,0.0
+SWC-133 (Hash Collisions With Multiple Variable Length Arguments / Abi Encode Packed Collision),25.0,7.0,0.28,7.0,0.0
+SWC-136 (Unencrypted Private Data On-Chain),10.0,6.0,0.6,3.0,3.0
+SWC-120 (Block Info Dependence / Weak Sources of Randomness from Chain Attributes),20.0,6.0,0.3,6.0,0.0
+SWC-108 (State Variable Default Visibility),36.0,6.0,0.1666666666666667,4.0,2.0
+SWC-101 (Arithmetic Overflow/Underflow / Access Control / Integer Overflow Underflow),29.0,6.0,0.2068965517241379,4.0,2.0
+SWC-CAST (Unsafe Type Casting),19.0,5.0,0.2631578947368421,3.0,2.0
+SWC-126 (Insufficient Gas Griefing),41.0,5.0,0.1219512195121951,5.0,0.0
+SWC-122 (Lack of Proper Signature Verification),8.0,4.0,0.5,4.0,0.0
+SWC-REDUNDANT (Redundant Code),9.0,3.0,0.3333333333333333,3.0,0.0
+STATIC-TYPE-TAUTOLOGY (Type Based Tautology),31.0,3.0,0.0967741935483871,3.0,0.0
+STATIC-DANGEROUS-BALANCE-EQUALITY (Dangerous Balance Equality),22.0,3.0,0.1363636363636364,2.0,1.0
+STATIC-ARBITRARY-ERC20 (Arbitrary Erc20 Transfer From),28.0,3.0,0.1071428571428571,3.0,0.0
+SWC-112 (Delegatecall Flaw),2.0,2.0,1.0,2.0,0.0
+STATIC-INCORRECT-EXP (Incorrect Exponentiation Operator),2.0,2.0,1.0,2.0,0.0
+SWC-STORAGE (Storage Collision),4.0,1.0,0.25,1.0,0.0
+SWC-NAMING (Naming Convention),13.0,1.0,0.07692307692307693,1.0,0.0
+STATIC-MSG-VALUE-LOOP (Msg Value In Loop),3.0,1.0,0.3333333333333333,1.0,0.0
+
+5. Danh sách 217 hàm,,,,,,,,,,,
+Nhóm,STT,Khắc phục,An toàn hơn,Bản được chọn,Contract,Hàm,Lỗ hổng được báo,SWC,Đã sửa được (thay đổi chính),Đánh giá / phần còn thiếu,Rủi ro / ghi chú
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2.0,Một phần,Có,Lần 1,Sale,Sale.activate,SWC-107 Reentrancy; SWC-113 Dos Gas Limit,"SWC-107,SWC-113",Gọi super.activate() trước vòng lặp,"• Cập nhật trạng thái kích hoạt trước vòng lặp gọi external strategy.activated(), gần mẫu Checks-Effects-Interactions
+• Vòng lặp không giới hạn (SWC-113) vẫn giữ nguyên
+• Hàm onlyOwner và lời gọi ngoài là view nên rủi ro reentrancy thực tế vốn thấp",Đảo thứ tự có thể đổi ngữ nghĩa nếu super.activate() dựa vào activatedStrategies
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,8.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",9.0,Một phần,Có,Lần 1,Minaxis,Minaxis.distributeEth,SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value; SWC-113 Dos Gas Limit,"SWC-104,SWC-111,SWC-113",Thay throw bằng revert(),"• SWC-111 đã được khắc phục
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả send
+• DoS do gửi ETH trong vòng lặp (push payment) vẫn còn: một holder từ chối nhận là cả batch revert",
+"Sửa một phần, mã an toàn hơn",11.0,Một phần,Có,Lần 1,BaborCoinToken,BaborCoinToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",30.0,Một phần,Có,Lần 1,Arbitrage,Arbitrage.executeArbitrage,SWC-104 Unchecked Low Level Calls; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Access Control; SWC-114 Front-Running / Slippage; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-MISSING-ZERO-ADDRESS,STATIC-UNCHECKED-ERC20,SWC-104,SWC-105,SWC-114,SWC-FLASHLOAN",Kiểm tra địa chỉ 0 cho token/dest; kiểm tra kết quả external_call,"• Lời gọi external_call đã được kiểm tra kết quả (SWC-104)
+• Thêm kiểm tra địa chỉ 0
+• ERC20 transfer chưa kiểm tra giá trị trả về và các vấn đề access control/flash loan vẫn còn",Nếu hằng ETH = address(0) thì require(token != 0) sẽ chặn luồng ETH
+"Sửa một phần, mã an toàn hơn",45.0,Một phần,Có,Lần 1,SPRToken,SPRToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",48.0,Một phần,Có,Lần 1,DEFACTO,DEFACTO.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",49.0,Một phần,Có,Lần 1,DIRE,DIRE.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111","Thay if(!call) throw bằng require(call, ...)","• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,60.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",69.0,Một phần,Có,Lần 1,MultiplicatorX3,MultiplicatorX3.multiplicate,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Access Control; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-MISSING-ZERO-ADDRESS,SWC-105,SWC-FLASHLOAN",Thêm require(adr != address(0)),"• Đã chặn chuyển tiền tới address(0)
+• Vấn đề access control (bất kỳ ai gửi đủ ETH đều lấy toàn bộ số dư) vẫn giữ nguyên",
+"Sửa một phần, độ an toàn không đổi",87.0,Một phần,Không đổi,Lần 2,YesNo,YesNo.resolve,SWC-117 Signature Malleability; SWC-121 Signature Replay; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-117,SWC-121",Đổi sha3 thành keccak256,"• Đã bỏ sha3 nhưng throw vẫn còn
+• Signature malleability chưa xử lý; replay là dương tính giả vì cờ resolved
+• Không còn thay đổi định dạng chữ ký như lần 1",
+"Sửa một phần, mã an toàn hơn",102.0,Một phần,Có,Lần 1,AIKOKUCOIN,AIKOKUCOIN.transfer,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS,SWC-116",Thêm require(_to != address(0)),"• Đã chặn chuyển token tới address(0)
+• So sánh hằng boolean vẫn còn
+• Timestamp với mốc khóa là chấp nhận được",
+"Sửa một phần, mã an toàn hơn",115.0,Một phần,Có,Lần 1,TokenAirDrop2,TokenAirDrop2.airDrop,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-ARBITRARY-ERC20 Arbitrary Erc20 Transfer From; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls; SWC-113 Dos Gas Limit,"STATIC-ARBITRARY-ERC20,STATIC-MISSING-ZERO-ADDRESS,STATIC-UNCHECKED-ERC20,SWC-104,SWC-113","Thêm kiểm tra địa chỉ 0 cho token, kho token và từng địa chỉ nhận","• Đã chặn airdrop tới address(0)
+• Kết quả transferFrom vẫn không được kiểm tra
+• Vòng lặp không giới hạn (DoS gas) vẫn còn",
+"Sửa một phần, mã an toàn hơn",131.0,Một phần,Có,Lần 1,PetsCoin,PetsCoin.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",132.0,Một phần,Có,Lần 1,AgesToken,AgesToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",135.0,Một phần,Có,Lần 1,KYCCrowdsale,KYCCrowdsale.isWhitelistedAddress,SWC-117 Signature Malleability; SWC-110 Assert Violation; SWC-121 Signature Replay,"SWC-110,SWC-117,SWC-121",Thay assert bằng require; thêm event,"• SWC-110 đã được khắc phục
+• Cờ whiteListed[hash] đã chặn replay cùng hash, nhưng chữ ký không gắn với msg.sender nên người khác có thể front-run dùng chữ ký; malleability chưa xử lý",Event WhitelistedAddress có thể chưa khai báo
+"Sửa một phần, mã an toàn hơn",146.0,Một phần,Có,Lần 1,HumanStandardToken,HumanStandardToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+"Sửa một phần, độ an toàn không đổi",150.0,Một phần,Không đổi,Lần 1,Roulette,Roulette.shuffle,SWC-120 Block Info Dependence; SWC-111 Use of Deprecated Solidity Functions; SWC-116 Timestamp Dependence; SWC-101 Arithmetic Overflow/Underflow,"SWC-101,SWC-111,SWC-116,SWC-120","Thay sha3 bằng keccak256, đổi thứ tự tham số","• Đã loại bỏ hàm sha3 lỗi thời (SWC-111)
+• Số ngẫu nhiên vẫn lấy từ blockhash và timestamp nên vẫn dự đoán/thao túng được (SWC-120, SWC-116 chưa sửa)",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,152.0,Không,Có,Lần 1,Roulette,Roulette.play,STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; SWC-116 Timestamp Dependence; SWC-105 Access Control; SWC-FLASHLOAN Flash Loan Vulnerability,"STATIC-DANGEROUS-BALANCE-EQUALITY,SWC-105,SWC-116,SWC-FLASHLOAN","Đổi ""Game game;"" thành ""Game memory game;""","• Các cảnh báo được báo (balance equality, timestamp, access control) không được xử lý; topSecretNumber vẫn đọc được từ storage
+• Tuy nhiên bản sửa khắc phục lỗi nghiêm trọng con trỏ storage chưa khởi tạo, vốn ghi đè các biến storage ở slot 0/1",
+"Sửa một phần, mã an toàn hơn",155.0,Một phần,Có,Lần 1,Redicon,Redicon.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",157.0,Một phần,Có,Lần 1,ObsidianSmartPay,ObsidianSmartPay.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+"Sửa một phần, mã an toàn hơn",183.0,Một phần,Có,Lần 1,Aurora_v1a,Aurora_v1a.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111","Thay if(!call) throw bằng require(call, ...)","• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,184.0,Không,Có,Lần 1,Aurora_v1a,Aurora_v1a.setNewBlock,SWC-136 Unencrypted Private Data On-Chain,SWC-136,Thêm require(msg.sender == owner),"• SWC-136 (dữ liệu bí mật lưu công khai trên chain) không được xử lý, dữ liệu vẫn đọc được
+• Bản sửa thêm kiểm soát truy cập, trước đó ai cũng ghi đè được dữ liệu",Cần biến owner tồn tại trong contract
+"Sửa một phần, mã an toàn hơn",186.0,Một phần,Có,Lần 1,FIBASK,FIBASK.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,189.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",200.0,Một phần,Có,Lần 1,MONEYTREETOKEN,MONEYTREETOKEN.transfer,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS,SWC-116",Thêm require(_to != address(0)),"• Đã chặn chuyển token tới address(0)
+• So sánh hằng boolean vẫn còn
+• Timestamp với mốc khóa là chấp nhận được",
+"Sửa một phần, mã an toàn hơn",213.0,Một phần,Có,Lần 1,TokenVesting,TokenVesting.claimTokens,SWC-107 Reentrancy; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-107,SWC-116",Cập nhật tokensClaimed trước khi transfer,"• Reentrancy đã được khắc phục theo Checks-Effects-Interactions
+• Kết quả token.transfer vẫn chưa được kiểm tra (SWC-104)
+• Timestamp cho vesting là chấp nhận được",
+"Sửa một phần, mã an toàn hơn",214.0,Một phần,Có,Lần 2,TokenVesting,TokenVesting.killVesting,SWC-107 Reentrancy; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-107",Bọc token.transfer trong require,"• Đã kiểm tra kết quả chuyển token
+• tokensClaimed vẫn cập nhật sau transfer nhưng hàm onlyOwner nên rủi ro thấp",
+"Sửa một phần, mã an toàn hơn",229.0,Một phần,Có,Lần 1,BaseUnilotGame,BaseUnilotGame.revoke,SWC-113 Dos Gas Limit,SWC-113,Đổi transfer thành send và bỏ qua thất bại,"• Một người nhận lỗi không còn chặn toàn bộ việc hoàn tiền (giảm DoS)
+• Vòng lặp không giới hạn vẫn còn
+• Khoản hoàn tiền thất bại bị bỏ qua mà không ghi lại","Tiền hoàn thất bại nằm lại trong contract, không có cơ chế rút lại"
+"Sửa một phần, mã an toàn hơn",231.0,Một phần,Có,Lần 1,ERC20Token,ERC20Token.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",281.0,Một phần,Có,Lần 1,SCT,SCT.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• Race condition của approve (SWC-114) chưa được xử lý",
+"Sửa một phần, mã an toàn hơn",289.0,Một phần,Có,Lần 1,DividendDistributorv3,DividendDistributorv3.loggedTransfer,SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(target != 0x0),"• Đã chặn gửi ETH tới address(0)
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",300.0,Một phần,Có,Lần 2,Congress,Congress.executeProposal,SWC-107 Reentrancy; SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-107,SWC-111,SWC-116","sha3 → keccak256, đặt proposalPassed trước lời gọi","• Đã bỏ sha3
+• throw vẫn còn (SWC-111)
+• Reentrancy vốn đã được chặn bằng p.executed",
+"Sửa một phần, mã an toàn hơn",301.0,Một phần,Có,Lần 1,Recipient,Recipient.receiveApproval,SWC-111 Deprecated Solidity Usage; STATIC-ARBITRARY-ERC20 Arbitrary Erc20 Transfer From,"STATIC-ARBITRARY-ERC20,SWC-111",Thay throw bằng revert(),"• SWC-111 đã được khắc phục
+• receiveApproval vẫn cho phép bất kỳ ai kéo token từ _from đã approve (arbitrary transferFrom)",
+"Sửa một phần, mã an toàn hơn",314.0,Một phần,Có,Lần 1,RtcTokenCrowdsale,RtcTokenCrowdsale.BuyRTCtokens,SWC-110 Assert Violation; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-110,SWC-116",Thay assert bằng require,"• SWC-110 đã được khắc phục
+• Kết quả tokenReward.transfer vẫn chưa được kiểm tra (SWC-104)
+• Timestamp cho thời gian sale là chấp nhận được",
+"Sửa một phần, mã an toàn hơn",317.0,Một phần,Có,Lần 1,BonusDealer,BonusDealer.withdrawNexiums,SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-111",Bọc nexium.transfer trong require,"• SWC-104 đã được khắc phục
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",328.0,Một phần,Có,Lần 1,Zigicoin,Zigicoin.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",346.0,Một phần,Có,Lần 1,MUNIRAHAMID,MUNIRAHAMID.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",362.0,Một phần,Có,Lần 1,EthTransfer,EthTransfer.depositByDelegate,SWC-108 State Variable Default Visibility; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-121 Signature Replay; SWC-117 Signature Malleability; SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-136 Unencrypted Private Data On-Chain,"STATIC-MISSING-ZERO-ADDRESS,SWC-108,SWC-117,SWC-121,SWC-133,SWC-136",Thêm require(beneficiary_ != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Chữ ký không có nonce/chain id nên replay và malleability vẫn còn",
+"Sửa một phần, mã an toàn hơn",367.0,Một phần,Có,Lần 1,BitcoinProtocol,BitcoinProtocol.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",370.0,Một phần,Có,Lần 1,Monasda,Monasda.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111","Thay if(!call) throw bằng require(call, ...)","• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,371.0,Không,Có,Lần 1,Monasda,Monasda.setNewBlock,SWC-136 Unencrypted Private Data On-Chain,SWC-136,Thêm require(msg.sender == owner),"• SWC-136 (dữ liệu bí mật lưu công khai trên chain) không được xử lý, dữ liệu vẫn đọc được
+• Bản sửa thêm kiểm soát truy cập, trước đó ai cũng ghi đè được dữ liệu",Cần biến owner tồn tại trong contract
+"Sửa một phần, mã an toàn hơn",383.0,Một phần,Có,Lần 1,MultiChanger,MultiChanger.sendEthProportion,SWC-FLASHLOAN Flash Loan Vulnerability; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-MISSING-ZERO-ADDRESS,SWC-105,SWC-FLASHLOAN",Thêm require(_target != address(0)),"• Đã chặn gửi ETH tới address(0)
+• Hàm external không có kiểm soát truy cập, ai cũng có thể rút ETH theo tỉ lệ (unprotected withdrawal chưa xử lý)",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,389.0,Không,Có,Lần 1,Gobytexcoin,Gobytexcoin.mint,SWC-101 Integer Overflow Underflow; SWC-108 State Variable Default Visibility; SWC-CAST Unsafe Type Casting; SWC-114 Transaction Ordering Dependency,"SWC-101,SWC-108,SWC-114,SWC-CAST",Thêm giới hạn totalSupply theo maxTotalSupply,"• SafeMath.add đã chặn tràn số nên SWC-101 là dương tính giả
+• Các phép ép kiểu uint128/uint64 không được xử lý
+• Giới hạn tổng cung giúp tránh mint vượt mức",
+"Sửa một phần, mã an toàn hơn",395.0,Một phần,Có,Lần 1,BTB,BTB.Airdrop,SWC-113 Dos Gas Limit; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-113",Bọc token.transfer trong require,"• Kết quả transfer đã được kiểm tra (SWC-104)
+• Vòng lặp không giới hạn vẫn còn; hàm public không giới hạn quyền nên ai cũng có thể phát token của contract",
+"Sửa một phần, mã an toàn hơn",398.0,Một phần,Có,Lần 1,ldoh,ldoh.WithdrawAllFees,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-104 Unchecked Low Level Calls; SWC-126 Insufficient Gas Griefing; SWC-107 Reentrancy; SWC-113 Dos Gas Limit; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-107,SWC-113,SWC-126,SWC-FLASHLOAN",Kiểm tra kết quả ERC20 transfer,"• Kết quả transfer token đã được kiểm tra
+• Phần ETH vẫn gửi _systemReserves[0x0] sau khi đã đặt về 0 (luôn gửi 0) và vòng lặp không giới hạn chưa được xử lý",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,408.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",441.0,Một phần,Có,Lần 1,IPMCOIN,IPMCOIN.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",442.0,Một phần,Có,Lần 1,VGS,VGS.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",491.0,Một phần,Có,Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.DoRoll,SWC-104 Unchecked Return Value; SWC-113 DoS with Failed Call; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse; SWC-111 Deprecated Solidity Usage; SWC-NAMING Naming Convention,"STATIC-BOOLEAN-CONSTANT,SWC-104,SWC-111,SWC-113,SWC-NAMING",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• SWC-104 là dương tính giả vì send đã được kiểm tra
+• DoS khi gửi thất bại và so sánh hằng boolean vẫn còn",
+"Sửa một phần, độ an toàn không đổi",497.0,Một phần,Không đổi,Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.makeRoll,SWC-120 Block Info Dependence; SWC-111 Use of Deprecated Solidity Functions; SWC-108 State Variable Default Visibility; SWC-CAST Unsafe Type Casting,"SWC-108,SWC-111,SWC-120,SWC-CAST","Thay sha3 bằng keccak256(abi.encodePacked(...)), block.blockhash bằng blockhash","• SWC-111 đã được khắc phục
+• Số ngẫu nhiên vẫn dựa vào blockhash nên SWC-120 chưa được xử lý",
+"Sửa một phần, độ an toàn không đổi",498.0,Một phần,Không đổi,Lần 1,dEthereumlotteryNet,dEthereumlotteryNet.prepareRoll,SWC-136 Unencrypted Private Data On-Chain; SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-116,SWC-136","Thay sha3 bằng keccak256, now bằng block.timestamp","• SWC-111 đã được khắc phục
+• Seed vẫn công khai trên chain (SWC-136) và timestamp vẫn dùng như cũ",
+"Sửa một phần, mã an toàn hơn",511.0,Một phần,Có,Lần 1,FULLExchangeToken,FULLExchangeToken.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",529.0,Một phần,Có,Lần 1,TBC,TBC.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• Race condition của approve (SWC-114) chưa được xử lý",
+"Sửa một phần, mã an toàn hơn",552.0,Một phần,Có,Lần 1,OxyCoin,OxyCoin.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",574.0,Một phần,Có,Lần 1,MonaLisa,MonaLisa.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111","Thay if(!call) throw bằng require(call, ...)","• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,575.0,Không,Có,Lần 1,MonaLisa,MonaLisa.setNewBlock,SWC-136 Unencrypted Private Data On-Chain,SWC-136,Thêm require(msg.sender == owner),"• SWC-136 (dữ liệu bí mật lưu công khai trên chain) không được xử lý, dữ liệu vẫn đọc được
+• Bản sửa thêm kiểm soát truy cập, trước đó ai cũng ghi đè được dữ liệu",Cần biến owner tồn tại trong contract
+"Sửa một phần, mã an toàn hơn",587.0,Một phần,Có,Lần 1,betContractUP,betContractUP.winnerReward,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-105 Unprotected Ether Withdrawal,"STATIC-MISSING-ZERO-ADDRESS,SWC-105",Thêm require(player != address(0)),"• Đã chặn gửi ETH tới address(0)
+• Hàm vẫn public, ai cũng gọi được để rút ETH (unprotected withdrawal chưa xử lý)",
+"Sửa một phần, mã an toàn hơn",629.0,Một phần,Có,Lần 1,Bigchaintoken,Bigchaintoken.approveAndCall,SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, độ an toàn không đổi",632.0,Một phần,Không đổi,Lần 2,Cryptex,Cryptex.cancelOrder,SWC-117 Signature Malleability; SWC-111 Deprecated Solidity Usage; SWC-121 Signature Replay,"SWC-111,SWC-117,SWC-121",sha3 → keccak256 trong ecrecover,"• Đã bỏ sha3; không còn làm hỏng code như lần 1
+• throw vẫn còn, malleability chưa xử lý",
+"Sửa một phần, mã an toàn hơn",644.0,Một phần,Có,Lần 1,ERC20Token,ERC20Token.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, độ an toàn không đổi",682.0,Một phần,Không đổi,Lần 2,EthereumPot,EthereumPot.__callback,SWC-111 Deprecated Solidity Usage,SWC-111,sha3 → keccak256,"• Đã bỏ sha3, giữ modifier xác minh proof (lần 1 đã bỏ)
+• throw vẫn còn",
+"Sửa một phần, mã an toàn hơn",723.0,Một phần,Có,Lần 1,SendLove,SendLove.multisend,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-113 Dos Gas Limit; SWC-110 Assert Violation,"STATIC-MISSING-ZERO-ADDRESS,SWC-110,SWC-113",Thêm require(_to[i] != address(0)) trong vòng lặp,"• Chặn gửi token tới address(0)
+• DoS gas limit đã được giới hạn 150 phần tử từ trước; assert vẫn chưa thay bằng require
+• Hàm không có kiểm soát truy cập nhưng chỉ chuyển token của chính contract (ngoài phạm vi)",
+"Sửa một phần, mã an toàn hơn",724.0,Một phần,Có,Lần 1,MoringaCoin,MoringaCoin.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",735.0,Một phần,Có,Lần 1,Mengudara,Mengudara.drop,SWC-113 Dos Gas Limit; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-113",Kiểm tra kết quả token.transfer bằng require,"• Khắc phục unchecked return value: một lần chuyển thất bại sẽ revert cả lô thay vì im lặng bỏ qua
+• Vòng lặp không giới hạn (DoS gas limit) chưa được xử lý",
+"Sửa một phần, mã an toàn hơn",737.0,Một phần,Có,Lần 1,YoobaICO,YoobaICO.withdrawToBuyer,SWC-107 Reentrancy; SWC-113 Dos Gas Limit,"SWC-107,SWC-113",Đặt pendingBalanceMap = 0 trước khi gọi transfer,"• Đúng mẫu Checks-Effects-Interactions, chặn reentrancy rút trùng qua token độc hại
+• Vòng lặp tới 10000 phần tử (DoS) vẫn giữ nguyên, nhưng hàm chỉ owner gọi",
+"Sửa một phần, mã an toàn hơn",745.0,Một phần,Có,Lần 1,TeikhosBounty,TeikhosBounty.reveal,SWC-117 Signature Malleability; SWC-122 Lack of Proper Signature Verification; SWC-121 Signature Replay,"SWC-117,SWC-121,SWC-122",Thêm cờ hasRevealed để mỗi địa chỉ chỉ reveal một lần,"• Chặn replay chữ ký cho cùng msg.sender
+• Không kiểm tra s ở nửa dưới nên malleability vẫn còn (nhưng ecrecover phải khớp msg.sender nên rủi ro thấp)","Biến hasRevealed có thể chưa khai báo, nguy cơ lỗi biên dịch"
+"Sửa một phần, mã an toàn hơn",747.0,Một phần,Có,Lần 1,REALT,REALT.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111","Thay if(!call) throw bằng require(call, ...)","• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",748.0,Một phần,Có,Lần 1,HumanStandardToken,HumanStandardToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+"Sửa một phần, mã an toàn hơn",752.0,Một phần,Có,Lần 1,StandardToken,StandardToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0 cho _spender
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra bằng if(!...) throw
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",770.0,Một phần,Có,Lần 2,TwelveHourAuction,TwelveHourAuction.sendToTeamMaketing,SWC-113 Dos Gas Limit; SWC-105 Unprotected Ether Withdrawal,"SWC-105,SWC-113","Bỏ qua địa chỉ 0, call.value và bỏ qua khi thất bại","• Một địa chỉ từ chối nhận không còn làm revert cả vòng (giảm DoS)
+• call.value chuyển toàn bộ gas cho người nhận",Tiền gửi thất bại nằm lại trong contract
+"Sửa một phần, mã an toàn hơn",775.0,Một phần,Có,Lần 1,Crowdsale,Crowdsale.investWithSignedAddress,SWC-117 Signature Malleability; SWC-111 Deprecated Solidity Usage; SWC-121 Signature Replay,"SWC-111,SWC-117,SWC-121",Thay throw bằng revert(); đổi sha256 thành keccak256(abi.encodePacked(addr)),"• Khắc phục deprecated throw
+• Đổi hàm hash không xử lý malleability hay replay (cần nonce/chainId)
+• Đổi hàm hash có thể làm chữ ký phía backend không còn khớp",Chữ ký cũ có thể không còn hợp lệ
+"Sửa một phần, mã an toàn hơn",781.0,Một phần,Có,Lần 1,CrowdsaleBase,CrowdsaleBase.investInternal,SWC-108 State Variable Default Visibility; SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"SWC-104,SWC-108,SWC-111",Thay throw bằng revert(); đổi .plus thành .add,"• Khắc phục deprecated throw
+• Đổi .plus sang .add có thể không tồn tại trong SafeMathLib của contract",Nguy cơ lỗi biên dịch do .add
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,812.0,Không,Có,Lần 1,ERC20_Token,ERC20_Token.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",818.0,Một phần,Có,Lần 1,EtherStore,EtherStore.changeWrapper,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-107 Reentrancy,"STATIC-MISSING-ZERO-ADDRESS,SWC-107",Thêm require(_wrapper != address(0)),"• Chặn đổi wrapper sang address(0)
+• Reentrancy: lời gọi ngoài vẫn trước khi cập nhật EtherWrapper (hàm admin, rủi ro thấp)",
+"Sửa một phần, mã an toàn hơn",832.0,Một phần,Có,Lần 2,GavCoin,GavCoin.buyinInternal,SWC-CAST Unsafe Type Casting; SWC-101 Arithmetic Overflow/Underflow,"SWC-101,SWC-CAST","var → uint, thêm kiểm tra tràn khi cộng","• Đã chặn tràn ở các phép cộng số dư/tổng cung
+• Phép nhân price * remaining vẫn chưa được bảo vệ",
+"Sửa một phần, mã an toàn hơn",838.0,Một phần,Có,Lần 1,ERC20Token,ERC20Token.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",843.0,Một phần,Có,Lần 1,Ownable,Ownable.transferOwner,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-MISSING-ZERO-ADDRESS",Thêm require(_owner != address(0)),"• Chặn chuyển owner về address(0)
+• So sánh this.balance == 0 vẫn còn (có thể bị ép gửi ETH để chặn đổi owner)",
+"Sửa một phần, mã an toàn hơn",889.0,Một phần,Có,Lần 1,TokenL,TokenL.migrateAll,SWC-107 Reentrancy; SWC-113 Dos Gas Limit,"SWC-107,SWC-113",Đưa cập nhật totalSupply/totalMigrated ra ngoài vòng lặp,"• Sửa lỗi kế toán thực sự: code gốc trừ dồn total nhiều lần trong vòng lặp làm totalSupply bị trừ sai
+• Reentrancy vốn đã được hạn chế vì balance đặt 0 trước khi gọi ngoài
+• Vòng lặp không giới hạn vẫn còn (hàm onlyOwner)",
+"Sửa một phần, mã an toàn hơn",907.0,Một phần,Có,Lần 1,KeyHolderLibrary,KeyHolderLibrary.approve,SWC-104 Unchecked Low Level Calls; SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-114 Front Running,"SWC-104,SWC-114,SWC-133",Thêm require(success) sau lời gọi call,"• Lời gọi thực thi thất bại nay làm revert thay vì bị bỏ qua
+• Hash collision (SWC-133) và front-running không được xử lý",
+"Sửa một phần, mã an toàn hơn",944.0,Một phần,Có,Lần 2,OxToken,OxToken.startSale,SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-116","throw → revert(), getNow() → block.timestamp","• Đã bỏ throw lỗi thời (SWC-111)
+• Vẫn dùng timestamp nên SWC-116 không đổi (rủi ro thấp vì chỉ ghi mốc bắt đầu)",
+"Sửa một phần, mã an toàn hơn",962.0,Một phần,Có,Lần 1,MiniMeToken,MiniMeToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0 cho _spender
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra bằng if(!...) throw
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",969.0,Một phần,Có,Lần 1,MAMECOIN,MAMECOIN.transfer,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS,SWC-116",Thêm require(_to != address(0)),"• Đã chặn chuyển token tới address(0)
+• So sánh hằng boolean vẫn còn
+• Timestamp với mốc khóa là chấp nhận được",
+"Sửa một phần, mã an toàn hơn",1006.0,Một phần,Có,Lần 1,FFC,FFC.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0 cho _spender
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra bằng if(!...) throw
+• throw (SWC-111) vẫn còn
+• Bỏ từ khóa emit trước Approval (chỉ là cú pháp)",
+"Sửa một phần, mã an toàn hơn",1011.0,Một phần,Có,Lần 1,PreSaleToken,PreSaleToken.sendDeklaToMultipleUsers,SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy; SWC-126 Insufficient Gas Griefing; SWC-113 Dos Gas Limit,"SWC-104,SWC-107,SWC-113,SWC-126",Kiểm tra kết quả token.transfer bằng require,"• Khắc phục unchecked return value
+• Vòng lặp không giới hạn (DoS gas limit) chưa được xử lý; reentrancy là dương tính giả vì số dư đặt 0 trước",
+"Sửa một phần, mã an toàn hơn",1020.0,Một phần,Có,Lần 1,Ethex,Ethex.takeBuyOrder,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value,"STATIC-MISSING-ZERO-ADDRESS,SWC-104",Thêm require(token != 0),"• Chặn lệnh với token address(0)
+• Các lời gọi send/transfer chưa kiểm tra kết quả (SWC-104) không được xử lý",
+"Sửa một phần, mã an toàn hơn",1021.0,Một phần,Có,Lần 1,Ethex,Ethex.takeSellOrder,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value,"STATIC-MISSING-ZERO-ADDRESS,SWC-104",Thêm require(token/seller != address(0)),"• Chặn lệnh với token hoặc seller bằng address(0)
+• Các lời gọi chưa kiểm tra kết quả (SWC-104) không được xử lý",
+"Sửa một phần, mã an toàn hơn",1029.0,Một phần,Có,Lần 2,VestingMasterContract,VestingMasterContract.fundVesting,SWC-107 Reentrancy; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls,"STATIC-MISSING-ZERO-ADDRESS,STATIC-UNCHECKED-ERC20,SWC-104,SWC-107","require kết quả ERC20 transfer, thêm kiểm tra địa chỉ 0","• Đã khắc phục unchecked ERC20 transfer
+• Kiểm tra internalBalance sau lời gọi luôn đúng nên không có tác dụng với reentrancy",
+"Sửa một phần, mã an toàn hơn",1051.0,Một phần,Có,Lần 1,Socrates,Socrates.burnFrom,SWC-114 Transaction Ordering Dependency,SWC-114,Trừ allowances[_from][msg.sender] khi burnFrom,"• Sửa lỗi thực sự: code gốc không trừ allowance nên người được approve có thể đốt token của người khác vô hạn lần
+• Cảnh báo thứ tự giao dịch không phải trọng tâm",
+"Sửa một phần, mã an toàn hơn",1059.0,Một phần,Có,Lần 1,AccountingLib,AccountingLib.withdraw,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(accountAddress != 0) và các event,"• Chặn rút tiền tới address(0)
+• throw bên trong vẫn chưa thay; kết quả send/call đã được kiểm tra từ trước",Event có thể chưa khai báo trong thư viện
+"Sửa một phần, mã an toàn hơn",1065.0,Một phần,Có,Lần 1,Relay,Relay.relayCall,SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Low Level Calls,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111","Thêm require(contractAddress != 0), thay throw bằng revert(), dùng abi.encodeWithSelector","• Khắc phục throw lỗi thời và thiếu kiểm tra địa chỉ 0
+• Kết quả call vẫn chỉ được trả về cho operator chứ không revert (operator tự kiểm tra)
+• abi.encodeWithSelector cần solc >= 0.4.22",
+"Sửa một phần, mã an toàn hơn",1067.0,Một phần,Có,Lần 1,BitcoinUnicorn,BitcoinUnicorn.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1069.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1081.0,Một phần,Có,Lần 1,ERC20Token,ERC20Token.transferFrom,SWC-114 Transaction Ordering Dependency,SWC-114,Trừ allowance sau khi chuyển trong transferFrom,"• Sửa lỗi nghiêm trọng thực sự: code gốc không trừ allowance nên spender có thể chuyển token của chủ sở hữu nhiều lần không giới hạn
+• Cảnh báo thứ tự giao dịch không phải trọng tâm",
+"Sửa một phần, mã an toàn hơn",1106.0,Một phần,Có,Lần 1,PisticciCash,PisticciCash.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1112.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1146.0,Một phần,Có,Lần 1,PITAB,PITAB.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• Race condition của approve (SWC-114) chưa được xử lý",
+"Sửa một phần, mã an toàn hơn",1151.0,Một phần,Có,Lần 1,WINSToken,WINSToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0 cho _spender
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra bằng if(!...) throw
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1166.0,Một phần,Có,Lần 1,MultiBuyer,MultiBuyer.buyFirstTokensOnTransfer,STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-104 Unchecked Low Level Calls; SWC-113 Dos Gas Limit; SWC-126 Insufficient Gas Griefing; SWC-105 Unprotected Ether Withdrawal,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-105,SWC-113,SWC-126,SWC-FLASHLOAN",require kết quả _throughToken.transfer,"• Khắc phục unchecked ERC20 transfer cho token trung gian
+• Các vấn đề khác (gọi tùy ý tới exchange, vòng lặp, rút ETH không bảo vệ) chưa được xử lý",
+"Sửa một phần, mã an toàn hơn",1187.0,Một phần,Có,Lần 1,MultiTransfer,MultiTransfer.multiTransfer,SWC-113 Dos Gas Limit; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer,"STATIC-UNCHECKED-ERC20,SWC-113",Kiểm tra kết quả token.transfer bằng require,"• Khắc phục unchecked ERC20 transfer
+• Vòng lặp không giới hạn (DoS gas limit) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1194.0,Một phần,Có,Lần 1,ERC20Token,ERC20Token.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1197.0,Một phần,Có,Lần 1,Operator,Operator.pay,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Weak Sources of Randomness from Chain Attributes; SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-REDUNDANT Redundant Code; SWC-105 Unprotected Ether Withdrawal; SWC-113 Dos Gas Limit,"STATIC-MISSING-ZERO-ADDRESS,SWC-105,SWC-113,SWC-116,SWC-120,SWC-133,SWC-REDUNDANT",Bỏ qua nếu investorAddress là address(0); đổi block.difficulty thành blockhash(block.number - 1),"• Tránh chuyển tiền tới address(0)
+• Id chỉ dùng làm khóa lưu trữ nên đổi nguồn ngẫu nhiên không ảnh hưởng an toàn
+• Push payment trong hàm internal vẫn có thể làm revert nếu người nhận từ chối ETH",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1215.0,Không,Có,Lần 1,KaasyToken,KaasyToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1221.0,Một phần,Có,Lần 1,KaasyToken,KaasyToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0 cho _spender
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra bằng if(!...) throw
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1281.0,Một phần,Có,Lần 1,SkillCoinTest,SkillCoinTest.transfer,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS,SWC-116",Thêm require(_to != address(0)),"• Đã chặn chuyển token tới address(0)
+• So sánh hằng boolean vẫn còn
+• Timestamp với mốc khóa là chấp nhận được",
+"Sửa một phần, mã an toàn hơn",1289.0,Một phần,Có,Lần 1,POTB,POTB.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• Race condition của approve (SWC-114) chưa được xử lý",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1299.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1306.0,Một phần,Có,Lần 1,TheSevenSins,TheSevenSins.approveAndCall,SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1335.0,Một phần,Có,Lần 1,XToken,XToken.replaceOwner,SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm kiểm tra _newOwner != address(0) bằng throw,"• Chặn đặt owner về address(0)
+• Vẫn dùng throw lỗi thời",
+"Sửa một phần, mã an toàn hơn",1349.0,Một phần,Có,Lần 1,GoblinEX,GoblinEX.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• Race condition của approve (SWC-114) chưa được xử lý",
+"Sửa một phần, mã an toàn hơn",1354.0,Một phần,Có,Lần 1,BlockEstateToken,BlockEstateToken.burnFrom,SWC-114 Transaction Ordering Dependency,SWC-114,Trừ allowance khi burnFrom,"• Sửa lỗi thực sự: code gốc không trừ allowance nên người được approve có thể đốt token nhiều lần
+• Cảnh báo thứ tự giao dịch không phải trọng tâm",
+"Sửa một phần, mã an toàn hơn",1357.0,Một phần,Có,Lần 1,XPZ,XPZ.Airdrop,SWC-113 Dos Gas Limit; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-113",Kiểm tra kết quả token.transfer bằng require,"• Khắc phục unchecked ERC20 transfer
+• Vòng lặp không giới hạn vẫn còn",
+"Sửa một phần, mã an toàn hơn",1417.0,Một phần,Có,Lần 2,Slot,Slot.awardPrizes,SWC-113 Dos Gas Limit; SWC-120 Block Info Dependence,"SWC-113,SWC-120",Dùng send và bỏ qua khi gửi thất bại,"• Một người nhận từ chối ETH không còn làm revert cả vòng (giảm DoS), winnerIndex vẫn tăng nên không kẹt như lần 1
+• Giải gửi thất bại bị giữ lại; nguồn ngẫu nhiên blockhash chưa xử lý",Giải thưởng thất bại bị giữ lại
+"Sửa một phần, mã an toàn hơn",1458.0,Một phần,Có,Lần 1,INZEI,INZEI.transfer,SWC-116 Timestamp Dependence; SWC-110 Assert Violation; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS,SWC-110,SWC-116",Thêm kiểm tra địa chỉ 0,"• Đã chặn địa chỉ 0
+• assert, phụ thuộc timestamp và so sánh boolean vẫn giữ nguyên",
+"Sửa một phần, mã an toàn hơn",1471.0,Một phần,Có,Lần 1,KZToken,KZToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1484.0,Một phần,Có,Lần 1,TokenWithApproveAndCallMethod,TokenWithApproveAndCallMethod.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0 cho _spender
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra bằng if(!...) throw
+• throw (SWC-111) vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1508.0,Không,Có,Lần 1,BitImageToken,BitImageToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1527.0,Một phần,Có,Lần 1,TokenSale,TokenSale.buyFromRC,SWC-104 Unchecked Low Level Calls; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-104",Thêm require(_buyer != address(0)),"• Đã chặn chuyển token tới địa chỉ 0
+• Giá trị trả về của tokenContract.transfer vẫn chưa kiểm tra; bỏ emit",
+"Sửa một phần, mã an toàn hơn",1547.0,Một phần,Có,Lần 1,ArthurStandardToken,ArthurStandardToken.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-104",Bọc lời gọi call trong require,"• Thất bại giờ revert toàn bộ, không để lại allowance đã đặt trong khi trả false
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1558.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1568.0,Một phần,Có,Lần 1,LANDAuction,LANDAuction._forwardTokens,SWC-104 Unchecked Low Level Calls; STATIC-DANGEROUS-BALANCE-EQUALITY Dangerous Balance Equality; SWC-FLASHLOAN Flash Loan Vulnerability; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer,"STATIC-DANGEROUS-BALANCE-EQUALITY,STATIC-UNCHECKED-ERC20,SWC-104,SWC-FLASHLOAN",Kiểm tra giá trị trả về của token.transfer,"• Đã kiểm tra kết quả transfer (SWC-104/Unchecked ERC20)
+• So sánh balance == 0 (dangerous equality) vẫn giữ nguyên",Token không trả bool sẽ làm revert
+"Sửa một phần, mã an toàn hơn",1579.0,Một phần,Có,Lần 1,TokenSaleForAlreadyDeployedERC20Tokens,TokenSaleForAlreadyDeployedERC20Tokens.buyTokens,SWC-104 Unchecked Low Level Calls; SWC-116 Timestamp Dependence,"SWC-104,SWC-116",Kiểm tra kết quả transfer/transferFrom bằng require,"• Đã kiểm tra giá trị trả về của 2 lời gọi token
+• Phụ thuộc timestamp chưa xử lý (rủi ro thấp)",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1594.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1600.0,Một phần,Có,Lần 1,C168TOKEN,C168TOKEN.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1608.0,Một phần,Có,Lần 1,MYT,MYT.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• Race condition của approve (SWC-114) chưa được xử lý",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1610.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1611.0,Không,Có,Lần 1,WemarkToken,WemarkToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1613.0,Không,Có,Lần 1,ERC20Contract,ERC20Contract.approve,SWC-114 Front Running,SWC-114,Thêm require(_amount <= 2**96 - 1),"• Race condition của approve chưa xử lý
+• Chặn được việc ép kiểu uint96 cắt cụt giá trị allowance",
+"Sửa một phần, mã an toàn hơn",1617.0,Một phần,Có,Lần 2,Crowdsale,Crowdsale.investWithSignedAddress,SWC-117 Signature Malleability; SWC-111 Deprecated Solidity Usage; SWC-121 Signature Replay,"SWC-111,SWC-117,SWC-121",throw → revert(),"• Đã bỏ throw lỗi thời (SWC-111) và không còn đổi hàm băm như lần 1
+• Malleability chữ ký chưa xử lý",
+"Sửa một phần, độ an toàn không đổi",1670.0,Một phần,Không đổi,Lần 1,SmartRoulette,SmartRoulette.placeBet,SWC-113 Dos Gas Limit; STATIC-MSG-VALUE-LOOP Msg Value In Loop; SWC-111 Deprecated Solidity Usage; SWC-107 Reentrancy; SWC-104 Unchecked Return Value,"STATIC-MSG-VALUE-LOOP,SWC-104,SWC-107,SWC-111,SWC-113","Thay var bằng uint256, đổi == false thành !","• Đã bỏ var lỗi thời
+• throw, vòng lặp, send trong luồng hoàn tiền vẫn giữ nguyên
+• Hành vi không đổi",
+"Sửa một phần, mã an toàn hơn",1686.0,Một phần,Có,Lần 1,BabyDragon,BabyDragon.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",1689.0,Một phần,Có,Lần 2,dapMultisig,dapMultisig.executeTxn,SWC-110 Assert Violation; SWC-107 Reentrancy,"SWC-107,SWC-110",Cập nhật trạng thái trước lời gọi call,"• Đã áp dụng Checks-Effects-Interactions nên chặn reentrancy
+• Vẫn dùng assert cho kết quả call (SWC-110 chưa xử lý)",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1692.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1700.0,Một phần,Có,Lần 1,Shard,Shard.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",1706.0,Một phần,Có,Lần 1,EnishiCoin,EnishiCoin.transfer,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS,SWC-116","Thêm require(_to != address(0)), đổi now","• Đã chặn chuyển tới địa chỉ 0
+• So sánh với hằng boolean vẫn còn; now/block.timestamp là một",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1709.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1737.0,Một phần,Có,Lần 1,ReichaCOIN,ReichaCOIN.transfer,SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,"STATIC-BOOLEAN-CONSTANT,STATIC-MISSING-ZERO-ADDRESS,SWC-116",Thêm require(_to != address(0)),"• Đã chặn chuyển token tới address(0)
+• So sánh hằng boolean vẫn còn
+• Timestamp với mốc khóa là chấp nhận được",
+"Sửa một phần, mã an toàn hơn",1742.0,Một phần,Có,Lần 1,Crowdsale,Crowdsale.changeWallet,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_wallet != 0x0),"• Đã chặn đặt ví về địa chỉ 0
+• throw vẫn còn",
+"Sửa một phần, mã an toàn hơn",1769.0,Một phần,Có,Lần 1,TokenFOFC,TokenFOFC.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+"Sửa một phần, mã an toàn hơn",1786.0,Một phần,Có,Lần 1,PetmancoinToken,PetmancoinToken.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, độ an toàn không đổi",1793.0,Một phần,Không đổi,Lần 2,uNETToken08,uNETToken08.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",sha3 → keccak256,"• Đã bỏ sha3 lỗi thời (bí danh của keccak256, hành vi không đổi)
+• throw vẫn còn và chưa kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",1800.0,Một phần,Có,Lần 1,OGcoin,OGcoin.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1814.0,Không,Có,Lần 1,BTYCEC,BTYCEC.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1817.0,Một phần,Có,Lần 1,BTYCEC,BTYCEC.sell,SWC-114 Transaction Ordering Dependency; SWC-105 Access Control; SWC-FLASHLOAN Flash Loan Vulnerability,"SWC-105,SWC-114,SWC-FLASHLOAN",Trừ số dư trước khi chuyển ETH,"• Áp dụng Checks-Effects-Interactions, giảm nguy cơ reentrancy
+• Cảnh báo TOD/kiểm soát truy cập không được xử lý trực tiếp",
+"Sửa một phần, mã an toàn hơn",1822.0,Một phần,Có,Lần 1,EtherCheque,EtherCheque.Redeem,SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-116 Timestamp Dependence,"STATIC-MISSING-ZERO-ADDRESS,SWC-111,SWC-116",Thêm require(_sendTo != address(0)),"• Đã chặn đổi séc vào địa chỉ 0
+• sha3 và các cú pháp cũ vẫn còn",
+"Sửa một phần, mã an toàn hơn",1839.0,Một phần,Có,Lần 1,DOCC,DOCC.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",1870.0,Một phần,Có,Lần 1,Voting,Voting.voteWithProfile,SWC-116 Timestamp Dependence; SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-110 Assert Violation; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; STATIC-INCORRECT-EXP Incorrect Exponentiation Operator,"STATIC-BOOLEAN-CONSTANT,STATIC-INCORRECT-EXP,STATIC-MISSING-ZERO-ADDRESS,SWC-110,SWC-116,SWC-133",Sửa 10^21 thành 10**21,"• Sửa lỗi nghiêm trọng: ^ là XOR nên 10^21 = 31, ngưỡng 1000 TRAC gần như bằng 0
+• Các cảnh báo khác (hash collision, assert, boolean) chưa xử lý",
+"Sửa một phần, mã an toàn hơn",1872.0,Một phần,Có,Lần 1,Voting,Voting.approveMultipleWallets,SWC-126 Insufficient Gas Griefing; SWC-116 Timestamp Dependence; STATIC-INCORRECT-EXP Incorrect Exponentiation Operator; SWC-113 Dos Gas Limit,"STATIC-INCORRECT-EXP,SWC-113,SWC-116,SWC-126",Sửa 10^21 thành 10**21,"• Sửa đúng lỗi toán tử lũy thừa (XOR thay vì lũy thừa) làm ngưỡng stake sai
+• Vòng lặp đã giới hạn 50 ví nên DoS thấp",
+"Sửa một phần, mã an toàn hơn",1874.0,Một phần,Có,Lần 1,Etherman,Etherman.claimWin,SWC-121 Signature Replay; SWC-117 Signature Malleability; SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-116 Timestamp Dependence; SWC-122 Lack of Proper Signature Verification,"SWC-116,SWC-117,SWC-121,SWC-122,SWC-133",Đánh dấu chữ ký đã dùng theo gameId và người chơi,"• Chặn dùng lại cùng chữ ký để nhận thưởng nhiều lần
+• Malleability chưa xử lý nhưng đã có khóa theo game/người chơi",Mapping usedSignatures có thể chưa khai báo
+"Sửa một phần, mã an toàn hơn",1890.0,Một phần,Có,Lần 2,StarbaseEarlyPurchase,StarbaseEarlyPurchase.appendEarlyPurchase,SWC-116 Timestamp Dependence; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-116","throw → revert(), thêm lời gọi EarlyPurchase/AmountOfEarlyPurchases","• Đã bỏ throw lỗi thời (SWC-111)
+• Timestamp là tham số do owner nhập, rủi ro thấp","EarlyPurchase là struct nên dòng thêm vô nghĩa, có thể lỗi biên dịch"
+"Sửa một phần, mã an toàn hơn",1891.0,Một phần,Có,Lần 1,Operator,Operator.pay,SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-120 Weak Sources of Randomness from Chain Attributes; SWC-116 Timestamp Dependence; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-REDUNDANT Redundant Code; SWC-105 Unprotected Ether Withdrawal; SWC-113 Dos Gas Limit,"STATIC-MISSING-ZERO-ADDRESS,SWC-105,SWC-113,SWC-116,SWC-120,SWC-133,SWC-REDUNDANT",Bỏ qua khi investorAddress = 0; đổi block.difficulty thành blockhash,"• Tránh chuyển tiền tới địa chỉ 0
+• Giá trị chỉ dùng làm id, không phải ngẫu nhiên; các cảnh báo khác chưa xử lý",
+"Sửa một phần, mã an toàn hơn",1897.0,Một phần,Có,Lần 1,Operator,Operator.finalizeVotes,SWC-126 Insufficient Gas Griefing; SWC-116 Timestamp Dependence,"SWC-116,SWC-126",Giới hạn mỗi lần xử lý tối đa 100 phần tử,"• Giảm nguy cơ vượt gas
+• Phụ thuộc timestamp (mốc 3 ngày) chưa đổi, rủi ro thấp",
+"Sửa một phần, mã an toàn hơn",1908.0,Một phần,Có,Lần 2,Transfer,Transfer.transfer,SWC-104 Unchecked Low Level Calls; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage; SWC-105 Unprotected Ether Withdrawal; SWC-112 Delegatecall Flaw; SWC-STORAGE Storage Collision,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-105,SWC-111,SWC-112,SWC-STORAGE","Thêm kiểm tra địa chỉ 0, sha3 → keccak256","• Đã bỏ sha3 lỗi thời và chặn chuyển về address(0); không còn lỗi biên dịch như lần 1
+• delegatecall tới DataBase và việc rút toàn bộ số dư (honeypot) chưa xử lý",
+"Sửa một phần, mã an toàn hơn",1914.0,Một phần,Có,Lần 1,aletoken,aletoken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1925.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1964.0,Không,Có,Lần 1,SharkToken,SharkToken.mint,SWC-101 Integer Overflow Underflow; SWC-108 State Variable Default Visibility; SWC-CAST Unsafe Type Casting; SWC-114 Transaction Ordering Dependency,"SWC-101,SWC-108,SWC-114,SWC-CAST",Thêm giới hạn totalSupply theo maxTotalSupply,"• SafeMath.add đã chặn tràn số nên SWC-101 là dương tính giả
+• Các phép ép kiểu uint128/uint64 không được xử lý
+• Giới hạn tổng cung giúp tránh mint vượt mức",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,1972.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",1988.0,Một phần,Có,Lần 1,GenHeliosCoin,GenHeliosCoin.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• Đã bỏ throw lỗi thời; kết quả call vẫn được kiểm tra
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",1990.0,Một phần,Có,Lần 1,FcsCoin,FcsCoin.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2033.0,Một phần,Có,Lần 2,Bussiness,Bussiness.cancelBussiness,SWC-113 Dos Gas Limit; SWC-FLASHLOAN Flash Loan Vulnerability; SWC-104 Unchecked Low Level Calls; SWC-105 Access Control,"SWC-104,SWC-105,SWC-113,SWC-FLASHLOAN","Đổi transfer thành send + require, require kết quả HB transfer","• Đã kiểm tra kết quả chuyển token HB
+• send + require tương đương transfer; vòng lặp không giới hạn (DoS) vẫn còn
+• Không còn dùng call.value như lần 1",
+"Sửa một phần, độ an toàn không đổi",2035.0,Một phần,Không đổi,Lần 2,Bussiness,Bussiness.setFee,STATIC-TYPE-TAUTOLOGY Type Based Tautology,STATIC-TYPE-TAUTOLOGY,Đổi _ethFee >= 0 thành > 0,"• Bỏ được một so sánh luôn đúng nhưng _hightLightFee >= 0 vẫn còn
+• Không cho đặt phí ETH bằng 0 nữa",
+"Sửa một phần, mã an toàn hơn",2055.0,Một phần,Có,Lần 1,CryptoRex,CryptoRex.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",2089.0,Một phần,Có,Lần 1,HumanStandardToken,HumanStandardToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2093.0,Một phần,Có,Lần 1,FlintsChodeCoins,FlintsChodeCoins.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",2101.0,Một phần,Có,Lần 1,check,check.add,SWC-112 Delegatecall Flaw,SWC-112,Chỉ cho phép callcode tới contract tin cậy,"• Hàm public cho phép ai cũng callcode tới contract tùy ý; kiểm tra isTrusted giảm rủi ro nếu được cài đúng
+• Vẫn dùng callcode lỗi thời",Hàm isTrusted có thể chưa tồn tại
+"Sửa một phần, độ an toàn không đổi",2109.0,Một phần,Không đổi,Lần 2,Bussiness,Bussiness.setFee,STATIC-TYPE-TAUTOLOGY Type Based Tautology,STATIC-TYPE-TAUTOLOGY,Đổi _ethFee >= 0 thành > 0,"• Bỏ được một so sánh luôn đúng nhưng _hightLightFee >= 0 vẫn còn
+• Không cho đặt phí ETH bằng 0 nữa",
+"Sửa một phần, độ an toàn không đổi",2111.0,Một phần,Không đổi,Lần 1,Bussiness,Bussiness.setPriceFeeEth,STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse,STATIC-BOOLEAN-CONSTANT,Bỏ == true cho _isHightLight,"• Còn so sánh isHightlight == false nên chỉ sửa một phần
+• Hành vi không đổi",
+"Sửa một phần, mã an toàn hơn",2114.0,Một phần,Có,Lần 1,TokenFactory,TokenFactory.removeFundAccount,SWC-113 Dos Gas Limit; SWC-107 Reentrancy,"SWC-107,SWC-113","Sửa assetTokens[i] thành [j], thêm break và event","• Sửa lỗi chỉ số sai khiến dismiss nhầm token
+• Vòng lặp lồng nhau vẫn có thể tốn gas lớn",
+"Sửa một phần, mã an toàn hơn",2124.0,Một phần,Có,Lần 1,SunflowerToken,SunflowerToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2140.0,Không,Có,Lần 1,FixedSupplyToken,FixedSupplyToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2143.0,Không,Có,Lần 1,BTTSToken,BTTSToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2147.0,Một phần,Có,Lần 1,HumanStandardToken,HumanStandardToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2157.0,Một phần,Có,Lần 1,Fortincoin,Fortincoin.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",2164.0,Một phần,Có,Lần 1,EMSToken,EMSToken.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2201.0,Không,Có,Lần 1,Token,Token.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2202.0,Một phần,Có,Lần 2,KissBTC,KissBTC.__callback,SWC-108 State Variable Default Visibility; SWC-REDUNDANT Redundant Code; SWC-111 Deprecated Solidity Usage; SWC-104 Unchecked Return Value,"SWC-104,SWC-108,SWC-111,SWC-REDUNDANT",require kết quả send trong callback Oraclize,"• Không còn bỏ qua send thất bại
+• Nếu người nhận từ chối ETH, callback revert và tác vụ có thể bị kẹt",Callback có thể bị kẹt
+"Sửa một phần, mã an toàn hơn",2219.0,Một phần,Có,Lần 1,RtcTokenCrowdsale,RtcTokenCrowdsale.BuyRTCtokens,SWC-110 Assert Violation; SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls,"SWC-104,SWC-110,SWC-116",Thay assert bằng require,"• SWC-110 đã được khắc phục
+• Kết quả tokenReward.transfer vẫn chưa được kiểm tra (SWC-104)
+• Timestamp cho thời gian sale là chấp nhận được",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2229.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front-Running / Slippage,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2266.0,Một phần,Có,Lần 1,HedgeCash,HedgeCash.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2268.0,Một phần,Có,Lần 1,UPToken,UPToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0
+• Cú pháp lỗi thời (sha3, approveAndCall qua call thô) vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2295.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2296.0,Không,Có,Lần 1,PausableToken,PausableToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2310.0,Một phần,Có,Lần 1,INFLIV,INFLIV.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114",Thay throw bằng require,"• SWC-111 đã được khắc phục
+• Race condition của approve (SWC-114) chưa được xử lý",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2311.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2312.0,Không,Có,Lần 1,PausableToken,PausableToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2321.0,Một phần,Có,Lần 1,UselessReserveBank,UselessReserveBank.philanthropise,SWC-113 Dos Gas Limit,SWC-113,Thay transfer bằng send và bỏ qua khi thất bại,"• Một official từ chối nhận ETH không còn chặn cả giao dịch (giảm DoS)
+• Phần thuế chuyển thất bại bị giữ lại trong contract, chưa có cơ chế rút lại",
+"Sửa một phần, mã an toàn hơn",2323.0,Một phần,Có,Lần 1,MDPTestToken,MDPTestToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2352.0,Một phần,Có,Lần 2,DeadmanProtocolTokens,DeadmanProtocolTokens.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111","sha3 → keccak256, require kết quả call","• Đã bỏ throw/sha3 lỗi thời; kết quả call vẫn được kiểm tra
+• Chưa kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",2361.0,Một phần,Có,Lần 2,OneledgerTokenVesting,OneledgerTokenVesting.release,SWC-116 Timestamp Dependence; SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy,"SWC-104,SWC-107,SWC-116","require kết quả token.transfer, now → block.timestamp","• Đã kiểm tra kết quả chuyển token (SWC-104)
+• Timestamp không đổi (lịch vesting, rủi ro thấp); điều kiện >= 0 luôn đúng vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2366.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2386.0,Một phần,Có,Lần 1,StandardToken,StandardToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,STATIC-MISSING-ZERO-ADDRESS,Thêm require(_spender != address(0)),"• Đã khắc phục thiếu kiểm tra địa chỉ 0 cho _spender
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra bằng if(!...) throw
+• throw (SWC-111) vẫn còn",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2394.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2398.0,Một phần,Có,Lần 1,EthereumStack,EthereumStack.approveAndCall,SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay throw bằng require(false),"• Đã bỏ throw lỗi thời; kết quả call vẫn được kiểm tra
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",2415.0,Một phần,Có,Lần 1,ERC20Token,ERC20Token.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2416.0,Một phần,Có,Lần 1,SGD,SGD.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2425.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2435.0,Một phần,Có,Lần 1,ldoh,ldoh.PayToken,SWC-FLASHLOAN Flash Loan Vulnerability; SWC-104 Unchecked Low Level Calls; SWC-107 Reentrancy; SWC-113 Dos Gas Limit; SWC-116 Timestamp Dependence; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer,"STATIC-UNCHECKED-ERC20,SWC-104,SWC-107,SWC-113,SWC-116,SWC-FLASHLOAN",Bọc token.transfer trong require,"• Đã kiểm tra kết quả chuyển token (unchecked ERC20)
+• Reentrancy và vòng lặp ở hàm gọi chưa được xử lý
+• Lỗi ghi LifetimePayments[msg.sender] nhưng đọc của user vẫn còn",Token không trả về bool sẽ khiến require revert
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2442.0,Không,Có,Lần 1,SolomexCrowdSale,SolomexCrowdSale.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2447.0,Một phần,Có,Lần 1,Fishbank,Fishbank.applyBooster,SWC-101 Arithmetic Overflow/Underflow; SWC-107 Reentrancy; SWC-CAST Unsafe Type Casting; SWC-116 Timestamp Dependence,"SWC-101,SWC-107,SWC-116,SWC-CAST",Thêm kiểm tra tràn trước khi cộng boostedTill,"• Đã chặn tràn ở phép cộng thời gian
+• Phép nhân duration * amount vẫn có thể tràn khi ép về uint64
+• Reentrancy và timestamp không được xử lý",Gán kết quả uint256 vào uint64 có thể lỗi biên dịch
+"Sửa một phần, mã an toàn hơn",2455.0,Một phần,Có,Lần 1,MaiaToken,MaiaToken.approveAndCall,SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2462.0,Không,Có,Lần 1,ERC20,ERC20.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2464.0,Một phần,Có,Lần 1,EtherBB,EtherBB.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2469.0,Một phần,Có,Lần 1,GoodLuckCoin,GoodLuckCoin.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2473.0,Một phần,Có,Lần 1,NintendoCoin,NintendoCoin.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2474.0,Một phần,Có,Lần 1,CrowdSale,CrowdSale.start,SWC-110 Assert Violation; SWC-107 Reentrancy,"SWC-107,SWC-110",Đổi assert thành require có thông báo,"• assert kiểm tra trạng thái đầu vào đổi sang require là đúng (SWC-110)
+• Reentrancy chưa được xử lý, nhưng hàm chỉ owner/manager gọi nên rủi ro thấp",
+"Sửa một phần, mã an toàn hơn",2503.0,Một phần,Có,Lần 1,ExternalTokenHandler,ExternalTokenHandler.depositERC20From,SWC-104 Unchecked Low Level Calls; STATIC-ARBITRARY-ERC20 Arbitrary Erc20 Transfer From; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer,"STATIC-ARBITRARY-ERC20,STATIC-UNCHECKED-ERC20,SWC-104",Bọc transferFrom trong require,"• Đã kiểm tra kết quả chuyển token (unchecked ERC20)
+• _from vẫn do người gọi tự chọn nên rủi ro arbitrary transferFrom chưa xử lý",
+"Sửa một phần, độ an toàn không đổi",2514.0,Một phần,Không đổi,Lần 1,BitexTokenCrowdSale,BitexTokenCrowdSale.BitexTokenCrowdSale,STATIC-TYPE-TAUTOLOGY Type Based Tautology; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation,"STATIC-MISSING-ZERO-ADDRESS,STATIC-TYPE-TAUTOLOGY",Đổi _minimumAmount >= 0 thành > 0,"• Đã bỏ so sánh luôn đúng (type tautology)
+• Nhưng thay đổi hành vi: không còn cho phép minimumAmount = 0
+• Thiếu kiểm tra địa chỉ 0 cho các tham số khác chưa xử lý",
+"Sửa một phần, mã an toàn hơn",2530.0,Một phần,Có,Lần 2,Crowdsale,Crowdsale.processTransaction,SWC-114 Transaction Ordering Dependency; SWC-111 Deprecated Solidity Usage,"SWC-111,SWC-114","throw → revert(), var → kiểu tường minh","• Đã bỏ throw và var lỗi thời (SWC-111)
+• Cảnh báo TOD cho hàm onlyOwner là dương tính giả",Kiểu tường minh có thể không khớp kiểu trả về của thư viện BTC
+"Sửa một phần, mã an toàn hơn",2551.0,Một phần,Có,Lần 1,DreamMaker,DreamMaker.approveAndCall,SWC-104 Unchecked Return Value; STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thay if(!call) throw bằng require(call),"• SWC-111 đã được khắc phục (bỏ throw)
+• SWC-104 là dương tính giả vì code gốc đã kiểm tra kết quả call
+• Chưa thêm kiểm tra địa chỉ 0 cho _spender",
+"Sửa một phần, mã an toàn hơn",2556.0,Một phần,Có,Lần 1,PrivexToken,PrivexToken.approveAndCall,STATIC-MISSING-ZERO-ADDRESS Missing Zero Address Validation; SWC-104 Unchecked Return Value; SWC-111 Deprecated Solidity Usage,"STATIC-MISSING-ZERO-ADDRESS,SWC-104,SWC-111",Thêm require(_spender != address(0)),"• Đã khắc phục cảnh báo thiếu kiểm tra địa chỉ 0
+• SWC-104 là dương tính giả vì kết quả .call đã được kiểm tra
+• throw (SWC-111) vẫn còn",
+"Sửa một phần, mã an toàn hơn",2562.0,Một phần,Có,Lần 1,TokenERC20,TokenERC20.approve,SWC-111 Deprecated Solidity Usage; SWC-114 Front-Running / Slippage,"SWC-111,SWC-114","Thay throw bằng require, thêm event Approval","• Đã bỏ throw lỗi thời (SWC-111) và phát event Approval theo chuẩn ERC20
+• Race condition của approve (SWC-114) chưa xử lý",
+"Sửa một phần, mã an toàn hơn",2568.0,Một phần,Có,Lần 1,MultiSig,MultiSig.transfer,SWC-107 Reentrancy; STATIC-BOOLEAN-CONSTANT Boolean Constant Misuse; STATIC-UNCHECKED-ERC20 Unchecked Erc20 Transfer; SWC-104 Unchecked Low Level Calls,"STATIC-BOOLEAN-CONSTANT,STATIC-UNCHECKED-ERC20,SWC-104,SWC-107",Bọc token.transfer trong require,"• Đã kiểm tra kết quả chuyển token (unchecked ERC20)
+• So sánh == true và cờ permits được reset sau lời gọi ngoài vẫn còn (token tin cậy nên rủi ro reentrancy thấp)",
+Chưa sửa lỗi được báo nhưng mã an toàn hơn ở điểm khác,2572.0,Không,Có,Lần 1,StandardToken,StandardToken.approve,SWC-114 Front Running,SWC-114,Thêm require(_spender != address(0)),"• Lỗi SWC-114 của approve là race condition khi đổi allowance N→M; bản sửa không xử lý (cần yêu cầu đặt về 0 trước hoặc dùng increase/decreaseApproval)
+• Chỉ chặn approve cho address(0), cải thiện nhẹ về kiểm tra đầu vào",
+"Sửa một phần, mã an toàn hơn",2593.0,Một phần,Có,Lần 1,AbstractRampSwaps,AbstractRampSwaps.create,SWC-117 Signature Malleability; SWC-122 Lack of Proper Signature Verification; SWC-121 Signature Replay,"SWC-117,SWC-121,SWC-122",Kiểm tra signer khác address(0),"• Chặn trường hợp ecrecover trả 0 khi _oracle = 0
+• Chưa kiểm tra giá trị s/v nên malleability vẫn còn, replay đã được chặn sẵn bằng requireSwapNotExists",
+"Sửa một phần, mã an toàn hơn",2594.0,Một phần,Có,Lần 1,AbstractRampSwaps,AbstractRampSwaps.claim,SWC-117 Signature Malleability; SWC-101 Arithmetic Overflow/Underflow; SWC-122 Lack of Proper Signature Verification; SWC-121 Signature Replay,"SWC-101,SWC-117,SWC-121,SWC-122",Kiểm tra recoveredAddress khác address(0),"• Chặn trường hợp ecrecover trả 0 khi _receiver = 0
+• Chưa kiểm tra giá trị s/v nên malleability vẫn còn",
+"Sửa một phần, mã an toàn hơn",2606.0,Một phần,Có,Lần 1,JanKenPon,JanKenPon.rand_pId,SWC-120 Weak Sources of Randomness from Chain Attributes; SWC-133 Hash Collisions With Multiple Variable Length Arguments; SWC-136 Unencrypted Private Data On-Chain,"SWC-120,SWC-133,SWC-136","Thay timestamp bằng blockhash(block.number - 1), msg.sender và nonce","• Nguồn ngẫu nhiên khó đoán hơn timestamp
+• Nhưng blockhash vẫn có thể bị miner tác động và contract tấn công có thể tính trước (SWC-120 chưa khắc phục hoàn toàn)",

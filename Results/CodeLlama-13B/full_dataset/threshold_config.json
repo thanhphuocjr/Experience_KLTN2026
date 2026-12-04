@@ -1,0 +1,56 @@
+{
+  "base_model": "codellama/CodeLlama-13b-hf",
+  "hf_model": "codellama/CodeLlama-13b-hf",
+  "best_threshold": 0.525,
+  "threshold_objective": "f1",
+  "validation_metrics": {
+    "threshold": 0.525,
+    "accuracy": 0.9170593779453345,
+    "precision": 0.916720790935989,
+    "recall": 0.9152464368411213,
+    "f1": 0.9159295222728059
+  },
+  "max_len": 1024,
+  "label2id": {
+    "Safe": 0,
+    "Vulnerable": 1
+  },
+  "id2label": {
+    "0": "Safe",
+    "1": "Vulnerable"
+  },
+  "train_mode": "CodeLlama-13B v11 sequence classification QLoRA 4-bit (final-dataset-v11-train 10,356 samples: 56% Real / 44% Synthetic)",
+  "dataset": "final-dataset-v11-train.json",
+  "dataset_splits": {
+    "train": 8246,
+    "val": 1061,
+    "test": 1049
+  },
+  "dataset_sources": {
+    "kaggle_ds2": 4600,
+    "dappscan": 2645,
+    "iaudit_trustllm": 3111
+  },
+  "dataset_total_samples": 10356,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "lora_dropout": 0.05,
+  "effective_batch_size": 32,
+  "epochs": 10,
+  "learning_rate": 5e-05,
+  "label_smoothing": 0.02,
+  "class_balanced_sampler": true,
+  "class_balance_power": 0.7,
+  "test_metrics": {
+    "accuracy": 0.8894184938036225,
+    "precision": 0.8876666297404083,
+    "recall": 0.8876666297404083,
+    "f1": 0.8876666297404083
+  },
+  "real_world_test_metrics": {
+    "accuracy": 0.7887067395264117,
+    "precision": 0.7759499014916972,
+    "recall": 0.7759499014916972,
+    "f1": 0.7759499014916972
+  }
+}

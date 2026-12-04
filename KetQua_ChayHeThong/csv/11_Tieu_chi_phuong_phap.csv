@@ -1,0 +1,16 @@
+﻿TIÊU CHÍ VÀ PHƯƠNG PHÁP ĐÁNH GIÁ
+Mục,Nội dung
+Dữ liệu,2.628 hàm (1.074 contract) đã qua fixer lần 1. 632 hàm chạy lại lần 2: 614 hàm (file A) và 18 hàm lần 1 sửa hết nhưng sinh lỗi mới (file B).
+Cách đánh giá,"Claude đọc mã gốc, danh sách lỗ hổng được báo và bản sửa của từng hàm, rồi đánh giá theo hướng không quá khắt khe: chỉ cần xử lý đúng gốc rễ, chấp nhận khác biệt trình bày. Các hàm có cùng mã gốc và cùng bản sửa dùng chung một kết quả (1867 cặp khác nhau ở lần 1, 516 cặp ở lần 2). Lần 2 có tham khảo kết quả lần 1 và chẩn đoán của advisor."
+Có lỗi thật?,"Có: ít nhất một lỗ hổng được báo thực sự tồn tại trong mã gốc. Không (cảnh báo sai): mã gốc vốn an toàn với các lỗ hổng được báo, hoặc khác biệt chỉ là cú pháp tương đương (ví dụ now và block.timestamp). Nhóm này bị loại khỏi mẫu số tỉ lệ sửa lỗi."
+Khắc phục lỗi ban đầu,Có: xử lý đúng gốc rễ mọi lỗi thật được báo. Một phần: xử lý được một số lỗi hoặc đúng hướng nhưng chưa triệt để. Không: lỗi vẫn còn hoặc xử lý sai. Không áp dụng: cảnh báo sai.
+An toàn hơn mã gốc,"Có: giảm rủi ro thực tế. Không đổi: hành vi tương đương. Không (kém hơn): bản sửa gây lỗi biên dịch, phá chức năng hoặc tạo lỗ hổng mới."
+Mức cải thiện,Cao / Trung bình / Thấp / Không / Âm: mức giảm rủi ro thực tế của bản sửa.
+Mức tổng hợp,Đạt: khắc phục Có và không kém hơn mã gốc. Sửa một phần: khắc phục Một phần và không kém hơn. Chưa sửa được: Không hoặc Không áp dụng và không kém hơn. Gây hại: kém hơn mã gốc (bất kể khắc phục).
+Trạng thái cuối cùng,"Đạt: sửa hết lỗi, không gây lỗi mới: khắc phục Có, không kém hơn mã gốc. Tốt hơn mã gốc nhưng còn lỗi: sửa một phần không gây hại, hoặc chưa sửa lỗi được báo nhưng mã an toàn hơn. Chưa sửa được (không gây hại): không sửa được, mã tương đương mã gốc. Lần 2 xác định lại là cảnh báo sai: lần 2 kết luận cảnh báo sai và giữ nguyên hành vi. Gây hại: kém an toàn hơn mã gốc: bản sửa kém hơn mã gốc."
+Chọn bản cuối cùng,"Hàm không chạy lần 2 giữ bản lần 1. Hàm chạy lần 2 dùng bản lần 2 khi mức tổng hợp lần 2 cao hơn lần 1, ngược lại giữ bản lần 1. Việc chọn này giả định có một bước kiểm tra (người review hoặc công cụ) sau mỗi lần sửa."
+Thay đổi so với lần 1,So mức tổng hợp lần 2 với lần 1 của cùng hàm: Cải thiện / Không đổi / Kém đi.
+Kiểu bản sửa lần 2,Bản sửa mới: khác bản lần 1. Chép lại bản sửa lần 1: giống bản lần 1. Giữ nguyên mã gốc: fixer không thay đổi mã.
+Mẫu số,Tỉ lệ sửa lỗi tính trên 1.897 hàm có lỗi thật (xác định ở lần 1). Một số chỉ số được tính thêm trên tổng 2.628 hàm để thấy giá trị trên toàn bộ đầu vào.
+Hạn chế,"Pipeline không biên dịch lại mã (compile_state = skipped), nên lỗi biên dịch là nhận định khi đọc mã. Đánh giá ở mức hàm, chưa chạy test hay kiểm tra hình thức. 11 hàm được lần 2 xác định lại là cảnh báo sai vẫn được giữ trong mẫu 1.897 hàm để nhất quán với lần 1."
+Định dạng,"Mọi ô là giá trị tĩnh, không có công thức. Tỉ lệ hiển thị dạng %. Các tab danh sách có bộ lọc ở hàng tiêu đề."
