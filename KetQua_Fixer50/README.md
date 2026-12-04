@@ -3,6 +3,8 @@
 Thư mục này chứa kết quả chấm tay các bản sửa mà hệ thống sinh ra cho 50 hàm có lỗ hổng thật. Mỗi bản sửa được so với bản sửa gốc trong báo cáo audit.
 
 - `fixer50_cham_tay.xlsx` là file chấm tay, gồm 1 tab `Fixer50`.
+- `fixer50_results.csv` là kết quả của đủ 50 hàm, gồm cả 13 hàm không có bản vá, kèm nhãn chấm tay.
+- Đầu vào và đáp án nằm trên Hugging Face (`eval_iaudit_test326/fixer50_input.json`, `fixer50_ground_truth.json`).
 
 ## Dữ liệu
 
@@ -46,3 +48,4 @@ Pipeline không biên dịch lại bản vá, nên mọi nhận định về tí
 | File | Nội dung |
 |---|---|
 | `fixer50_cham_tay.xlsx` (tab `Fixer50`) | 37 hàm có bản vá: ID, code gốc, code sửa của audit (cột "Gợi ý code sửa"), code sửa của hệ thống (cột "Code sửa"), nhãn chấm (cột "Label") và giải thích |
+| `fixer50_results.csv` | 50 hàm, mỗi hàm một dòng. `patch_status` là `patched`, `not_detected` hoặc `fix_failed`, kèm lý do trong `status_reason`. Các cột còn lại: SWC và đáp án gốc (`gt_*`), SWC hệ thống phát hiện, điểm fusion, xác suất của detector, nhận định của Advisor (`advisor_would_dismiss` ghi các finding mà Advisor lẽ ra đã loại), mã gốc, bản vá, thời gian chạy, và nhãn chấm tay (`manual_label`, `manual_note`; để trống với hàm không có bản vá) |

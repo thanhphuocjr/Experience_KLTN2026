@@ -55,8 +55,7 @@ Results/CodeLlama-13B/full_dataset/
 ├── train.log                                   log huấn luyện đầy đủ, 15/09/2026 11:02 → 21:07 (10 giờ 4 phút)
 ├── checkpoints/checkpoint-*/trainer_state.json lịch sử loss và metric validation theo từng epoch
 ├── threshold_config.json                       ngưỡng, metric val/test/thực tế, cấu hình huấn luyện
-├── model/                                      adapter_config.json, training_args.bin
-└── e2e_kaggle/                                 log Kaggle chạy E2E kiểm toán có nạp adapter 13B
+└── model/                                      adapter_config.json, training_args.bin
 ```
 
 Các file `*_log.json` là log thô tải từ Kaggle API. Mỗi phần tử là một dòng stdout hoặc stderr kèm thời điểm. Các file `*_notebook.html` là notebook đã chạy, lưu từ trang Kaggle.

@@ -3,6 +3,7 @@
 Thư mục này chứa kết quả ablation của bước phát hiện lỗ hổng (Phase 1). Mỗi tổ hợp của ba kênh LLM, Static và RAG được đánh giá trên cùng một tập hàm.
 
 - `ablation_iaudit_test326.xlsx` chứa toàn bộ kết quả, gồm 3 tab.
+- Tập 326 hàm và KB nằm trên Hugging Face (`eval_iaudit_test326/test326_ground_truth.json`, `knowledge_base/knowledge_base_no_iaudit_test326_dappscan.json`).
 
 ## Dữ liệu
 

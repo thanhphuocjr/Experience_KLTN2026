@@ -1,0 +1,2055 @@
+﻿id,gt_swc,gt_type,original_code,fixed_code,gt_fixed_code,gt_root_cause,gt_mitigation,patch_status,status_reason,detected_swc,detected_vulnerabilities,fused_verdict,fused_score,detector_probability,advisor_verdicts,advisor_would_dismiss,patched_units,target_units,fix_attempts,overall_verdict,fix_rationale,elapsed_s,manual_label,manual_note
+func_train_00181,SWC-135,full_function,"function setDebtInterestApr(Rate memory _debtInterestApr)
+        external
+        onlyRole(DAO_ROLE)
+    {
+        _validateRate(_debtInterestApr);
+        settings.debtInterestApr = _debtInterestApr;
+    }",,"function setDebtInterestApr(Rate memory _debtInterestApr)
+    external
+    onlyRole(DAO_ROLE)
+{
+    _validateRate(_debtInterestApr);
+    accrue();
+    settings.debtInterestApr = _debtInterestApr;
+}",The issue with the `setDebtInterestApr` function is that it allows changing the debt interest rate without first accruing the debt,"They can incur more debt than they should have based on the previous interest rate. To fix this issue, the `setDebtInterestApr` function should first call the `accrue()` function to calculate and update the debt based on the current interest rate. This ensures that borrowers are not unfairly affected by retroactive interest rate changes",not_detected,Fusion không phát hiện lỗi (0 candidate),,,Safe,0.013065,0.0201,,,0,0,0,No patch required: original detection reported Safe,,1.1,,
+func_train_00398,SWC-105,full_function,function addVoteEscrow(address _voteEscrow) external onlyOwner { if (address(ve) == address(0)) { ve = VE(pendingVoteEscrow); } else { voteEscrowEnableDate = block.timestamp + 1 days; pendingVoteEscrow = _voteEscrow; } },"function addVoteEscrow(address _voteEscrow) external onlyOwner { require(_voteEscrow != address(0), 'Zero address not allowed'); if (address(ve) == address(0)) { ve = VE(pendingVoteEscrow); } else { voteEscrowEnableDate = block.timestamp + 1 days; pendingVoteEscrow = _voteEscrow; } }","function addVoteEscrow(address _voteEscrow) external onlyOwner {
+    ve = VE(_voteEscrow);
+    voteEscrowEnableDate = block.timestamp + 1 days;
+}",The issue is that the `addVoteEscrow` function in the `RewardDistributor` contract does not correctly set the `ve` address,"This issue prevents the `veNFT` holders from being able to claim their reward tokens and Ether rewards via the `multiStakerClaim` function, as it relies on the `ve` address being correctly set. To fix this issue, the `addVoteEscrow` function should set the `ve` address to the provided `_voteEscrow` address, regardless of whether it was already set or not. Here's an updated version of the function:
+
+```solidity
+function addVoteEscrow(address _voteEscrow) external onlyOwner {
+    ve = VE(_voteEscrow);
+    voteEscrowEnableDate = block.timestamp + 1 days;
+}
+```
+
+With this fix, the `ve` address will be correctly set to the provided `_voteEscrow` address, allowing `veNFT` holders to claim their rewards as intended.",patched,,SWC-116;STATIC-MISSING-ZERO-ADDRESS,Timestamp Dependence; Missing Zero Address Validation,Vulnerable,0.727855,0.9967,confirmed:2,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.addVoteEscrow: Added zero address validation and require check.,27.8,Không Đạt,"Lỗi là logic gán ve sai (gán pendingVoteEscrow thay vì _voteEscrow). Fixer chỉ thêm require _voteEscrow khác 0, logic sai giữ nguyên. Đáp án gán thẳng ve = _voteEscrow."
+func_train_00474,SWC-135,full_function,"function setFeeManager(address _feeM) external {
+        require(msg.sender == feeManager, ""!auth"");
+        feeManager = _feeM;
+        emit FeeManagerUpdated(_feeM);
+    }",,"function setFeeManager(address _feeM) external {
+    require(msg.sender == feeManager || msg.sender == owner, ""!auth"");
+    feeManager = _feeM;
+    emit FeeManagerUpdated(_feeM);
+}",The current implementation of the `setFeeManager` function restricts the ability to change the fee manager to only the current fee manager,"To address this issue, the function should allow the owner to change the fee manager",not_detected,Fusion không phát hiện lỗi (1 candidate),,,Safe,0.1612,0.006,,,0,0,0,No patch required: original detection reported Safe,,1.0,,
+func_train_01090,SWC-105,full_function,"function withdrawAll() public payable onlyOwner { require(address(vault) != address(0), 'no vault'); require(payable(vault).send(address(this).balance)); }","function withdrawAll() public payable onlyOwner { require(address(vault) != address(0), 'no vault'); require(payable(vault).transfer(address(this).balance)); }","bool public refundsCompleted;
+function withdrawAll() public payable onlyOwner {
+    require(address(vault) != address(0), 'no vault');
+    require(refundsCompleted, 'pending refunds');
+    require(payable(vault).send(address(this).balance));
+}
+function processRefunds() public onlyOwner {
+    refundsCompleted = true;
+}",The issue with the `withdrawAll` function is that it allows the owner of the contract to withdraw all the ETH balance without considering if there are enough funds to cover any pending refunds,"To mitigate this issue, the contract should have a mechanism to ensure that all pending refunds are completed before allowing the owner to withdraw all the funds. The `withdrawAll` function should then check this variable and only allow the withdrawal if there are no pending refunds. Here's an example of how this can be implemented:
+
+```solidity
+bool public refundsCompleted;
+
+function withdrawAll() public payable onlyOwner {
+    require(address(vault) != address(0), 'no vault');
+    require(refundsCompleted, 'pending refunds');
+    require(payable(vault).send(address(this).balance));
+}
+
+function processRefunds() public onlyOwner {
+    // Code to process refunds goes here
+
+    // Set refundsCompleted to true when all refunds are completed
+    refundsCompleted = true;
+}
+```
+
+In this example, the `processRefunds` function should be called by the owner to initiate the refund process. This ensures that the contract has enough funds to cover any pending refunds before allowing the owner to withdraw all the funds.",patched,,SWC-105;SWC-FLASHLOAN,Access Control; Flash Loan Vulnerability,Vulnerable,0.808705,0.9846,confirmed:2,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.withdrawAll: Replaced .send() with .transfer() to ensure the transaction reverts if the transfer fails.,33.9,Không Đạt,Lỗi là rút hết ETH khi còn refund chờ xử lý. Fixer đổi send→transfer bên trong require; transfer không trả về bool nên không biên dịch được. Không thêm điều kiện refund như đáp án.
+func_train_01119,SWC-135,full_function,"function bumpExchangeRate() public { pools.claim(poolId); uint balance = alcx.balanceOf(address(this)); if (balance > 0) { exchangeRate += (balance * exchangeRatePrecision) / totalSupply; emit ExchangeRateChange(exchangeRate); pools.deposit(poolId, balance); } }","function bumpExchangeRate() public { require(msg.sender == authorizedAddress, 'Unauthorized'); pools.claim(poolId); uint balance = alcx.balanceOf(address(this)); if (balance > 0) { exchangeRate += (balance * exchangeRatePrecision) / totalSupply; emit ExchangeRateChange(exchangeRate); pools.deposit(poolId, balance); } }","function bumpExchangeRate() public {
+    pools.claim(poolId);
+    uint balance = alcx.balanceOf(address(this));
+    if (totalSupply > 0 && balance > 0) {
+        exchangeRate += (balance * exchangeRatePrecision) / totalSupply;
+        emit ExchangeRateChange(exchangeRate);
+        pools.deposit(poolId, balance);
+    }
+}",The issue with the `bumpExchangeRate` function is that it does not handle the case when the `totalSupply` is 0,"To fix this issue, the `bumpExchangeRate` function should include a check to handle the case when `totalSupply` is 0. Here is an example of how the code can be updated to fix the issue:
+
+```solidity
+function bumpExchangeRate() public {
+    // Claim from pool
+    pools.claim(poolId);
+    // Bump exchange rate
+    uint balance = alcx.balanceOf(address(this));
+
+    if (totalSupply > 0 && balance > 0) {
+        exchangeRate += (balance * exchangeRatePrecision) / totalSupply;
+        emit ExchangeRateChange(exchangeRate);
+        // Restake
+        pools.deposit(poolId, balance);
+    }
+}
+```
+
+With this fix, the `bumpExchangeRate` function will only update the exchange rate if `totalSupply` is greater than 0, preventing the contract from becoming unusable when `totalSupply` is 0",patched,,SWC-135,Business Logic Flaw,Vulnerable,0.6357,0.978,uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.bumpExchangeRate: Added authorization check to prevent unauthorized access.,21.8,Không Đạt,"Lỗi chia cho 0 khi totalSupply = 0. Fixer chỉ thêm require authorizedAddress (khoá hàm public), phép chia giữ nguyên. Đáp án thêm điều kiện totalSupply > 0."
+func_train_02848,SWC-115,full_function,"function _lend( address lender, uint256 tokenId, TokenLoanParams memory accepted, bool skim ) internal { TokenLoan memory loan = tokenLoan[tokenId]; require(loan.status == LOAN_REQUESTED, ""NFTPair: not available""); TokenLoanParams memory params = tokenLoanParams[tokenId]; require( params.valuation == accepted.valuation && params.duration <= accepted.duration && params.annualInterestBPS >= accepted.annualInterestBPS && params.ltvBPS >= accepted.ltvBPS, ""NFTPair: bad params"" ); if (params.oracle != INFTOracle(0)) { (, uint256 rate) = params.oracle.get(address(this), tokenId); require(rate.mul(uint256(params.ltvBPS)) / BPS >= params.valuation, ""Oracle: price too low.""); } uint256 totalShare = bentoBox.toShare(asset, params.valuation, false); uint256 openFeeShare = (totalShare * OPEN_FEE_BPS) / BPS; uint256 protocolFeeShare = (openFeeShare * PROTOCOL_FEE_BPS) / BPS; if (skim) { require( bentoBox.balanceOf(asset, address(this)) >= (totalShare - openFeeShare + protocolFeeShare + feesEarnedShare), ""NFTPair: skim too much"" ); } else { bentoBox.transfer(asset, lender, address(this), totalShare - openFeeShare + protocolFeeShare); } uint256 borrowerShare = totalShare - openFeeShare; bentoBox.transfer(asset, address(this), loan.borrower, borrowerShare); feesEarnedShare += protocolFeeShare; loan.lender = lender; loan.status = LOAN_OUTSTANDING; loan.startTime = uint64(block.timestamp); tokenLoan[tokenId] = loan; emit LogLend(lender, tokenId); }",,"function _lend(
+    address lender,
+    uint256 tokenId,
+    TokenLoanParams memory accepted,
+    bool skim,
+    address oracle
+) internal {
+    require(oracle == approvedOracles[lender], ""NFTPair: invalid oracle"");
+}","The issue with the code is that it allows for arbitrary oracles to be used when constructing loans, without any check to ensure that the lender agrees to the use of the oracle","The issue with the code is that it allows for arbitrary oracles to be used when constructing loans, without any check to ensure that the lender agrees to the use of the oracle. Since the oracle always returns a low valuation, the condition `require(rate.mul(uint256(params.ltvBPS)) / BPS >= params.valuation)` will fail, preventing the loan from being funded. To mitigate this issue, the code should include a check to ensure that the lender agrees to the use of the oracle. }
+```
+
+With this check in place, the lender can only lend funds for loans that use the approved oracle, preventing the borrower from using a malicious oracle to avoid legitimate liquidation.",fix_failed,UnknownContract._lend: ValueError: replacement is identical to original (no changes),SWC-115;SWC-135,Oracle Manipulation; Business Logic Flaw,Vulnerable,0.726,0.999,confirmed:1;disputed:1,"UnknownContract._lend: The provided code snippet for the `_lend` function does not include any functionality related to updating loan parameters after the loan has been taken out. The function only handles the lending process and does not show any mechanism for changing loan parameters post-lending. Therefore, the reporte",0,1,1,Patch rejected: no effective patch was applied,,48.1,,
+func_train_02850,SWC-135,fragment,"function initialize( string memory _tokenName, string memory _tokenSymbol, address _assetAddress, uint256 _assetID, address _curator, uint256 _initialTokenSupply, uint256 _initialTokenPrice, uint256 _minBuyoutTime ) external override initializer payable { uint32 _secondaryReserveRatio = uint32((msg.value * SCALE * 1e18) / (_initialTokenSupply * _initialTokenPrice)); require(_secondaryReserveRatio <= primaryReserveRatio, ""NibblVault: Excess initial funds""); require(_secondaryReserveRatio >= MIN_SECONDARY_RESERVE_RATIO, ""NibblVault: secResRatio too low""); INIT_EIP712(""NibblVault"", ""1""); __ERC20_init(_tokenName, _tokenSymbol); unlocked = 1; initialTokenPrice=_initialTokenPrice; factory = payable(msg.sender); assetAddress = _assetAddress; assetID = _assetID; curator = _curator; initialTokenSupply = _initialTokenSupply; uint _primaryReserveBalance = (primaryReserveRatio * _initialTokenSupply * _initialTokenPrice) / (SCALE * 1e18); primaryReserveBalance = _primaryReserveBalance; fictitiousPrimaryReserveBalance = _primaryReserveBalance; secondaryReserveBalance = msg.value; secondaryReserveRatio = _secondaryReserveRatio; curatorFee = (((_secondaryReserveRatio - MIN_SECONDARY_RESERVE_RATIO) * MIN_CURATOR_FEE) / (primaryReserveRatio - MIN_SECONDARY_RESERVE_RATIO)) + MIN_CURATOR_FEE; minBuyoutTime = _minBuyoutTime; _mint(_curator, _initialTokenSupply); }",,"initialize(""TokenName"", ""TokenSymbol"", address(0x123), 1, address(0x456), 1000000, 1, 3600);",The lack of a sanity check on the `_initialTokenSupply` and `_initialTokenPrice` parameters in the `initialize` function can lead to a vulnerability where a seller can lose their NFT,"To mitigate this vulnerability, a sanity check should be added to ensure that the `_initialTokenSupply` and `_initialTokenPrice` parameters are within expected ranges and not manipulated by attackers.",not_detected,Fusion không phát hiện lỗi (1 candidate),,,Safe,0.37124,0.2562,,,0,0,0,No patch required: original detection reported Safe,,1.2,,
+func_train_03206,SWC-135,fragment,"function swap(bytes32 transactionId, SwapData calldata _swapData) internal { uint256 fromAmount = _swapData.fromAmount; uint256 toAmount = LibAsset.getOwnBalance(_swapData.receivingAssetId); address fromAssetId = _swapData.sendingAssetId; if (!LibAsset.isNativeAsset(fromAssetId) && LibAsset.getOwnBalance(fromAssetId) < fromAmount) { LibAsset.transferFromERC20(fromAssetId, msg.sender, address(this), fromAmount); } if (!LibAsset.isNativeAsset(fromAssetId)) { LibAsset.approveERC20(IERC20(fromAssetId), _swapData.approveTo, fromAmount); } (bool success, bytes memory res) = _swapData.callTo.call{ value: msg.value }(_swapData.callData); if (!success) { string memory reason = LibUtil.getRevertMsg(res); revert(reason); } toAmount = LibAsset.getOwnBalance(_swapData.receivingAssetId) - toAmount; emit AssetSwapped( transactionId, _swapData.callTo, _swapData.sendingAssetId, _swapData.receivingAssetId, fromAmount, toAmount, block.timestamp ); }","function swap(bytes32 transactionId, SwapData calldata _swapData) internal {
+        uint256 fromAmount = _swapData.fromAmount;
+        uint256 toAmount = LibAsset.getOwnBalance(_swapData.receivingAssetId);
+        address fromAssetId = _swapData.sendingAssetId;
+        if (!LibAsset.isNativeAsset(fromAssetId) && LibAsset.getOwnBalance(fromAssetId) < fromAmount) {
+            LibAsset.transferFromERC20(fromAssetId, msg.sender, address(this), fromAmount);
+        }
+        if (!LibAsset.isNativeAsset(fromAssetId)) {
+            LibAsset.approveERC20(IERC20(fromAssetId), _swapData.approveTo, fromAmount);
+        }
+        // Reentrancy guard
+        bool reentrancyGuard = false;
+        require(!reentrancyGuard, ""Reentrancy detected"");
+        reentrancyGuard = true;
+        (bool success, bytes memory res) = _swapData.callTo.call{ value: msg.value }(_swapData.callData);
+        if (!success) {
+            string memory reason = LibUtil.getRevertMsg(res);
+            revert(reason);
+        }
+        reentrancyGuard = false;
+        toAmount = LibAsset.getOwnBalance(_swapData.receivingAssetId) - toAmount;
+        emit AssetSwapped(
+        transactionId,
+        _swapData.callTo,
+        _swapData.sendingAssetId,
+        _swapData.receivingAssetId,
+        fromAmount,
+        toAmount,
+        block.timestamp
+        );
+    }","if (!LibAsset.isNativeAsset(fromAssetId) && LibAsset.getOwnBalance(fromAssetId) < fromAmount) {
+    LibAsset.transferFromERC20(fromAssetId, msg.sender, address(this), fromAmount);
+}",The issue in the `swap` function is that it allows anyone to get swaps for free under certain conditions,"However, there is no check to ensure that the caller actually has enough tokens to cover the transfer. To prevent this vulnerability, the contract should include a check to ensure that the caller has enough tokens to cover the transfer before executing it.",patched,,SWC-107,Reentrancy,Safe,0.26764,0.3382,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.swap: Applied neural unit patch for UnknownContract.swap (attempt 1).,62.5,Không Đạt,"Lỗi là swap miễn phí khi contract đã có sẵn số dư token. Fixer thêm ""reentrancy guard"" bằng biến cục bộ (luôn false mỗi lần gọi) nên không có tác dụng, và cũng không chạm tới nguyên nhân."
+func_train_03243,SWC-104,full_function,"function distribute(
+        address _tigAsset,
+        uint _amount
+    ) external {
+        if (totalShares[_tigAsset] == 0 || !allowedAsset[_tigAsset]) return;
+        IERC20(_tigAsset).transferFrom(_msgSender(), address(this), _amount);
+        unchecked {
+            uint aEpoch = block.timestamp / DAY;
+            if (aEpoch > epoch[_tigAsset]) {
+                for (uint i=epoch[_tigAsset]; i<aEpoch; i++) {
+                    epoch[_tigAsset] += 1;
+                    accRewardsPerShare[_tigAsset][i+1] = accRewardsPerShare[_tigAsset][i];
+                }
+            }
+            accRewardsPerShare[_tigAsset][aEpoch] += _amount * 1e18 / totalShares[_tigAsset];
+        }
+        emit Distribution(_tigAsset, _amount);
+    }
+    function createLock(
+        address _asset,
+        uint _amount,
+        uint _period,
+        address _owner
+    ) external onlyManager() returns(uint id) {
+        require(allowedAsset[_asset], ""!Asset"");
+        unchecked {
+            uint shares = _amount * _period / 365;
+            uint expireEpoch = epoch[_asset] + _period;
+            id = ++totalBonds;
+            totalShares[_asset] += shares;
+            Bond memory _bond = Bond(
+                id,
+                address(0),
+                _asset,
+                _amount,
+                epoch[_asset],
+                block.timestamp,
+                expireEpoch,
+                0,
+                shares,
+                _period,
+                false
+            );
+            _idToBond[id] = _bond;
+            _mint(_owner, _bond);
+        }
+        emit Lock(_asset, _amount, _period, _owner, id);
+    }
+     */
+     */","function distribute(address _tigAsset, uint _amount) external {
+        require(msg.sender == allowedAddress, ""!Allowed"");
+        if (_tigAsset == address(0)) revert(""Zero address"");
+        if (totalShares[_tigAsset] == 0 || !allowedAsset[_tigAsset]) return;
+        bool success = IERC20(_tigAsset).transferFrom(_msgSender(), address(this), _amount);
+        if (!success) revert(""Transfer failed"");
+        uint aEpoch = block.timestamp / DAY;
+        if (aEpoch > epoch[_tigAsset]) {
+            for (uint i = epoch[_tigAsset]; i < aEpoch; i++) {
+                epoch[_tigAsset] += 1;
+                accRewardsPerShare[_tigAsset][i + 1] = accRewardsPerShare[_tigAsset][i];
+            }
+        }
+        uint newAccRewardsPerShare = accRewardsPerShare[_tigAsset][aEpoch] + (_amount * 1e18 / totalShares[_tigAsset]);
+        if (newAccRewardsPerShare < accRewardsPerShare[_tigAsset][aEpoch]) revert(""Overflow"");
+        accRewardsPerShare[_tigAsset][aEpoch] = newAccRewardsPerShare;
+        emit Distribution(_tigAsset, _amount);
+    }
+    function createLock(
+    address _asset,
+    uint _amount,
+    uint _period,
+    address _owner
+    ) external onlyManager() returns(uint id) {
+        require(msg.sender == _owner, ""!Owner"");
+        require(allowedAsset[_asset], ""!Asset"");
+        unchecked {
+            uint shares = _amount * _period / 365;
+            uint expireEpoch = epoch[_asset] + _period;
+            id = ++totalBonds;
+            totalShares[_asset] += shares;
+            Bond memory _bond = Bond(
+            id,
+            address(0),
+            _asset,
+            _amount,
+            epoch[_asset],
+            block.timestamp,
+            expireEpoch,
+            0,
+            shares,
+            _period,
+            false
+            );
+            _idToBond[id] = _bond;
+            _mint(_owner, _bond);
+        }
+        emit Lock(_asset, _amount, _period, _owner, id);
+    }
+     */
+     */","function distribute(
+    address _tigAsset,
+    uint _amount
+) external {
+    if (!allowedAsset[_tigAsset]) return;
+    IERC20(_tigAsset).transferFrom(_msgSender(), address(this), _amount);
+    unchecked {
+        uint aEpoch = block.timestamp / DAY;
+        if (aEpoch > epoch[_tigAsset]) {
+            for (uint i=epoch[_tigAsset]; i<aEpoch; i++) {
+                epoch[_tigAsset] += 1;
+                accRewardsPerShare[_tigAsset][i+1] = accRewardsPerShare[_tigAsset][i];
+            }
+        }
+        accRewardsPerShare[_tigAsset][aEpoch] += _amount * 1e18 / totalShares[_tigAsset];
+    }
+    emit Distribution(_tigAsset, _amount);
+}",The issue with the `distribute()` function is that it does not update the `epoch[_tigAsset]` value when `totalShares[_tigAsset]` is equal to 0,"To fix this issue, the `distribute()` function should update the `epoch[_tigAsset]` value even when `totalShares[_tigAsset]` is 0. Here's the updated code for the `distribute()` function:
+
+```solidity
+function distribute(
+    address _tigAsset,
+    uint _amount
+) external {
+    if (!allowedAsset[_tigAsset]) return;
+    IERC20(_tigAsset).transferFrom(_msgSender(), address(this), _amount);
+    unchecked {
+        uint aEpoch = block.timestamp / DAY;
+        if (aEpoch > epoch[_tigAsset]) {
+            for (uint i=epoch[_tigAsset]; i<aEpoch; i++) {
+                epoch[_tigAsset] += 1;
+                accRewardsPerShare[_tigAsset][i+1] = accRewardsPerShare[_tigAsset][i];
+            }
+        }
+        accRewardsPerShare[_tigAsset][aEpoch] += _amount * 1e18 / totalShares[_tigAsset];
+    }
+    emit Distribution(_tigAsset, _amount);
+}
+```
+
+With this fix, the `epoch[_tigAsset]` value will always be updated correctly, ensuring that the mint epoch for new bonds is set accurately.</s>",patched,,STATIC-UNCHECKED-ERC20;SWC-101;SWC-135;SWC-REDUNDANT;STATIC-MISSING-ZERO-ADDRESS,Unchecked Erc20 Transfer; Integer Overflow Underflow; Business Logic Flaw; Redundant Code; Missing Zero Address Validation,Vulnerable,0.833297,0.994,confirmed:3;disputed:2,"UnknownContract.createLock: The reported finding is about a business logic flaw related to the `extendLock` function, but the provided code snippet does not contain an `extendLock` function. The code snippet only shows the `createLock` function, which does not exhibit the described flaw. | UnknownContract.distribute: The guard condition `if (totalShares[_tigAsset] == 0 || !allowedAsset[_tigAsset]) return;` prevents the execution of the subsequent code if either `totalShares[_tigAsset]` is zero or `_tigAsset` is not an allowed asset. This makes the code after the return statement unreachable and thus not exploita",2,2,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.distribute: Applied neural unit patch for UnknownContract.distribute (attempt 1). | UnknownContract.createLock: Added a require check to ensure msg.sender is the owner.,132.3,Không Đạt,Lỗi là epoch không được cập nhật khi totalShares = 0. Fixer vẫn giữ return sớm khi totalShares = 0; thêm require allowedAddress cho distribute và require msg.sender == _owner trong createLock (phá luồng onlyManager tạo lock hộ user).
+func_train_04707,SWC-112,fragment,"function batchContributeFor( BatchContributeForArgs calldata args ) external payable onlyDelegateCall returns (uint96[] memory votingPowers) { uint256 numContributions = args.recipients.length; votingPowers = new uint96[](numContributions); uint256 ethAvailable = msg.value; for (uint256 i; i < numContributions; ++i) { ethAvailable -= args.values[i]; (bool s, bytes memory r) = address(this).call{ value: args.values[i] }( abi.encodeCall( this.contributeFor, ( args.tokenIds[i], args.recipients[i], args.initialDelegates[i], args.gateDatas[i] ) ) ); if (!s) { if (args.revertOnFailure) { r.rawRevert(); } } else { votingPowers[i] = abi.decode(r, (uint96)); } } if (ethAvailable > 0) payable(msg.sender).transfer(ethAvailable); }","function batchContributeFor(BatchContributeForArgs calldata args) external payable onlyDelegateCall returns (uint96[] memory votingPowers) {
+        uint256 numContributions = args.recipients.length;
+        votingPowers = new uint96[](numContributions);
+        uint256 ethAvailable = msg.value;
+        for (uint256 i; i < numContributions; ++i) {
+            ethAvailable -= args.values[i];
+            (bool s, bytes memory r) = address(this).call{value: args.values[i], gas: 20000}(abi.encodeCall(this.contributeFor, (args.tokenIds[i], args.recipients[i], args.initialDelegates[i], args.gateDatas[i])));
+            if (!s) {
+                if (args.revertOnFailure) {
+                    r.rawRevert();
+                }
+            } else {
+                votingPowers[i] = abi.decode(r, (uint96));
+            }
+        }
+        if (ethAvailable > 0) payable(msg.sender).transfer(ethAvailable);
+    }","if (!s) {
+    if (args.revertOnFailure) {
+        r.rawRevert();
+    }
+} else {
+    votingPowers[i] = abi.decode(r, (uint96));
+}","The issue occurs in the following line of code:
+
+```solidity
+if (!s) {
+    if (args.revertOnFailure) {
+        r.rawRevert();
+    }
+} else {
+    votingPowers[i] = abi.decode(r, (uint96));
+}
+```
+
+If `args.revertOnFailure` is set to `false` and the call to `contributeFor` fails (`s` is `false`), the function does not revert and continues to the next iteration of the loop","To fix this issue, the function should include a refund mechanism for failed contributions",patched,,SWC-113;SWC-126,Dos Gas Limit; Insufficient Gas Griefing,Vulnerable,0.809545,0.9993,confirmed:2,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.batchContributeFor: Implemented gas limit control for external calls to prevent them from consuming all available gas.,38.3,Không Đạt,"Lỗi xử lý khi call thất bại với revertOnFailure = false. Fixer giữ nguyên logic đó, chỉ thêm gas: 20000 cho lời gọi contributeFor; mức gas này nhiều khả năng quá thấp, làm mọi lần đóng góp thất bại."
+func_train_05332,SWC-135,full_function,function getAmountForShares(uint256 _shares) external view override returns (uint256) { if (totalSupply() == 0) { return _shares; } return (_shares * totalAssets()) / totalSupply(); },"function getAmountForShares(uint256 _shares) external view override returns (uint256) { require(msg.sender == address(this), 'Access restricted'); if (totalSupply() == 0 && totalAssets() == 0) { return _shares; } return (_shares * totalAssets()) / totalSupply(); }","contract Collateral {
+    uint256 private _baseTokenBalance;
+    uint256 private _totalSupply;
+    function totalAssets() public view returns (uint256) {
+        return _baseTokenBalance;
+    }
+    function totalSupply() public view returns (uint256) {
+        return _totalSupply;
+    }
+    function getAmountForShares(uint256 _shares) external view returns (uint256) {
+        if (totalSupply() == 0) {
+            return _shares;
+        }
+        return (_shares * totalAssets()) / totalSupply();
+    }
+    function getSharesForAmount(uint256 _amount) external view returns (uint256) {
+        uint256 _totalAssets = totalAssets();
+        return (_totalAssets > 0) ? ((_amount * totalSupply()) / _totalAssets) : 0;
+    }
+    function withdraw(uint256 _amount) external returns (uint256) {
+        uint256 _owed = (_amount * totalAssets()) / totalSupply();
+        return _owed;
+    }
+}",The issue in the code is that the `getSharesForAmount()` function is using the `totalAssets()` function to calculate the shares needed to withdraw a certain amount of `_baseToken`,"To fix this issue, the `getSharesForAmount()` function should use `_strategyController.totalValue()` instead of `totalAssets()` to calculate the shares needed for a given amount of `_baseToken`",patched,,SWC-135,Business Logic Flaw,Vulnerable,0.70876,0.9938,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt","UnknownContract.getAmountForShares: To handle the case where both totalAssets and totalSupply are 0, returning _shares ensures correct behavior without altering other state writes or events.",18.4,Không Đạt,"Lỗi nằm ở cách tính shares dựa trên totalAssets(). Fixer thêm require msg.sender == address(this) (khoá hàm view external) và đổi điều kiện return, công thức giữ nguyên."
+func_train_06110,SWC-135,full_function,"function shutdownPool(uint256 _pid) external returns (bool) { require(msg.sender == poolManager, ""!auth""); PoolInfo storage pool = poolInfo[_pid]; try IStaker(staker).withdrawAll(pool.lptoken, pool.gauge) {} catch {} pool.shutdown = true; gaugeMap[pool.gauge] = false; emit PoolShuttedDown(_pid); return true; }","function shutdownPool(uint256 _pid) external returns (bool) { require(msg.sender == poolManager, '!auth'); PoolInfo storage pool = poolInfo[_pid]; bool success = IStaker(staker).withdrawAll(pool.lptoken, pool.gauge); if (success) { pool.shutdown = true; gaugeMap[pool.gauge] = false; emit PoolShuttedDown(_pid); } return success; }","function shutdownPool(uint256 _pid) external returns (bool) {
+    require(msg.sender == poolManager, ""!auth"");
+    PoolInfo storage pool = poolInfo[_pid];
+    bool success = false;
+    try IStaker(staker).withdrawAll(pool.lptoken, pool.gauge) returns (bool _success) {
+        success = _success;
+    } catch {}
+    require(success, ""Withdraw failed"");
+    pool.shutdown = true;
+    gaugeMap[pool.gauge] = false;
+    emit PoolShuttedDown(_pid);
+    return true;
+}",The issue with the `shutdownPool` function is that it marks the pool as shutdown even if the `withdrawAll` call fails,"To fix this issue, the `shutdownPool` function should only mark the pool as shutdown if the `withdrawAll` call is successful. If the call fails, the function should revert the transaction and not mark the pool as shutdown. Here is an updated version of the `shutdownPool` function with the fix:
+
+```solidity
+function shutdownPool(uint256 _pid) external returns (bool) {
+    require(msg.sender == poolManager, ""!auth"");
+    PoolInfo storage pool = poolInfo[_pid];
+
+    //withdraw from gauge
+    bool success = false;
+    try IStaker(staker).withdrawAll(pool.lptoken, pool.gauge) returns (bool _success) {
+        success = _success;
+    } catch {}
+
+    require(success, ""Withdraw failed"");
+
+    pool.shutdown = true;
+    gaugeMap[pool.gauge] = false;
+
+    emit PoolShuttedDown(_pid);
+    return true;
+}
+```
+
+With this fix, the `shutdownPool` function will only mark the pool as shutdown if the `withdrawAll` call is successful. If the call fails, the transaction will be reverted and the pool will not be marked as shutdown, preventing user funds from being permanently frozen.",patched,,SWC-107,Reentrancy,Vulnerable,0.647465,0.9961,uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.shutdownPool: Replaced low-level call with a conditional check to prevent reentrancy.,19.1,Đạt,"Đúng nguyên nhân (vẫn đánh dấu shutdown khi withdrawAll thất bại). Fixer bỏ try/catch rỗng, gọi thẳng withdrawAll và chỉ đánh dấu shutdown khi thành công; nếu rút lỗi thì giao dịch revert. Hành vi tương đương require(success) trong đáp án, chỉ khác cách viết."
+func_train_06394,SWC-135,fragment,"function approveHash(bytes32 _hash) external virtual override { approvedHashes[_msgSender()][_hash] = true; emit ApproveHash(_hash, _msgSender()); }","function approveHash(bytes32 _hash) external virtual override { require(_hash != bytes32(0), ""Hash cannot be 0x0""); approvedHashes[_msgSender()][_hash] = true; emit ApproveHash(_hash, _msgSender()); }","function revokeApproval(bytes32 _hash) external {
+    address _sender = _msgSender();
+    approvedHashes[_sender][_hash] = false;
+    emit RevokeApproval(_hash, _sender);
+}",The issue with the code is that there is no way to revoke a previously approved hash in the `approvedHashes` mapping in both the `Project` and `Community` contracts,"To fix this issue, a function should be added to both contracts that allows users to revoke their approval for a specific hash. This function should remove the hash from the `approvedHashes` mapping for the sender. This fix ensures that users have control over their approved hashes and can revoke them if needed.",patched,,SWC-135,Business Logic Flaw,Vulnerable,0.588705,0.9057,disputed:1,UnknownContract.approveHash: The reported flaw is not present in the provided code. The function `approveHash` does not involve any business logic related to referral codes or setting them to 0x0. It simply approves a hash for the sender and emits an event.,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.approveHash: Prevent setting a referral hash to 0x0 to avoid business logic flaw.,18.6,Không Đạt,"Lỗi là không có cách thu hồi hash đã duyệt. Fixer chỉ thêm require hash khác 0, không thêm hàm revoke như đáp án."
+func_train_06857,SWC-104,full_function,"function _handlePayment(uint256 _amount) internal { address recipient = royaltyVaultInitialized() ? royaltyVault : address(this); payableToken.transferFrom(msg.sender, recipient, _amount); emit NewPayment(msg.sender, recipient, _amount, royaltyVaultInitialized()); }","function _handlePayment(uint256 _amount) internal { require(isLegitimateRoyaltyVault(msg.sender), 'Invalid RoyaltyVault'); address recipient = royaltyVaultInitialized() ? royaltyVault : address(this); payableToken.transferFrom(msg.sender, recipient, _amount); emit NewPayment(msg.sender, recipient, _amount, royaltyVaultInitialized()); }","function _handlePayment(uint256 _amount) internal {
+  address recipient = royaltyVaultInitialized()
+    ? royaltyVault
+    : address(this);
+  bool success = payableToken.transferFrom(msg.sender, recipient, _amount);
+  require(success, ""Token transfer failed"");
+  emit NewPayment(msg.sender, recipient, _amount, royaltyVaultInitialized());
+}",The issue with the code is that it does not check the return value of the `transferFrom()` function,"To fix this issue, the return value of the `transferFrom()` function should be checked. If the transfer fails, the function should revert the transaction and provide an appropriate error message. This ensures that users cannot mint NFTs for free if the token transfer fails.",patched,,SWC-105,Access Control,Vulnerable,0.6487,0.998,uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract._handlePayment: Added a require check to ensure msg.sender is a legitimate RoyaltyVault contract.,16.3,Không Đạt,"Lỗi là không kiểm tra giá trị trả về của transferFrom. Fixer không kiểm tra mà thêm require msg.sender là RoyaltyVault, chặn người mua thanh toán."
+func_train_07323,SWC-104,full_function,"function _calcTotalClaimable( address beneficiary, uint256 startEpoch, uint256 endEpoch ) internal view returns (uint256) { uint256 totalClaimable; for (uint256 i = startEpoch; i < endEpoch; i = i.uncheckedInc()) { totalClaimable += ( keeperRecords[beneficiary].feesInPeriod[i].scaledDiv(perPeriodTotalFees[i]) ).scaledMul(perPeriodTotalInflation[i]); } return totalClaimable; }","function _calcTotalClaimable(address beneficiary, uint256 startEpoch, uint256 endEpoch) internal view returns (uint256) {
+        require(msg.sender == beneficiary, 'Unauthorized access');
+        uint256 totalClaimable;
+        for (uint256 i = startEpoch; i < endEpoch; i = i.uncheckedInc()) {
+            totalClaimable += (keeperRecords[beneficiary].feesInPeriod[i].scaledDiv(perPeriodTotalFees[i])).scaledMul(perPeriodTotalInflation[i]);
+        }
+        return totalClaimable;
+    }","function _calcTotalClaimable(
+    address beneficiary,
+    uint256 startEpoch,
+    uint256 endEpoch
+) internal view returns (uint256) {
+    uint256 totalClaimable;
+    for (uint256 i = startEpoch; i < endEpoch; i = i.uncheckedInc()) {
+        if (perPeriodTotalFees[i] != 0) {
+            totalClaimable += (
+                keeperRecords[beneficiary].feesInPeriod[i].scaledDiv(perPeriodTotalFees[i])
+            ).scaledMul(perPeriodTotalInflation[i]);
+        }
+    }
+    return totalClaimable;
+}",The issue identified in the code is a potential Denial of Service (DoS) vulnerability,"This will cause the contract execution to revert, preventing the beneficiary from claiming their rewards. To mitigate this issue, the code should include a check to ensure that `perPeriodTotalFees[i]` is not zero before performing the division operation. If `perPeriodTotalFees[i]` is zero, the code should skip that epoch and continue with the next one. Here is an example of how the code can be modified to address the issue:
+
+```solidity
+function _calcTotalClaimable(
+    address beneficiary,
+    uint256 startEpoch,
+    uint256 endEpoch
+) internal view returns (uint256) {
+    uint256 totalClaimable;
+    for (uint256 i = startEpoch; i < endEpoch; i = i.uncheckedInc()) {
+        if (perPeriodTotalFees[i] != 0) {
+            totalClaimable += (
+                keeperRecords[beneficiary].feesInPeriod[i].scaledDiv(perPeriodTotalFees[i])
+            ).scaledMul(perPeriodTotalInflation[i]);
+        }
+    }
+    return totalClaimable;
+}
+```
+
+With this modification, the code will skip epochs where `perPeriodTotalFees[i]` is zero, preventing the division by zero error and mitigating the DoS vulnerability.",patched,,SWC-135,Business Logic Flaw,Vulnerable,0.64571,0.9934,uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract._calcTotalClaimable: Added authorization check to ensure only the beneficiary can call the function.,18.9,Không Đạt,"Lỗi DoS do chia cho perPeriodTotalFees[i] = 0. Fixer thêm require msg.sender == beneficiary trong hàm internal view, phép chia giữ nguyên. Đáp án bỏ qua kỳ có fee = 0."
+func_train_07514,SWC-135,full_function,function changeFee(uint32 _newFee) external whenNotPaused { if (msg.sender != TIME_LOCK_ADDRESS) revert OnlyTimeLock(); if (_newFee > MAX_PROTOCOL_FEE) { revert BadProtocolFee(); } currentRateInfo.feeToProtocolRate = _newFee; emit ChangeFee(_newFee); },"function changeFee(uint32 _newFee) external whenNotPaused { require(msg.sender == TIME_LOCK_ADDRESS, 'OnlyTimeLock'); if (_newFee > MAX_PROTOCOL_FEE) { revert BadProtocolFee(); } currentRateInfo.feeToProtocolRate = _newFee; emit ChangeFee(_newFee); }","function changeFee(uint32 _newFee) external whenNotPaused {
+    if (msg.sender != TIME_LOCK_ADDRESS) revert OnlyTimeLock();
+    if (_newFee > MAX_PROTOCOL_FEE) {
+        revert BadProtocolFee();
+    }
+    updateInterest();
+    currentRateInfo.feeToProtocolRate = _newFee;
+    emit ChangeFee(_newFee);
+}",The issue with the `changeFee` function in the `FraxlendPair` contract is that it doesn't update the interest before changing the fee,"To fix this issue, the `changeFee` function should first update the interest by calling the `updateInterest` function before changing the fee. This ensures that the interest calculation is based on the updated fee rate. Here is an updated version of the `changeFee` function that includes the necessary update of the interest:
+
+```solidity
+function changeFee(uint32 _newFee) external whenNotPaused {
+    if (msg.sender != TIME_LOCK_ADDRESS) revert OnlyTimeLock();
+    if (_newFee > MAX_PROTOCOL_FEE) {
+        revert BadProtocolFee();
+    }
+    
+    // Update the interest before changing the fee
+    updateInterest();
+    
+    currentRateInfo.feeToProtocolRate = _newFee;
+    emit ChangeFee(_newFee);
+}
+```
+
+By updating the interest before changing the fee, the `changeFee` function ensures that the `_feesAmount` variable is calculated correctly based on the new fee rate.",patched,,SWC-100,Other,Vulnerable,0.64948,0.9992,disputed:1,"UnknownContract.changeFee: The reported flaw is not present in the provided code. The function `changeFee` has access control checks to ensure that only the `TIME_LOCK_ADDRESS` can call it. Additionally, there are checks to ensure that the `_newFee` does not exceed `MAX_PROTOCOL_FEE`. These checks make it impossible for unaut",1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.changeFee: Added require check to ensure only TIME_LOCK_ADDRESS can call the function.,18.2,Không Đạt,"Lỗi là không gọi updateInterest() trước khi đổi fee. Fixer chỉ đổi if/revert thành require tương đương, hành vi không đổi."
+func_train_08745,SWC-105,fragment,function initialize(address _controller) external onlyImpl { Managed._initialize(_controller); _paused = true; __ReentrancyGuard_init(); },,"contract CompromisedImplementation {
+    L2GraphTokenGateway public gateway;
+    constructor() {
+        gateway = new L2GraphTokenGateway();
+    }
+    function initializeGateway() external {
+        gateway.initialize(msg.sender);
+        gateway.initialize(msg.sender);
+    }
+}","The issue is that the `initialize` function in the contracts `L2GraphToken.sol`, `BridgeEscrow.sol`, `L2GraphTokenGateway.sol`, and `L1GraphTokenGateway.sol` can be invoked multiple times from the implementation contract","In upgradeable contracts, it is common to use a modifier like `initializer` to ensure that the `initialize` function can only be called once during contract deployment. To mitigate this issue, the `initialize` function in these contracts should be protected by a modifier like `initializer` to ensure it can only be called once during contract deployment.",not_detected,Fusion không phát hiện lỗi (0 candidate),,,Safe,0.01313,0.0202,,,0,0,0,No patch required: original detection reported Safe,,0.9,,
+func_train_08821,SWC-115,full_function,"function createNewMarket( uint256 _withdrawalFee, address _token, int256 _strikePrice, uint256 epochBegin, uint256 epochEnd, address _oracle, string memory _name ) public onlyAdmin returns (address insr, address rsk) { if( IController(controller).getVaultFactory() != address(this) ) revert AddressFactoryNotInController(); if(controller == address(0)) revert ControllerNotSet(); marketIndex += 1; Vault hedge = new Vault( WETH, string(abi.encodePacked(_name,""HEDGE"")), ""hY2K"", treasury, _token, _strikePrice, controller ); Vault risk = new Vault( WETH, string(abi.encodePacked(_name,""RISK"")), ""rY2K"", treasury, _token, _strikePrice, controller ); indexVaults[marketIndex] = [address(hedge), address(risk)]; if (tokenToOracle[_token] == address(0)) { tokenToOracle[_token] = _oracle; } emit MarketCreated( marketIndex, address(hedge), address(risk), _token, _name, _strikePrice ); MarketVault memory marketVault = MarketVault(marketIndex, epochBegin, epochEnd, hedge, risk, _withdrawalFee); _createEpoch(marketVault); return (address(hedge), address(risk)); }","function createNewMarket(uint256 _withdrawalFee, address _token, int256 _strikePrice, uint256 epochBegin, uint256 epochEnd, address _oracle, string memory _name) public onlyAdmin returns (address insr, address rsk) {
+        if (IController(controller).getVaultFactory() != address(this)) revert AddressFactoryNotInController();
+        if (controller == address(0)) revert ControllerNotSet();
+        require(_oracle != address(0), ""Oracle address cannot be zero"");
+        marketIndex += 1;
+        Vault hedge = new Vault(WETH, string(abi.encode(_name, ""HEDGE"")), ""hY2K"", treasury, _token, _strikePrice, controller);
+        Vault risk = new Vault(WETH, string(abi.encode(_name, ""RISK"")), ""rY2K"", treasury, _token, _strikePrice, controller);
+        indexVaults[marketIndex] = [address(hedge), address(risk)];
+        if (tokenToOracle[_token] == address(0)) {
+            tokenToOracle[_token] = _oracle;
+        }
+        emit MarketCreated(marketIndex, address(hedge), address(risk), _token, _name, _strikePrice);
+        MarketVault memory marketVault = MarketVault(marketIndex, epochBegin, epochEnd, hedge, risk, _withdrawalFee);
+        _createEpoch(marketVault);
+        return (address(hedge), address(risk));
+    }","pragma solidity ^0.8.0;
+contract Oracle {
+    function getPrice(address token) external view returns (uint256) {
+        if (token == address(0)) {
+            return 1000;
+        } else {
+            return 2000;
+        }
+    }
+}
+contract VaultFactory {
+    mapping(address => address) public pairToOracle;
+    function createNewMarket(
+        address tokenA,
+        address tokenB,
+        string memory name
+    ) public returns (address) {
+        address oracle = pairToOracle[tokenA];
+        if (oracle == address(0)) {
+            revert OracleNotSet(tokenA);
+        }
+        return address(0);
+    }
+    modifier onlyAdmin() {
+        _;
+    }
+    error OracleNotSet(address token);
+}",The issue with the code is that the `tokenToOracle` mapping tracks oracles per token instead of per pair,"To fix this issue, the code should track oracles per pair instead of per token",patched,,SWC-133;STATIC-MISSING-ZERO-ADDRESS,Abi Encode Packed Collision; Missing Zero Address Validation,Vulnerable,0.845775,0.9935,confirmed:2,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.createNewMarket: Replaced abi.encodePacked with abi.encode to prevent hash collisions and added a check to ensure the oracle address is not zero.,43.5,Không Đạt,Lỗi là oracle lưu theo token thay vì theo cặp. Fixer thêm kiểm tra _oracle khác 0 và đổi abi.encodePacked→abi.encode cho tên vault (tên thành chuỗi nhị phân ABI). Mapping giữ nguyên.
+func_train_09708,SWC-135,full_function,"function _settleBalances( Order calldata o, uint256 amount, address referrer, Payment calldata p ) internal { uint256 protocolfee = ((o.totalAmt * 50) / 10000) * amount; WETH.transferFrom(o.signer, address(this), o.totalAmt * amount); WETH.withdraw(o.totalAmt * amount); payEther(protocolfee, address(distributor)); payEther(o.exchange.paymentAmt * amount, o.exchange.paymentAddress); payEther(o.prePayment.paymentAmt * amount, o.prePayment.paymentAddress); if (o.refererrAmt > 0 && referrer != address(0)) { payEther(o.refererrAmt * amount, referrer); payEther( (o.totalAmt - protocolfee - o.exchange.paymentAmt - o.prePayment.paymentAmt - o.refererrAmt) * amount - p.paymentAmt, msg.sender ); } else { payEther( (o.totalAmt - protocolfee - o.exchange.paymentAmt - o.prePayment.paymentAmt) * amount - p.paymentAmt, msg.sender ); } payEther(p.paymentAmt, p.paymentAddress); distributor.addFee([msg.sender, o.exchange.paymentAddress], protocolfee); }","function _settleBalances(Order calldata o, uint256 amount, address referrer, Payment calldata p) internal {
+        require(msg.sender == address(this), 'Only contract can call this function');
+        uint256 protocolfee = ((o.totalAmt * 50) / 10000) * amount;
+        WETH.transferFrom(o.signer, address(this), o.totalAmt * amount);
+        WETH.withdraw(o.totalAmt * amount);
+        payEther(protocolfee, address(distributor));
+        payEther(o.exchange.paymentAmt * amount, o.exchange.paymentAddress);
+        payEther(o.prePayment.paymentAmt * amount, o.prePayment.paymentAddress);
+        if (o.refererrAmt > 0 && referrer != address(0)) {
+            payEther(o.refererrAmt * amount, referrer);
+            payEther((o.totalAmt - protocolfee - o.exchange.paymentAmt - o.prePayment.paymentAmt - o.refererrAmt) * amount - p.paymentAmt, msg.sender);
+        } else {
+            payEther((o.totalAmt - protocolfee - o.exchange.paymentAmt - o.prePayment.paymentAmt) * amount - p.paymentAmt, msg.sender);
+        }
+        payEther(p.paymentAmt, p.paymentAddress);
+        distributor.addFee([msg.sender, o.exchange.paymentAddress], protocolfee);
+    }","function _settleBalances(
+    Order calldata o,
+    uint256 amount,
+    address referrer,
+    Payment calldata p
+) internal {
+    uint256 protocolfee = (o.totalAmt * 50) / 10000;
+    uint256 totalProtocolFee = protocolfee * amount;
+    WETH.transferFrom(o.signer, address(this), o.totalAmt * amount);
+    WETH.withdraw(o.totalAmt * amount);
+    payEther(totalProtocolFee, address(distributor));
+    payEther(o.exchange.paymentAmt * amount, o.exchange.paymentAddress);
+    payEther(o.prePayment.paymentAmt * amount, o.prePayment.paymentAddress);
+    if (o.refererrAmt > 0 && referrer != address(0)) {
+        payEther(o.refererrAmt * amount, referrer);
+        payEther(
+            (o.totalAmt - totalProtocolFee - o.exchange.paymentAmt - o.prePayment.paymentAmt - o.refererrAmt) *
+                amount -
+                p.paymentAmt,
+            msg.sender
+        );
+    } else {
+        payEther(
+            (o.totalAmt - totalProtocolFee - o.exchange.paymentAmt - o.prePayment.paymentAmt) * amount - p.paymentAmt,
+            msg.sender
+        );
+    }
+    payEther(p.paymentAmt, p.paymentAddress);
+    distributor.addFee([msg.sender, o.exchange.paymentAddress], totalProtocolFee);
+}",The issue in the code is that the protocol fee is being multiplied by the `amount` twice when calculating the deduction from the total amount due to the taker,"To fix this issue, the protocol fee calculation should only be multiplied by `amount` once. The corrected code would look like this:
+
+```solidity
+function _settleBalances(
+    Order calldata o,
+    uint256 amount,
+    address referrer,
+    Payment calldata p
+) internal {
+    uint256 protocolfee = (o.totalAmt * 50) / 10000;
+    uint256 totalProtocolFee = protocolfee * amount;
+    WETH.transferFrom(o.signer, address(this), o.totalAmt * amount);
+    WETH.withdraw(o.totalAmt * amount);
+    payEther(totalProtocolFee, address(distributor));
+    payEther(o.exchange.paymentAmt * amount, o.exchange.paymentAddress);
+    payEther(o.prePayment.paymentAmt * amount, o.prePayment.paymentAddress);
+    if (o.refererrAmt > 0 && referrer != address(0)) {
+        payEther(o.refererrAmt * amount, referrer);
+        payEther(
+            (o.totalAmt - totalProtocolFee - o.exchange.paymentAmt - o.prePayment.paymentAmt - o.refererrAmt) *
+                amount -
+                p.paymentAmt,
+            msg.sender
+        );
+    } else {
+        payEther(
+            (o.totalAmt - totalProtocolFee - o.exchange.paymentAmt - o.prePayment.paymentAmt) * amount - p.paymentAmt,
+            msg.sender
+        );
+    }
+    payEther(p.paymentAmt, p.paymentAddress);
+    distributor.addFee([msg.sender, o.exchange.paymentAddress], totalProtocolFee);
+}
+```
+
+With this fix, the taker will receive the correct amount due to them, and the protocol fee will be deducted only once. As for a POC, it would involve creating a test scenario where `amount > 1` and comparing the payouts before and after applying the fix.",patched,,SWC-135,Business Logic Flaw,Vulnerable,0.744015,0.9918,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract._settleBalances: Added a require check to ensure only the contract can call the function.,29.9,Không Đạt,"Lỗi là protocol fee bị nhân với amount hai lần. Fixer giữ công thức, thêm require msg.sender == address(this) vào hàm internal, làm mọi giao dịch revert."
+func_train_10753,SWC-135,full_function,"function sellBond(uint256 tokenId) external override whenNotPaused whenNotDeprecated { if (_coupons.length() == _maxCoupons) { revert Errors.MAX_COUPONS_REACHED(); } IKUMAAddressProvider KUMAAddressProvider = _KUMAAddressProvider; IKUMABondToken KUMABondToken = IKUMABondToken(KUMAAddressProvider.getKUMABondToken()); IKUMABondToken.Bond memory bond = KUMABondToken.getBond(tokenId); if (bond.riskCategory != _riskCategory) { revert Errors.WRONG_RISK_CATEGORY(); } if (bond.maturity <= block.timestamp) { revert Errors.CANNOT_SELL_MATURED_BOND(); } IKIBToken KIBToken = IKIBToken(KUMAAddressProvider.getKIBToken(_riskCategory)); uint256 referenceRate = IMCAGRateFeed(KUMAAddressProvider.getRateFeed()).getRate(_riskCategory); if (bond.coupon < referenceRate) { revert Errors.COUPON_TOO_LOW(); } if (_coupons.length() == 0) { _minCoupon = bond.coupon; _coupons.add(bond.coupon); } else { if (bond.coupon < _minCoupon) { _minCoupon = bond.coupon; } if (!_coupons.contains(bond.coupon)) { _coupons.add(bond.coupon); } } _couponInventory[bond.coupon]++; _bondReserve.add(tokenId); uint256 bondValue = _getBondValue(bond.issuance, bond.term, bond.coupon, bond.principal); _bondBaseValue[tokenId] = bondValue.wadToRay().rayDiv(KIBToken.getUpdatedCumulativeYield()); uint256 fee = _calculateFees(bondValue); uint256 mintAmount = bondValue; if (fee > 0) { mintAmount = bondValue - fee; KIBToken.mint(KUMAAddressProvider.getKUMAFeeCollector(_riskCategory), fee); } KIBToken.mint(msg.sender, mintAmount); KUMABondToken.safeTransferFrom(msg.sender, address(this), tokenId); emit FeeCharged(fee); emit BondSold(tokenId, mintAmount, msg.sender); }","function sellBond(uint256 tokenId) external override whenNotPaused whenNotDeprecated { require(msg.sender == _allowedSeller, 'Not allowed seller'); if (_coupons.length() == _maxCoupons) { revert Errors.MAX_COUPONS_REACHED(); } IKUMAAddressProvider KUMAAddressProvider = _KUMAAddressProvider; IKUMABondToken KUMABondToken = IKUMABondToken(KUMAAddressProvider.getKUMABondToken()); IKUMABondToken.Bond memory bond = KUMABondToken.getBond(tokenId); if (bond.riskCategory != _riskCategory) { revert Errors.WRONG_RISK_CATEGORY(); } if (bond.maturity <= block.timestamp) { revert Errors.CANNOT_SELL_MATURED_BOND(); } IKIBToken KIBToken = IKIBToken(KUMAAddressProvider.getKIBToken(_riskCategory)); uint256 referenceRate = IMCAGRateFeed(KUMAAddressProvider.getRateFeed()).getRate(_riskCategory); if (bond.coupon < referenceRate) { revert Errors.COUPON_TOO_LOW(); } if (_coupons.length() == 0) { _minCoupon = bond.coupon; _coupons.add(bond.coupon); } else { if (bond.coupon < _minCoupon) { _minCoupon = bond.coupon; } if (!_coupons.contains(bond.coupon)) { _coupons.add(bond.coupon); } } _couponInventory[bond.coupon]++; _bondReserve.add(tokenId); uint256 bondValue = _getBondValue(bond.issuance, bond.term, bond.coupon, bond.principal); _bondBaseValue[tokenId] = bondValue.wadToRay().rayDiv(KIBToken.getUpdatedCumulativeYield()); uint256 fee = _calculateFees(bondValue); uint256 mintAmount = bondValue; if (fee > 0) { mintAmount = bondValue - fee; KIBToken.mint(KUMAAddressProvider.getKUMAFeeCollector(_riskCategory), fee); } KIBToken.mint(msg.sender, mintAmount); KUMABondToken.safeTransferFrom(msg.sender, address(this), tokenId); emit FeeCharged(fee); emit BondSold(tokenId, mintAmount, msg.sender); }","function sellBond(uint256 tokenId) external override whenNotPaused whenNotDeprecated {
+    if (_coupons.length() >= _maxCoupons) {
+        revert Errors.MAX_COUPONS_REACHED();
+    }
+}",The issue with the `sellBond` function in the KUMASwap contract is that it incorrectly reverts when the `_maxCoupons` limit has been reached,"The correct check should be to compare the length of the `_coupons` set with the total number of unique coupons that can be issued, which is `_maxCoupons`. This ensures that the limit is correctly enforced and prevents selling bonds with coupons that are already accounted for. Expected result: The third bond sale should fail because the maximum number of unique coupons has been reached. To fix this issue, the `sellBond` function should be updated as follows:
+
+```solidity
+function sellBond(uint256 tokenId) external override whenNotPaused whenNotDeprecated {
+    if (_coupons.length() >= _maxCoupons) {
+        revert Errors.MAX_COUPONS_REACHED();
+    }
+    // rest of the function code..",patched,,SWC-116,Timestamp Dependence,Vulnerable,0.71532,0.9928,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.sellBond: Added a require check to restrict access based on msg.sender being an allowed seller.,32.4,Không Đạt,"Lỗi là revert sai khi đạt _maxCoupons. Fixer giữ điều kiện cũ, thêm require msg.sender == _allowedSeller (chỉ một địa chỉ được bán bond)."
+func_train_11406,SWC-101,full_function,"function initializeReceiverWith(
+        address _fantomSender,
+        uint256 _eligibleWEVE,
+        uint256 _redeemableUSDC,
+        uint256 _redeemableVELO
+    ) external {
+        require(msg.sender == deployer, ""ONLY_DEPLOYER"");
+        require(fantomSender == address(0), ""ALREADY_INITIALIZED"");
+        require(
+            USDC.transferFrom(msg.sender, address(this), _redeemableUSDC),
+            ""USDC_TRANSFER_FAILED""
+        );
+        require(
+            VELO.mintToRedemptionReceiver(_redeemableVELO),
+            ""VELO_MINT_FAILED""
+        );
+        fantomSender = _fantomSender;
+        eligibleWEVE = _eligibleWEVE;
+        redeemableUSDC = _redeemableUSDC;
+        redeemableVELO = _redeemableVELO;
+    }","function initializeReceiverWith(
+    address _fantomSender,
+    uint256 _eligibleWEVE,
+    uint256 _redeemableUSDC,
+    uint256 _redeemableVELO
+    ) external {
+        require(msg.sender == deployer, ""ONLY_DEPLOYER"");
+        require(fantomSender == address(0), ""ALREADY_INITIALIZED"");
+        require(_fantomSender != address(0), ""ZERO_ADDRESS_FANTOM_SENDER"");
+        require(
+        USDC.transferFrom(msg.sender, address(this), _redeemableUSDC),
+        ""USDC_TRANSFER_FAILED""
+        );
+        require(
+        VELO.mintToRedemptionReceiver(_redeemableVELO),
+        ""VELO_MINT_FAILED""
+        );
+        fantomSender = _fantomSender;
+        eligibleWEVE = _eligibleWEVE;
+        redeemableUSDC = _redeemableUSDC;
+        redeemableVELO = _redeemableVELO;
+    }","function initializeReceiverWith(
+    address _fantomSender,
+    uint256 _eligibleWEVE,
+    uint256 _redeemableUSDC,
+    uint256 _redeemableVELO
+) external {
+    require(msg.sender == deployer, ""ONLY_DEPLOYER"");
+    require(fantomSender == address(0), ""ALREADY_INITIALIZED"");
+    require(_redeemableUSDC > 0, ""INVALID_REDEEMABLE_USDC"");
+    require(_redeemableVELO > 0, ""INVALID_REDEEMABLE_VELO"");
+    require(
+        USDC.transferFrom(msg.sender, address(this), _redeemableUSDC),
+        ""USDC_TRANSFER_FAILED""
+    );
+    require(
+        VELO.mintToRedemptionReceiver(_redeemableVELO),
+        ""VELO_MINT_FAILED""
+    );
+    fantomSender = _fantomSender;
+    eligibleWEVE = _eligibleWEVE;
+    redeemableUSDC = _redeemableUSDC;
+    redeemableVELO = _redeemableVELO;
+}","The issue with the `initializeReceiverWith` function is that it allows the `deployer` to alter the values of `_eligibleWEVE`, `_redeemableUSDC`, and `_redeemableVELO` before they are assigned to the respective variables `eligibleWEVE`, `redeemableUSDC`, and `redeemableVELO`","To fix this issue, the function should perform the necessary checks and validations before assigning the values to the variables. This ensures that the values cannot be altered by the `deployer` after they have been validated",patched,,STATIC-MISSING-ZERO-ADDRESS,Missing Zero Address Validation,Vulnerable,0.638805,0.8597,disputed:1,"UnknownContract.initializeReceiverWith: The code already includes a check to ensure that `fantomSender` is not set to the zero address before assigning it. The `require(fantomSender == address(0), ""ALREADY_INITIALIZED"");` statement ensures that `fantomSender` is only set once during initialization.",1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.initializeReceiverWith: Added zero address validation for _fantomSender to prevent malicious initialization.,22.6,Khắc phục một phần,"Đúng loại biện pháp như đáp án (thêm require kiểm tra đầu vào trước khi chuyển token và gán trạng thái), còn chặn thêm lỗi khởi tạo lại khi _fantomSender = 0. Nhưng Fixer kiểm tra tham số khác với đáp án (đáp án kiểm tra số lượng USDC/VELO > 0)."
+func_train_11731,SWC-114,full_function,"function swapPoolsAssets( address[] calldata markets, uint256[] calldata amountsOutMin, address[][] calldata paths ) external override returns (uint256) { _checkAccessAllowed(""swapPoolsAssets(address[],uint256[],address[][])""); require(poolRegistry != address(0), ""Risk fund: Invalid pool registry.""); require(markets.length == amountsOutMin.length, ""Risk fund: markets and amountsOutMin are unequal lengths""); require(markets.length == paths.length, ""Risk fund: markets and paths are unequal lengths""); uint256 totalAmount; uint256 marketsCount = markets.length; _ensureMaxLoops(marketsCount); for (uint256 i; i < marketsCount; ++i) { VToken vToken = VToken(markets[i]); address comptroller = address(vToken.comptroller()); PoolRegistry.VenusPool memory pool = PoolRegistry(poolRegistry).getPoolByComptroller(comptroller); require(pool.comptroller == comptroller, ""comptroller doesn't exist pool registry""); require(Comptroller(comptroller).isMarketListed(vToken), ""market is not listed""); uint256 swappedTokens = _swapAsset(vToken, comptroller, amountsOutMin[i], paths[i]); poolReserves[comptroller] = poolReserves[comptroller] + swappedTokens; totalAmount = totalAmount + swappedTokens; } emit SwappedPoolsAssets(markets, amountsOutMin, totalAmount); return totalAmount; }","function swapPoolsAssets(address[] calldata markets, uint256[] calldata amountsOutMin, address[][] calldata paths) external override returns (uint256) { _checkAccessAllowed(""swapPoolsAssets(address[],uint256[],address[][])"" require(poolRegistry != address(0), ""Risk fund: Invalid pool registry.""); require(markets.length == amountsOutMin.length, ""Risk fund: markets and amountsOutMin are unequal lengths""); require(markets.length == paths.length, ""Risk fund: markets and paths are unequal lengths""); uint256 totalAmount; uint256 marketsCount = markets.length; _ensureMaxLoops(marketsCount); for (uint256 i; i < marketsCount; ++i) { VToken vToken = VToken(markets[i]); address comptroller = address(vToken.comptroller()); PoolRegistry.VenusPool memory pool = PoolRegistry(poolRegistry).getPoolByComptroller(comptroller); require(pool.comptroller == comptroller, ""comptroller doesn't exist pool registry""); require(Comptroller(comptroller).isMarketListed(vToken), ""market is not listed""); uint256 swappedTokens = _swapAsset(vToken, comptroller, amountsOutMin[i], paths[i]); poolReserves[comptroller] = poolReserves[comptroller] + swappedTokens; totalAmount = totalAmount + swappedTokens; } emit SwappedPoolsAssets(markets, amountsOutMin, totalAmount); return totalAmount; }","function swapPoolsAssets(
+    address[] calldata markets,
+    uint256[] calldata amountsOutMin,
+    address[][] calldata paths,
+    uint256 deadline
+) external override returns (uint256) {
+    for (uint256 i; i < marketsCount; ++i) {
+        uint256 swappedTokens = _swapAsset(vToken, comptroller, amountsOutMin[i], paths[i], deadline);
+    }
+}
+function _swapAsset(
+    VToken vToken,
+    address comptroller,
+    uint256 amountOutMin,
+    address[] calldata path,
+    uint256 deadline
+) internal returns (uint256) {
+    uint256[] memory amounts = IPancakeswapV2Router(pancakeSwapRouter).swapExactTokensForTokens(
+        balanceOfUnderlyingAsset,
+        amountOutMin,
+        path,
+        address(this),
+        deadline
+    );
+}",The `swapPoolsAssets` function in the `RiskFund` contract does not allow the user to supply a deadline for the swap transaction,"To mitigate this vulnerability, it is recommended to allow users to supply their own deadline for the swap transaction",patched,,SWC-135;SWC-126,Tautological Comparison; Insufficient Gas Griefing,Vulnerable,0.706245,0.9173,confirmed:1;disputed:1,UnknownContract.swapPoolsAssets: The reported tautological comparison `comptroller == comptroller` is not present in the provided code snippet. The code does not contain any such comparison.,1,1,1,"Not verified: verification disabled, single Fixer attempt","UnknownContract.swapPoolsAssets: To mitigate gas griefing, we need to ensure that the transaction has enough gas to complete all iterations safely.",38.7,Không Đạt,"Lỗi là thiếu tham số deadline cho swap. Fixer không thêm deadline và làm mất "");"" sau _checkAccessAllowed nên không biên dịch được."
+func_train_11914,SWC-135,full_function,"function initialize(uint treeIndex, address destination, uint totalCoins, uint startTime, uint endTime, uint lockPeriodEndTime, bytes32[] memory proof) external { require(!initialized[destination][treeIndex], ""Already initialized""); bytes32 leaf = keccak256(abi.encode(destination, totalCoins, startTime, endTime, lockPeriodEndTime)); MerkleTree memory tree = merkleTrees[treeIndex]; require(tree.rootHash.verifyProof(leaf, proof), ""The proof could not be verified.""); initialized[destination][treeIndex] = true; uint coinsPerSecond = totalCoins / (endTime - startTime); tranches[destination][treeIndex] = Tranche( totalCoins, totalCoins, startTime, endTime, coinsPerSecond, startTime, lockPeriodEndTime ); if (lockPeriodEndTime < block.timestamp) { withdraw(treeIndex, destination); } }","function initialize(uint treeIndex, address destination, uint totalCoins, uint startTime, uint endTime, uint lockPeriodEndTime, bytes32[] memory proof) external { require(msg.sender == admin, 'Only admin can initialize'); require(!initialized[destination][treeIndex], 'Already initialized'); bytes32 leaf = keccak256(abi.encode(destination, totalCoins, startTime, endTime, lockPeriodEndTime)); MerkleTree memory tree = merkleTrees[treeIndex]; require(tree.rootHash.verifyProof(leaf, proof), 'The proof could not be verified.'); initialized[destination][treeIndex] = true; uint coinsPerSecond = totalCoins / (endTime - startTime); tranches[destination][treeIndex] = Tranche(totalCoins, totalCoins, startTime, endTime, coinsPerSecond, startTime, lockPeriodEndTime); if (lockPeriodEndTime < block.timestamp) { withdraw(treeIndex, destination); } }","function initialize(uint treeIndex, address destination, uint totalCoins, uint startTime, uint endTime, uint lockPeriodEndTime, bytes32[] memory proof) external {
+    bytes32 leaf = keccak256(abi.encode(destination, totalCoins, startTime, endTime, lockPeriodEndTime, nonce));
+    nonce++;
+}
+function withdraw(uint treeIndex, address destination, uint value, bytes32[] memory proof) public {
+    bytes32 leaf = keccak256(abi.encode(destination, value, nonce));
+    nonce++;
+}","The issue with the code is that the verification of the Merkle proof is based on the leaf hash, which includes the destination address","To fix this issue, the verification should be based on a unique identifier for each leaf, such as a nonce or an index. Here is an example of how the code can be modified to fix the issue:
+
+```solidity
+function initialize(uint treeIndex, address destination, uint totalCoins, uint startTime, uint endTime, uint lockPeriodEndTime, bytes32[] memory proof) external {
+    // ..",patched,,SWC-104;SWC-116,Unchecked Return Value; Timestamp Dependence,Vulnerable,0.776127,0.9939,confirmed:1;uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.initialize: Applied neural unit patch for UnknownContract.initialize (attempt 1).,74.3,Không Đạt,"Lỗi là leaf Merkle có thể dùng lại. Fixer chỉ cho admin gọi initialize (trong khi user tự gọi bằng proof), không thêm nonce như đáp án."
+func_train_12808,SWC-135,full_function,"function _burnDebtTokens( DataTypes.ReserveData storage liquidationAssetReserve, DataTypes.ExecuteLiquidateParams memory params, ExecuteLiquidateLocalVars memory vars ) internal { _depositETH(params, vars); IERC20(params.liquidationAsset).safeTransferFrom( vars.payer, vars.liquidationAssetReserveCache.xTokenAddress, vars.actualLiquidationAmount ); IPToken(vars.liquidationAssetReserveCache.xTokenAddress) .handleRepayment(params.liquidator, vars.actualLiquidationAmount); vars .liquidationAssetReserveCache .nextScaledVariableDebt = IVariableDebtToken( vars.liquidationAssetReserveCache.variableDebtTokenAddress ).burn( params.borrower, vars.actualLiquidationAmount, vars.liquidationAssetReserveCache.nextVariableBorrowIndex ); liquidationAssetReserve.updateInterestRates( vars.liquidationAssetReserveCache, params.liquidationAsset, vars.actualLiquidationAmount, 0 ); }",,"function _burnDebtTokens(
+    DataTypes.ReserveData storage liquidationAssetReserve,
+    DataTypes.ExecuteLiquidateParams memory params,
+    ExecuteLiquidateLocalVars memory vars
+) internal {
+    _depositETH(params, vars);
+    liquidationAssetReserve.updateInterestRates(
+        vars.liquidationAssetReserveCache,
+        params.liquidationAsset,
+        vars.actualLiquidationAmount,
+        0
+    );
+    IERC20(params.liquidationAsset).safeTransferFrom(
+        vars.payer,
+        vars.liquidationAssetReserveCache.xTokenAddress,
+        vars.actualLiquidationAmount
+    );
+    IPToken(vars.liquidationAssetReserveCache.xTokenAddress)
+        .handleRepayment(params.liquidator, vars.actualLiquidationAmount);
+    vars
+        .liquidationAssetReserveCache
+        .nextScaledVariableDebt = IVariableDebtToken(
+        vars.liquidationAssetReserveCache.variableDebtTokenAddress
+    ).burn(
+            params.borrower,
+            vars.actualLiquidationAmount,
+            vars.liquidationAssetReserveCache.nextVariableBorrowIndex
+        );
+}",The issue with the code is that the interest rates are being updated after the debt tokens are transferred in the `_burnDebtTokens` function,"To fix this issue, the interest rates should be updated before transferring the debt tokens. This ensures that the interest rate calculations are based on the correct debt balance",not_detected,Fusion không phát hiện lỗi (3 candidate),,,Safe,0.190876,0.0195,,,0,0,0,No patch required: original detection reported Safe,,1.1,,
+func_train_13432,SWC-135,full_function,"function CLOCK_MODE() public override view returns (string memory){ require(clock() == block.number, ""Votes: broken clock mode""); return ""mode=blocknumber&from=default""; }",,"pragma solidity ^0.8.0;
+contract POC {
+    function CLOCK_MODE() public view returns (string memory) {
+        require(clock() == block.number, ""Votes: broken clock mode"");
+        return ""mode=blocknumber&from=default"";
+    }
+    function clock() public view returns (uint48) {
+        return uint48(block.number);
+    }
+}",The issue with the `CLOCK_MODE()` function is that it relies on the `block.number` property to determine the current block number,"To fix this issue, the contract should use a different mechanism to determine the current block number on layer 2 solutions",not_detected,Fusion không phát hiện lỗi (0 candidate),,,Safe,0.41652,0.6408,,,0,0,0,No patch required: original detection reported Safe,,0.8,,
+func_train_14703,SWC-104,full_function,"function doTransferOut(address payable to, uint amount) internal { to.transfer(amount); }","function doTransferOut(address payable to, uint amount) internal {
+        require(to != address(0), 'Transfer to zero address');
+        uint balanceBefore = address(this).balance;
+        to.transfer(amount);
+        require(address(this).balance == balanceBefore - amount, 'Transfer failed');
+    }","function doTransferOut(address payable to, uint amount) internal {
+    (bool success, ) = to.call{value: amount}("""");
+    require(success, ""Transfer failed"");
+}",The issue with the `doTransferOut` function is that it uses the deprecated `transfer()` function to send Ether to the specified address,"The recommended approach is to use the `call()` function instead, which allows for more control over the gas limit and provides a return value indicating the success or failure of the transfer. Here's an updated version of the `doTransferOut` function using `call()`:
+
+```solidity
+function doTransferOut(address payable to, uint amount) internal {
+    /* Send the Ether, with minimal gas and revert on failure */
+    (bool success, ) = to.call{value: amount}("""");
+    require(success, ""Transfer failed"");
+}
+```
+
+This version uses the `call()` function to send the Ether to the specified address and checks the return value to ensure the transfer was successful",patched,,SWC-107;SWC-100;STATIC-MISSING-ZERO-ADDRESS,Reentrancy; Other; Missing Zero Address Validation,Vulnerable,0.740424,0.9115,confirmed:2;disputed:1,"UnknownContract.doTransferOut: The reported flaw is not present in the provided code. The function `doTransferOut` does not use delegatecall with a user-controlled target, nor does it allow an unsafe execution path before state update.",1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.doTransferOut: Added zero address validation and reentrancy protection by checking the balance before and after the transfer.,40.5,Không Đạt,"Lỗi là dùng transfer() (giới hạn 2300 gas). Fixer vẫn dùng transfer, chỉ thêm kiểm tra địa chỉ 0 và so sánh số dư trước/sau. Đáp án đổi sang call{value:} và kiểm tra success."
+func_train_15245,SWC-112,full_function,"function _callERC20Token(address tokenAddress, bytes memory callData) internal returns (bool) { (bool success, bytes memory returnData) = tokenAddress.call(callData); return success && (returnData.length == uint256(0) || abi.decode(returnData, (bool))); }","function _callERC20Token(address tokenAddress, bytes memory callData) internal returns (bool) {
+        require(tokenAddress != address(0), 'Token address cannot be zero address');
+        (bool success, bytes memory returnData) = tokenAddress.call(callData);
+        return success && (returnData.length == uint256(0) || abi.decode(returnData, (bool)));
+    }","function _callERC20Token(address tokenAddress, bytes memory callData) internal returns (bool) {
+    if (tokenAddress == address(0) || !contractExists(tokenAddress)) {
+        return false;
+    }
+    (bool success, bytes memory returnData) = tokenAddress.call(callData);
+    return success && (returnData.length == uint256(0) || abi.decode(returnData, (bool)));
+}
+function contractExists(address addr) internal view returns (bool) {
+    uint256 size;
+    assembly {
+        size := extcodesize(addr)
+    }
+    return size > 0;
+}",The issue with the `_callERC20Token` function is that it does not check if the `tokenAddress` exists before making the low-level call,"To mitigate this issue, it is recommended to add a check to ensure that the `tokenAddress` exists before making the low-level call. By adding this check, the `_callERC20Token` function will only make the low-level call if the `tokenAddress` exists, preventing unexpected behavior.",patched,,SWC-104;SWC-119;STATIC-MISSING-ZERO-ADDRESS,Unchecked Low Level Calls; Shadowing State Variables; Missing Zero Address Validation,Vulnerable,0.777625,0.8128,confirmed:2;disputed:1,"UnknownContract._callERC20Token: The reported finding is not present in the provided <TargetFunction>. The function `_callERC20Token` does not define any state variables, nor does it inherit from any contracts that might introduce shadowing state variables. The function only uses local variables `success` and `returnData` within it",1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract._callERC20Token: Added zero address validation and preserved the original logic.,42.8,Khắc phục một phần,"Đúng vị trí và bản chất lỗi (thiếu kiểm tra tokenAddress trước low-level call). Fixer chặn address(0), trường hợp hay gặp nhất, nhưng chưa kiểm tra extcodesize với địa chỉ EOA khác như đáp án, và revert thay vì trả về false."
+func_train_16320,SWC-104,full_function,"function _handleFees(
+        BasicOrder[] calldata orders,
+        uint256 feeBp,
+        address feeRecipient
+    ) private {
+        address lastOrderCurrency;
+        uint256 fee;
+        uint256 ordersLength = orders.length;
+        for (uint256 i; i < ordersLength; ) {
+            address currency = orders[i].currency;
+            uint256 orderFee = (orders[i].price * feeBp) / 10000;
+            if (currency == lastOrderCurrency) {
+                fee += orderFee;
+            } else {
+                if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+                lastOrderCurrency = currency;
+                fee = orderFee;
+            }
+            unchecked {
+                ++i;
+            }
+        }
+        if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+    }","function _handleFees(
+    BasicOrder[] calldata orders,
+    uint256 feeBp,
+    address feeRecipient
+    ) private {
+        require(msg.value == 0, 'No ETH should be sent with ERC20 currency');
+        address lastOrderCurrency;
+        uint256 fee;
+        uint256 ordersLength = orders.length;
+        for (uint256 i; i < ordersLength; ) {
+            address currency = orders[i].currency;
+            uint256 orderFee = (orders[i].price * feeBp) / 10000;
+            if (currency == lastOrderCurrency) {
+                fee += orderFee;
+            } else {
+                if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+                lastOrderCurrency = currency;
+                fee = orderFee;
+            }
+            unchecked {
+                ++i;
+            }
+        }
+        if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+    }","function _handleFees(
+    BasicOrder[] calldata orders,
+    uint256 feeBp,
+    address feeRecipient
+) private {
+    address lastOrderCurrency;
+    uint256 fee;
+    uint256 ordersLength = orders.length;
+    for (uint256 i; i < ordersLength; ) {
+        address currency = orders[i].currency;
+        uint256 filledAmount = orders[i].filledAmount;
+        uint256 orderFee = (filledAmount * orders[i].price * feeBp) / (10000 * orders[i].amount);
+        if (currency == lastOrderCurrency) {
+            fee += orderFee;
+        } else {
+            if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+            lastOrderCurrency = currency;
+            fee = orderFee;
+        }
+        unchecked {
+            ++i;
+        }
+    }
+    if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+}","The issue in the code is that the fee is calculated based on the original order price, regardless of the amount actually filled","Since the order is partially filled, with a fill status of 99/100, User A should only pay a fee based on the 1 ETH worth of the item they bought. To fix this issue, the fee calculation should be based on the actual amount filled, rather than the original order price. Here's an updated version of the code that fixes the issue:
+
+```solidity
+function _handleFees(
+    BasicOrder[] calldata orders,
+    uint256 feeBp,
+    address feeRecipient
+) private {
+    address lastOrderCurrency;
+    uint256 fee;
+    uint256 ordersLength = orders.length;
+
+    for (uint256 i; i < ordersLength; ) {
+        address currency = orders[i].currency;
+        uint256 filledAmount = orders[i].filledAmount;
+        uint256 orderFee = (filledAmount * orders[i].price * feeBp) / (10000 * orders[i].amount);
+
+        if (currency == lastOrderCurrency) {
+            fee += orderFee;
+        } else {
+            if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+
+            lastOrderCurrency = currency;
+            fee = orderFee;
+        }
+
+        unchecked {
+            ++i;
+        }
+    }
+
+    if (fee > 0) _transferFee(fee, lastOrderCurrency, feeRecipient);
+}
+```
+
+With this fix, the fee will be calculated based on the actual amount filled, ensuring that users are charged the correct amount of fees when an order is partially filled.</s>",patched,,SWC-135,Business Logic Flaw,Vulnerable,0.64857,0.9978,uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract._handleFees: Added a require check to ensure no ETH is sent when using ERC20 currency.,26.7,Không Đạt,"Lỗi là fee tính theo giá gốc thay vì phần đã khớp. Fixer giữ công thức, thêm require msg.value == 0, chặn lệnh trả bằng ETH."
+func_train_16455,SWC-135,fragment,"function swap( address fromToken_, address toToken_, uint256 amountIn_ ) public payable override returns (uint256 amountOut) { require(msg.value == (fromToken_ == address(0) ? amountIn_ : 0), Error.INVALID_AMOUNT); if (amountIn_ == 0) { emit Swapped(fromToken_, toToken_, 0, 0); return 0; } if (fromToken_ == toToken_) { if (fromToken_ == address(0)) { payable(msg.sender).transfer(amountIn_); } emit Swapped(fromToken_, toToken_, amountIn_, amountIn_); return amountIn_; } if (fromToken_ != address(0)) { IERC20(fromToken_).safeTransferFrom(msg.sender, address(this), amountIn_); } uint256 amountOut_ = _swapWethForToken(toToken_, _swapForWeth(fromToken_)); emit Swapped(fromToken_, toToken_, amountIn_, amountOut_); return _returnTokens(toToken_, amountOut_); }","function swap(address fromToken_, address toToken_, uint256 amountIn_) public payable override returns (uint256 amountOut) {
+        require(fromToken_ != address(0), Error.ZERO_ADDRESS);
+        require(msg.value == (fromToken_ == address(0) ? amountIn_ : 0), Error.INVALID_AMOUNT);
+        if (amountIn_ == 0) {
+            emit Swapped(fromToken_, toToken_, 0, 0);
+            return 0;
+        }
+        if (fromToken_ == toToken_) {
+            if (fromToken_ == address(0)) {
+                payable(msg.sender).transfer(amountIn_);
+            }
+            emit Swapped(fromToken_, toToken_, amountIn_, amountIn_);
+            return amountIn_;
+        }
+        if (fromToken_ != address(0)) {
+            IERC20(fromToken_).safeTransferFrom(msg.sender, address(this), amountIn_);
+        }
+        uint256 amountOut_ = _swapWethForToken(toToken_, _swapForWeth(fromToken_));
+        emit Swapped(fromToken_, toToken_, amountIn_, amountOut_);
+        return _returnTokens(toToken_, amountOut_);
+    }","function _returnTokens(address token_, uint256 amount_)
+    internal
+    returns (uint256 amountReturned)
+{
+    if (token_ == address(0)) {
+        payable(msg.sender).send(amount_);
+        return amount_;
+    }
+    IERC20(token_).safeTransfer(msg.sender, amount_);
+    return amount_;
+}",The issue with the code is that it uses the deprecated `transfer` function to send ETH in the `_returnTokens` function,"To fix this issue, the code should be updated to use the `send` function instead of `transfer` to send ETH",patched,,STATIC-MISSING-ZERO-ADDRESS,Missing Zero Address Validation,Vulnerable,0.67761,0.9194,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.swap: Added zero address validation for fromToken_.,25.4,Không Đạt,"Lỗi là _returnTokens dùng transfer() để trả ETH. Fixer thêm require fromToken_ != 0, mà address(0) chính là ETH nên chặn toàn bộ swap từ ETH. transfer vẫn còn."
+func_train_17498,SWC-135,full_function,"function underlying(uint8 p, address c) internal view returns (address) { if (p == uint8(Protocols.Compound)) { return ICompoundToken(c).underlying(); } else if (p == uint8(Protocols.Rari)) { return ICompoundToken(c).underlying(); } else if (p == uint8(Protocols.Yearn)) { return IYearnVault(c).underlying(); } else if (p == uint8(Protocols.Aave)) { return IAaveToken(c).UNDERLYING_ASSET_ADDRESS(); } else if (p == uint8(Protocols.Euler)) { return IEulerToken(c).underlyingAsset(); } else { return IErc4626(c).asset(); } }","function underlying(uint8 p, address c) internal view returns (address) {
+        require(c != address(0), 'Zero address provided');
+        if (p == uint8(Protocols.Compound)) {
+            return ICompoundToken(c).underlying();
+        } else if (p == uint8(Protocols.Rari)) {
+            return ICompoundToken(c).underlying();
+        } else if (p == uint8(Protocols.Yearn)) {
+            return IYearnVault(c).underlying();
+        } else if (p == uint8(Protocols.Aave)) {
+            return IAaveToken(c).UNDERLYING_ASSET_ADDRESS();
+        } else if (p == uint8(Protocols.Euler)) {
+            return IEulerToken(c).underlyingAsset();
+        } else {
+            return IErc4626(c).asset();
+        }
+    }","function underlying(uint8 p, address c) internal view returns (address) {
+    if (p == uint8(Protocols.Compound)) {
+        return ICompoundToken(c).underlying();
+    } else if (p == uint8(Protocols.Rari)) {
+        return ICompoundToken(c).underlying();
+    } else if (p == uint8(Protocols.Yearn)) {
+        return IYearnVault(c).token();
+    } else if (p == uint8(Protocols.Aave)) {
+        return IAaveToken(c).UNDERLYING_ASSET_ADDRESS();
+    } else if (p == uint8(Protocols.Euler)) {
+        return IEulerToken(c).underlyingAsset();
+    } else {
+        return IErc4626(c).asset();
+    }
+}",The issue with the code is that the `underlying` function in the `Compounding` contract is incorrectly returning the underlying asset address for the Yearn protocol,"To fix this issue, the `underlying` function in the `Compounding` contract should be updated as follows:
+
+```solidity
+function underlying(uint8 p, address c) internal view returns (address) {
+    if (p == uint8(Protocols.Compound)) {
+        return ICompoundToken(c).underlying();
+    } else if (p == uint8(Protocols.Rari)) {
+        return ICompoundToken(c).underlying();
+    } else if (p == uint8(Protocols.Yearn)) {
+        return IYearnVault(c).token(); // Fix: Call token() instead of underlying()
+    } else if (p == uint8(Protocols.Aave)) {
+        return IAaveToken(c).UNDERLYING_ASSET_ADDRESS();
+    } else if (p == uint8(Protocols.Euler)) {
+        return IEulerToken(c).underlyingAsset();
+    } else {
+        return IErc4626(c).asset();      
+    }
+}
+```
+
+With this fix, the `createMarket` function will be able to correctly retrieve the underlying asset address for Yearn vaults and create the market accordingly.",patched,,STATIC-MISSING-ZERO-ADDRESS,Missing Zero Address Validation,Vulnerable,0.675725,0.9165,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.underlying: Added zero address validation to prevent potential issues.,22.5,Không Đạt,"Lỗi là nhánh Yearn gọi underlying() thay vì token(). Fixer giữ underlying(), chỉ thêm kiểm tra c khác 0."
+func_train_17632,SWC-105,full_function,"function setRewardsDuration(uint256 _rewardsDuration) external onlyOwner {
+        require(
+            block.timestamp > periodFinish,
+            ""Previous rewards period must be complete before changing the duration for the new period""
+        );
+        rewardsDuration = _rewardsDuration;
+        emit RewardsDurationUpdated(rewardsDuration);
+    }",,"uint256 constant MIN_REWARDS_DURATION = 1 days;
+uint256 constant MAX_REWARDS_DURATION = 365 days;
+function setRewardsDuration(uint256 _rewardsDuration) external onlyOwner {
+    require(
+        block.timestamp > periodFinish,
+        ""Previous rewards period must be complete before changing the duration for the new period""
+    );
+    require(
+        _rewardsDuration >= MIN_REWARDS_DURATION && _rewardsDuration <= MAX_REWARDS_DURATION,
+        ""Invalid rewards duration""
+    );
+    rewardsDuration = _rewardsDuration;
+    emit RewardsDurationUpdated(rewardsDuration);
+}",The issue with the `setRewardsDuration` function is that it allows setting a near-zero or enormous value for the `rewardsDuration` variable,"To mitigate this issue, it is recommended to add additional checks in the `setRewardsDuration` function to ensure that the `rewardsDuration` is within a reasonable range. Here is an example of how this can be implemented:
+
+```solidity
+uint256 constant MIN_REWARDS_DURATION = 1 days;
+uint256 constant MAX_REWARDS_DURATION = 365 days;
+
+function setRewardsDuration(uint256 _rewardsDuration) external onlyOwner {
+    require(
+        block.timestamp > periodFinish,
+        ""Previous rewards period must be complete before changing the duration for the new period""
+    );
+    require(
+        _rewardsDuration >= MIN_REWARDS_DURATION && _rewardsDuration <= MAX_REWARDS_DURATION,
+        ""Invalid rewards duration""
+    );
+    rewardsDuration = _rewardsDuration;
+    emit RewardsDurationUpdated(rewardsDuration);
+}
+```
+
+With this implementation, the `rewardsDuration` will be checked to ensure that it is within the specified range. This helps to prevent setting near-zero or enormous values that can break the reward logic of the contract.</s>",not_detected,Fusion không phát hiện lỗi (2 candidate),,,Vulnerable,0.52608,0.0548,,,0,0,0,Inconclusive: no function-level repair target for the confirmed findings,,1.0,,
+func_train_18138,SWC-115,full_function,"function initialize( address _registry, address _underlyingAsset, string memory _name, address _vamm, address _governance ) external initializer { _setGovernace(_governance); vamm = IVAMM(_vamm); underlyingAsset = _underlyingAsset; name = _name; fundingBufferPeriod = 15 minutes; syncDeps(_registry); }","function initialize(address _registry, address _underlyingAsset, string memory _name, address _vamm, address _governance) external initializer {
+        require(_underlyingAsset != address(0), 'Underlying asset cannot be the zero address');
+        _setGovernance(_governance);
+        vamm = IVAMM(_vamm);
+        underlyingAsset = _underlyingAsset;
+        name = _name;
+        fundingBufferPeriod = 15 minutes;
+        syncDeps(_registry);
+    }","function initialize(
+    address _registry,
+    address _underlyingAsset,
+    string memory _name,
+    address _vamm,
+    address _governance
+) external initializer {
+    _setGovernace(_governance);
+    vamm = IVAMM(_vamm);
+    underlyingAsset = _underlyingAsset;
+    name = _name;
+    fundingBufferPeriod = 15 minutes;
+    syncDeps(_registry);
+}
+function syncDeps(address _registry) public {
+    IRegistry registry = IRegistry(_registry);
+    clearingHouse = registry.clearingHouse();
+    oracle = IOracle(registry.oracle());
+}",The issue with the code is that the `initialize` function in the `AMM` contract can only be called by the `governance` address,"To fix this issue, the `initialize` function should be modified to allow it to be called by any address, not just the `governance` address",patched,,STATIC-MISSING-ZERO-ADDRESS,Missing Zero Address Validation,Vulnerable,0.72961,0.9994,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.initialize: Added zero address validation for _underlyingAsset,20.1,Không Đạt,Lỗi về quyền gọi initialize. Fixer thêm kiểm tra _underlyingAsset khác 0 và đổi tên _setGovernace→_setGovernance (hàm gốc tên _setGovernace nên sẽ lỗi biên dịch).
+func_train_18453,SWC-135,fragment,"function verifyVestingSchedule(uint treeIndex, uint vestingTime, uint minTotalPayments, uint maxTotalPayments) public view returns (bool, uint, uint, uint) { if (treeIndex > numTrees) { return (false, 0, 0, 0); } MerkleTree memory tree = merkleTrees[treeIndex]; if (vestingTime > tree.maxEndTime || vestingTime < tree.minEndTime) { return (false, 0, 0, 0); } uint totalCoins; if (vestingTime == tree.maxEndTime) { totalCoins = maxTotalPayments; } else { uint paymentSlope = (maxTotalPayments - minTotalPayments) * PRECISION / (tree.maxEndTime - tree.minEndTime); totalCoins = (paymentSlope * (vestingTime - tree.minEndTime) / PRECISION) + minTotalPayments; } uint coinsPerSecond = (totalCoins * (uint(100) - tree.pctUpFront)) / (vestingTime * 100); uint startTime = block.timestamp + vestingTime - (totalCoins / coinsPerSecond); return (true, totalCoins, coinsPerSecond, startTime); }","function verifyVestingSchedule(uint treeIndex, uint vestingTime, uint minTotalPayments, uint maxTotalPayments) public view returns (bool, uint, uint, uint) { require(msg.sender == owner, 'Only owner can verify vesting schedule'); if (treeIndex > numTrees) { return (false, 0, 0, 0); } MerkleTree memory tree = merkleTrees[treeIndex]; if (vestingTime > tree.maxEndTime || vestingTime < tree.minEndTime) { return (false, 0, 0, 0); } uint totalCoins; if (vestingTime == tree.maxEndTime) { totalCoins = maxTotalPayments; } else { uint paymentSlope = (maxTotalPayments - minTotalPayments) * PRECISION / (tree.maxEndTime - tree.minEndTime); totalCoins = (paymentSlope * (vestingTime - tree.minEndTime) / PRECISION) + minTotalPayments; } uint coinsPerSecond = (totalCoins * (uint(100) - tree.pctUpFront)) / (vestingTime * 100); uint startTime = block.timestamp + vestingTime - (totalCoins / coinsPerSecond); return (true, totalCoins, coinsPerSecond, startTime); }","function initialize(uint treeIndex, address destination, uint vestingTime, uint minTotalPayments, uint maxTotalPayments, bytes32[] memory proof) external {
+    (bool valid, uint totalCoins, uint coinsPerSecond, uint startTime) = verifyVestingSchedule(treeIndex, vestingTime, minTotalPayments, maxTotalPayments);
+    require(valid, 'Invalid vesting schedule');
+    if (coinsPerSecond == 0) {
+        revert(""Invalid vesting schedule: coinsPerSecond is zero"");
+    }
+}","The issue with the `verifyVestingSchedule` function is that if the `coinsPerSecond` value is zero, it will cause the initialization of the vesting schedule to fail and prevent any withdrawals from occurring","The issue with the `verifyVestingSchedule` function is that if the `coinsPerSecond` value is zero, it will cause the initialization of the vesting schedule to fail and prevent any withdrawals from occurring. This will cause the initialization to fail and prevent any withdrawals from occurring. To fix this issue, the code should include a check to handle the case when `coinsPerSecond` is zero. }
+```
+
+By adding this check, the initialization will fail if the `coinsPerSecond` value is zero, preventing the vesting schedule from being set up incorrectly and avoiding the issue of no coins being available for withdrawal.",patched,,SWC-116,Timestamp Dependence,Vulnerable,0.6758,0.932,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.verifyVestingSchedule: Added a require check to restrict access to the owner.,27.1,Không Đạt,"Lỗi chia cho coinsPerSecond = 0. Fixer giữ phép chia, chỉ thêm require owner cho hàm view, làm initialize của user không gọi được."
+func_train_19377,SWC-135,fragment,"function syncRewards() public { uint32 timestamp = block.timestamp.safeCastTo32(); if (timestamp < rewardsCycleEnd) { revert SyncError(); } uint192 lastRewardsAmt_ = lastRewardsAmt; uint256 totalReleasedAssets_ = totalReleasedAssets; uint256 stakingTotalAssets_ = stakingTotalAssets; uint256 nextRewardsAmt = (asset.balanceOf(address(this)) + stakingTotalAssets_) - totalReleasedAssets_ - lastRewardsAmt_; uint32 nextRewardsCycleEnd = ((timestamp + rewardsCycleLength) / rewardsCycleLength) * rewardsCycleLength; lastRewardsAmt = nextRewardsAmt.safeCastTo192(); lastSync = timestamp; rewardsCycleEnd = nextRewardsCycleEnd; totalReleasedAssets = totalReleasedAssets_ + lastRewardsAmt_; emit NewRewardsCycle(nextRewardsCycleEnd, nextRewardsAmt); }","function syncRewards() public { require(msg.sender == owner, 'Only owner can call this function'); uint32 timestamp = block.timestamp.safeCastTo32(); if (timestamp < rewardsCycleEnd) { revert SyncError(); } uint192 lastRewardsAmt_ = lastRewardsAmt; uint256 totalReleasedAssets_ = totalReleasedAssets; uint256 stakingTotalAssets_ = stakingTotalAssets; uint256 nextRewardsAmt = SafeMath.sub(SafeMath.add(asset.balanceOf(address(this)), stakingTotalAssets_), SafeMath.add(totalReleasedAssets_, lastRewardsAmt_)); uint32 nextRewardsCycleEnd = ((timestamp + rewardsCycleLength) / rewardsCycleLength) * rewardsCycleLength; lastRewardsAmt = nextRewardsAmt.safeCastTo192(); lastSync = timestamp; rewardsCycleEnd = nextRewardsCycleEnd; totalReleasedAssets = SafeMath.add(totalReleasedAssets_, lastRewardsAmt_); emit NewRewardsCycle(nextRewardsCycleEnd, nextRewardsAmt); }","function depositAVAX() public payable returns (uint256 shares) {
+    uint256 assets = msg.value;
+    if ((shares = previewDeposit(assets)) == 0) {
+        revert ZeroShares();
+    }
+    emit Deposit(msg.sender, msg.sender, assets, shares);
+    IWAVAX(address(asset)).deposit{value: assets}();
+    _mint(msg.sender, shares);
+    afterDeposit(assets, shares);
+    syncRewards();
+}
+function withdrawAVAX(uint256 assets) public returns (uint256 shares) {
+    shares = previewWithdraw(assets);
+    beforeWithdraw(assets, shares);
+    _burn(msg.sender, shares);
+    emit Withdraw(msg.sender, msg.sender, msg.sender, assets, shares);
+    IWAVAX(address(asset)).withdraw(assets);
+    msg.sender.safeTransferETH(assets);
+    syncRewards();
+}",The issue with the current implementation is that the `syncRewards()` function is only called when a user explicitly calls it,"To fix this issue, the `syncRewards()` logic should be executed automatically whenever a user deposits or withdraws funds. This ensures that the rewards are distributed fairly between early and late depositors",patched,,SWC-101,Arithmetic Overflow/Underflow,Vulnerable,0.64818,0.9972,uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.syncRewards: Applied neural unit patch for UnknownContract.syncRewards (attempt 1).,63.7,Không Đạt,"Lỗi là syncRewards chỉ chạy khi có người gọi. Đáp án gọi syncRewards trong deposit/withdraw. Fixer lại chỉ cho owner gọi syncRewards (ngược hướng), thêm SafeMath không cần thiết."
+func_train_19524,SWC-114,full_function,"function _decreaseLiquidity(
+        address user,
+        uint256 tokenId,
+        uint128 liquidityDecrease,
+        uint256 amount0Min,
+        uint256 amount1Min,
+        bool receiveEthAsWeth
+    ) internal returns (uint256 amount0, uint256 amount1) {
+        if (liquidityDecrease > 0) {
+            INonfungiblePositionManager.DecreaseLiquidityParams
+                memory params = INonfungiblePositionManager
+                    .DecreaseLiquidityParams({
+                        tokenId: tokenId,
+                        liquidity: liquidityDecrease,
+                        amount0Min: amount0Min,
+                        amount1Min: amount1Min,
+                        deadline: block.timestamp
+                    });
+            INonfungiblePositionManager(_underlyingAsset).decreaseLiquidity(
+                params
+            );
+        }
+        (
+            ,
+            ,
+            address token0,
+            address token1,
+            ,
+            ,
+            ,
+            ,
+            ,
+            ,
+            ,
+        ) = INonfungiblePositionManager(_underlyingAsset).positions(tokenId);
+        address weth = _addressesProvider.getWETH();
+        receiveEthAsWeth = (receiveEthAsWeth &&
+            (token0 == weth || token1 == weth));
+        INonfungiblePositionManager.CollectParams
+            memory collectParams = INonfungiblePositionManager.CollectParams({
+                tokenId: tokenId,
+                recipient: receiveEthAsWeth ? address(this) : user,
+                amount0Max: type(uint128).max,
+                amount1Max: type(uint128).max
+            });
+        (amount0, amount1) = INonfungiblePositionManager(_underlyingAsset)
+            .collect(collectParams);
+        if (receiveEthAsWeth) {
+            uint256 balanceWeth = IERC20(weth).balanceOf(address(this));
+            if (balanceWeth > 0) {
+                IWETH(weth).withdraw(balanceWeth);
+                _safeTransferETH(user, balanceWeth);
+            }
+            address pairToken = (token0 == weth) ? token1 : token0;
+            uint256 balanceToken = IERC20(pairToken).balanceOf(address(this));
+            if (balanceToken > 0) {
+                IERC20(pairToken).safeTransfer(user, balanceToken);
+            }
+        }
+    }","function _decreaseLiquidity(
+    address user,
+    uint256 tokenId,
+    uint128 liquidityDecrease,
+    uint256 amount0Min,
+    uint256 amount1Min,
+    bool receiveEthAsWeth
+    ) internal returns (uint256 amount0, uint256 amount1) {
+        require(msg.sender == user, 'Unauthorized');
+        if (liquidityDecrease > 0) {
+            INonfungiblePositionManager.DecreaseLiquidityParams
+            memory params = INonfungiblePositionManager
+            .DecreaseLiquidityParams({
+                tokenId: tokenId,
+                liquidity: liquidityDecrease,
+                amount0Min: amount0Min,
+                amount1Min: amount1Min,
+                deadline: block.timestamp
+            });
+            INonfungiblePositionManager(_underlyingAsset).decreaseLiquidity(
+            params
+            );
+        }
+        (
+        ,
+        ,
+        address token0,
+        address token1,
+        ,
+        ,
+        ,
+        ,
+        ,
+        ,
+        ,
+        ) = INonfungiblePositionManager(_underlyingAsset).positions(tokenId);
+        address weth = _addressesProvider.getWETH();
+        receiveEthAsWeth = (receiveEthAsWeth &&
+        (token0 == weth || token1 == weth));
+        INonfungiblePositionManager.CollectParams
+        memory collectParams = INonfungiblePositionManager.CollectParams({
+            tokenId: tokenId,
+            recipient: receiveEthAsWeth ? address(this) : user,
+            amount0Max: type(uint128).max,
+            amount1Max: type(uint128).max
+        });
+        (amount0, amount1) = INonfungiblePositionManager(_underlyingAsset)
+        .collect(collectParams);
+        if (receiveEthAsWeth) {
+            uint256 balanceWeth = IERC20(weth).balanceOf(address(this));
+            if (balanceWeth > 0) {
+                IWETH(weth).withdraw(balanceWeth);
+                _safeTransferETH(user, balanceWeth);
+            }
+            address pairToken = (token0 == weth) ? token1 : token0;
+            uint256 balanceToken = IERC20(pairToken).balanceOf(address(this));
+            if (balanceToken > 0) {
+                IERC20(pairToken).safeTransfer(user, balanceToken);
+            }
+        }
+    }","function _decreaseLiquidity(
+    address user,
+    uint256 tokenId,
+    uint128 liquidityDecrease,
+    uint256 amount0Min,
+    uint256 amount1Min,
+    bool receiveEthAsWeth,
+    uint256 deadline
+) internal returns (uint256 amount0, uint256 amount1) {
+    if (liquidityDecrease > 0) {
+        INonfungiblePositionManager.DecreaseLiquidityParams
+            memory params = INonfungiblePositionManager
+                .DecreaseLiquidityParams({
+                    tokenId: tokenId,
+                    liquidity: liquidityDecrease,
+                    amount0Min: amount0Min,
+                    amount1Min: amount1Min,
+                    deadline: deadline
+                });
+        INonfungiblePositionManager(_underlyingAsset).decreaseLiquidity(
+            params
+        );
+    }
+}",The issue with the `_decreaseLiquidity` function is that it does not include a deadline parameter when interacting with the Uniswap V3 pool,"To mitigate this issue, a deadline parameter should be included in the function call to the Uniswap V3 pool. The deadline should be set to a reasonable value, such as a few minutes in the future, to ensure that the transaction is executed within a reasonable timeframe. }
+```
+
+By including a deadline parameter and setting it to a reasonable value, the function ensures that the transaction is executed within a specific timeframe and reduces the possibility of front-running by miners.</s>",patched,,SWC-135,Business Logic Flaw,Vulnerable,0.620295,0.9543,uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract._decreaseLiquidity: Added authorization check to ensure only the user can call the function.,34.0,Không Đạt,"Lỗi là deadline = block.timestamp. Fixer giữ nguyên deadline, thêm require msg.sender == user vào hàm internal (chặn luồng gọi qua pool)."
+func_train_20072,SWC-135,full_function,function getPricePerFullShare() external view returns (uint256) { uint256 supply = totalSupply(); if (supply == 0) return 0; return (balance() * 1e18) / supply; },,"function getPricePerFullShare() external view returns (uint256) {
+    uint256 supply = totalSupply();
+    if (supply == 0) return 0;
+    uint256 underlyingDecimals = underlyingToken.decimals();
+    uint256 underlyingBalance = balance();
+    return (underlyingBalance * 10**underlyingDecimals) / supply;
+}",The issue with the code is that it assumes the underlying token always has 18 decimals,"To fix this issue, the code should take into account the number of decimals of the underlying token and adjust the calculation accordingly. This ensures that the calculation for the price per share is accurate, regardless of the number of decimals of the underlying token.",not_detected,Fusion không phát hiện lỗi (0 candidate),,,Safe,0.174655,0.2687,,,0,0,0,No patch required: original detection reported Safe,,0.8,,
+func_train_20851,SWC-135,full_function,"function getCollateralRatio() internal view returns ( uint64 collatRatio, uint256 stablecoinsIssued, address[] memory tokens, uint256[] memory balances, uint256[] memory subCollateralsTracker ) { TransmuterStorage storage ts = s.transmuterStorage(); uint256 totalCollateralization; address[] memory collateralList = ts.collateralList; uint256 collateralListLength = collateralList.length; uint256 subCollateralsAmount; subCollateralsTracker = new uint256[](collateralListLength); for (uint256 i; i < collateralListLength; ++i) { if (ts.collaterals[collateralList[i]].isManaged == 0) ++subCollateralsAmount; else subCollateralsAmount += ts.collaterals[collateralList[i]].managerData.subCollaterals.length; subCollateralsTracker[i] = subCollateralsAmount; } balances = new uint256[](subCollateralsAmount); tokens = new address[](subCollateralsAmount); { uint256 countCollat; for (uint256 i; i < collateralListLength; ++i) { Collateral storage collateral = ts.collaterals[collateralList[i]]; uint256 collateralBalance; if (collateral.isManaged > 0) { uint256[] memory subCollateralsBalances; (subCollateralsBalances, collateralBalance) = LibManager.totalAssets(collateral.managerData.config); uint256 numSubCollats = subCollateralsBalances.length; for (uint256 k; k < numSubCollats; ++k) { tokens[countCollat + k] = address(collateral.managerData.subCollaterals[k]); balances[countCollat + k] = subCollateralsBalances[k]; } countCollat += numSubCollats; } else { collateralBalance = IERC20(collateralList[i]).balanceOf(address(this)); tokens[countCollat] = collateralList[i]; balances[countCollat++] = collateralBalance; } uint256 oracleValue = LibOracle.readRedemption(collateral.oracleConfig); totalCollateralization += (oracleValue * LibHelpers.convertDecimalTo(collateralBalance, collateral.decimals, 18)) / BASE_18; } } stablecoinsIssued = uint256(ts.normalizedStables).mulDiv(ts.normalizer, BASE_27, Math.Rounding.Up); if (stablecoinsIssued > 0) collatRatio = uint64(totalCollateralization.mulDiv(BASE_9, stablecoinsIssued, Math.Rounding.Up)); else collatRatio = type(uint64).max; }",,"function getCollateralRatio()
+    internal
+    view
+    returns (
+        uint256 collatRatio,
+        uint256 stablecoinsIssued,
+        address[] memory tokens,
+        uint256[] memory balances,
+        uint256[] memory subCollateralsTracker
+    )
+{
+    if (stablecoinsIssued > 0)
+        collatRatio = totalCollateralization.mulDiv(BASE_9, stablecoinsIssued, Math.Rounding.Up);
+    else
+        collatRatio = type(uint256).max;
+}","In the `getCollateralRatio()` function, there is an unsafe cast in the line:
+
+```solidity
+collatRatio = uint64(totalCollateralization.mulDiv(BASE_9, stablecoinsIssued, Math.Rounding.Up));
+```
+
+The `mulDiv()` function returns a `uint256` value, but it is being cast to a `uint64` without any checks or validations","To fix this issue, the cast to `uint64` should be avoided, and the collateral ratio should be returned as a `uint256` instead. This will ensure that the full value is preserved and no truncation occurs. Here is an updated version of the code with the fix:
+
+```solidity
+function getCollateralRatio()
+    internal
+    view
+    returns (
+        uint256 collatRatio,
+        uint256 stablecoinsIssued,
+        address[] memory tokens,
+        uint256[] memory balances,
+        uint256[] memory subCollateralsTracker
+    )
+{
+    // Existing code..",fix_failed,UnknownContract.getCollateralRatio: ValueError: replacement is identical to original (no changes),SWC-135;SWC-126,Business Logic Flaw; Insufficient Gas Griefing,Vulnerable,0.788513,0.9913,confirmed:1;uncertain:1,,0,1,1,Patch rejected: no effective patch was applied,,52.3,,
+func_train_21186,SWC-121,fragment,"function checkSignatureValidity(
+        address _address,
+        bytes32 _hash,
+        bytes memory _signature,
+        uint256 _signatureIndex
+    ) internal {
+        address _recoveredSignature = SignatureDecoder.recoverKey(
+            _hash,
+            _signature,
+            _signatureIndex
+        );
+        require(
+            _recoveredSignature == _address || approvedHashes[_address][_hash],
+            ""Project::invalid signature""
+        );
+        delete approvedHashes[_address][_hash];
+    }
+    function approveHash(bytes32 _hash) external override {
+        address _sender = _msgSender();
+        approvedHashes[_sender][_hash] = true;
+        emit ApproveHash(_hash, _sender);
+    }",,"require(
+    _recoveredSignature != address(0) && (_recoveredSignature == _address || approvedHashes[_address][_hash]),
+    ""Project::invalid signature""
+);",The issue in the code is that the `checkSignatureValidity` function does not handle the case when the `SignatureDecoder.recoverKey` function returns 0,"To fix this issue, the `checkSignatureValidity` function should include an additional check to ensure that the recovered signature is not the zero address. For example:
+
+```solidity
+require(
+    _recoveredSignature != address(0) && (_recoveredSignature == _address || approvedHashes[_address][_hash]),
+    ""Project::invalid signature""
+);
+```
+
+This will prevent the signature validity check from passing when the recovered signature is the zero address.</s>",not_detected,Fusion không phát hiện lỗi (0 candidate),,,Safe,0.09529,0.1466,,,0,0,0,No patch required: original detection reported Safe,,1.3,,
+func_train_21992,SWC-105,full_function,"function initialize( string memory _collectionName, string memory _collectionSymbol, string memory _collectionURI, uint256 _maxSupply, uint256 _mintFee, address _payableToken, bool _isForSale, address _splitFactory ) external onlyOwner onlyValidSupply(_maxSupply) { _name = _collectionName; _symbol = _collectionSymbol; _baseUri = _collectionURI; maxSupply = _maxSupply; mintFee = _mintFee; payableToken = IERC20(_payableToken); isForSale = _isForSale; splitFactory = _splitFactory; initialized = true; }","function initialize(string memory _collectionName, string memory _collectionSymbol, string memory _collectionURI, uint256 _maxSupply, uint256 _mintFee, address _payableToken, bool _isForSale, address _splitFactory) external onlyOwner onlyValidSupply(_maxSupply) {
+        require(_splitFactory != address(0), 'Split factory cannot be the zero address');
+        _name = _collectionName;
+        _symbol = _collectionSymbol;
+        _baseUri = _collectionURI;
+        maxSupply = _maxSupply;
+        mintFee = _mintFee;
+        payableToken = IERC20(_payableToken);
+        isForSale = _isForSale;
+        splitFactory = _splitFactory;
+        initialized = true;
+    }","function initialize(
+    string memory _collectionName,
+    string memory _collectionSymbol,
+    string memory _collectionURI,
+    uint256 _maxSupply,
+    uint256 _mintFee,
+    address _payableToken,
+    bool _isForSale,
+    address _splitFactory
+) external onlyOwner onlyValidSupply(_maxSupply) {
+    require(!initialized, ""CoreCollection: Already initialized"");
+    initialized = true;
+}",The issue with the `initialize` function in the `CoreCollection` contract is that it can be reinitialized multiple times,"To fix this issue, the `initialize` function should include a check to ensure that it can only be called once. If it is set to `true`, the function should revert to prevent reinitialization. Here is an example of how the fix can be implemented:
+
+```solidity
+function initialize(
+    string memory _collectionName,
+    string memory _collectionSymbol,
+    string memory _collectionURI,
+    uint256 _maxSupply,
+    uint256 _mintFee,
+    address _payableToken,
+    bool _isForSale,
+    address _splitFactory
+) external onlyOwner onlyValidSupply(_maxSupply) {
+    require(!initialized, ""CoreCollection: Already initialized"");
+    
+    // Initialization logic
+    
+    initialized = true;
+}
+```
+
+With this fix, the `initialize` function can only be called once, preventing reinitialization and the associated risks.",patched,,STATIC-MISSING-ZERO-ADDRESS,Missing Zero Address Validation,Vulnerable,0.62,0.8008,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.initialize: Added zero address validation for _splitFactory,19.4,Không Đạt,"Lỗi là initialize gọi lại được nhiều lần. Fixer thêm kiểm tra _splitFactory khác 0, không có require(!initialized) như đáp án."
+func_train_22472,SWC-121,fragment,"function initialize( ERC20 token, address market, address _feeTo ) external { require(!initialized); string memory _symbol = string( abi.encodePacked((""bath""), token.symbol()) ); symbol = _symbol; underlyingToken = token; RubiconMarketAddress = market; bathHouse = msg.sender; uint256 chainId; assembly { chainId := chainid() } DOMAIN_SEPARATOR = keccak256( abi.encode( keccak256( ""EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"" ), keccak256(bytes(name)), keccak256(bytes(""1"")), chainId, address(this) ) ); name = string(abi.encodePacked(_symbol, ("" v1""))); decimals = token.decimals(); IERC20(address(token)).approve(RubiconMarketAddress, 2**256 - 1); emit LogInit(block.timestamp); feeTo = address(this); feeBPS = 3; initialized = true; }","function initialize(ERC20 token, address market, address _feeTo) external {
+        require(!initialized);
+        require(market != address(0), 'Market address cannot be zero address');
+        string memory _symbol = string(abi.encodePacked(('bath'), token.symbol()));
+        symbol = _symbol;
+        underlyingToken = token;
+        RubiconMarketAddress = market;
+        bathHouse = msg.sender;
+        uint256 chainId;
+        assembly {
+            chainId := chainid()
+        }
+        DOMAIN_SEPARATOR = keccak256(
+        abi.encode(
+        keccak256('EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)'),
+        keccak256(bytes(name)),
+        keccak256(bytes('1')),
+        chainId,
+        address(this)
+        )
+        );
+        name = string(abi.encodePacked(_symbol, (' v1')));
+        decimals = token.decimals();
+        IERC20(address(token)).approve(RubiconMarketAddress, 2**256 - 1);
+        emit LogInit(block.timestamp);
+        feeTo = address(this);
+        feeBPS = 3;
+        initialized = true;
+    }","DOMAIN_SEPARATOR = keccak256(
+    abi.encode(
+        keccak256(
+            ""EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)""
+        ),
+        keccak256(bytes(""BathToken"")),
+        keccak256(bytes(""1"")),
+        chainId,
+        address(this)
+    )
+);",The issue with the code is that the `DOMAIN_SEPARATOR` is calculated incorrectly,"The `DOMAIN_SEPARATOR` is used for EIP-712 signature verification and should be unique for each contract. To fix this issue, the `DOMAIN_SEPARATOR` should be calculated using a unique identifier for the contract, such as the contract's address. Here's an example of how the `DOMAIN_SEPARATOR` can be correctly calculated:
+
+```solidity
+DOMAIN_SEPARATOR = keccak256(
+    abi.encode(
+        keccak256(
+            ""EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)""
+        ),
+        keccak256(bytes(""BathToken"")), // Use a unique identifier for the contract
+        keccak256(bytes(""1"")),
+        chainId,
+        address(this)
+    )
+);
+```
+
+By using a unique identifier like the contract's address, we ensure that the `DOMAIN_SEPARATOR` is unique for each instance of the BathToken contract and cannot be manipulated by an attacker",patched,,STATIC-MISSING-ZERO-ADDRESS,Missing Zero Address Validation,Vulnerable,0.72831,0.9974,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.initialize: Added zero address validation for the market parameter.,25.8,Không Đạt,"Lỗi là DOMAIN_SEPARATOR dùng name khi name chưa được gán. Fixer chỉ thêm kiểm tra market khác 0, DOMAIN_SEPARATOR giữ nguyên."
+func_train_22848,SWC-135,full_function,"function disputeTree(string memory reason) external { if (block.timestamp >= endOfDisputePeriod) revert InvalidDispute(); IERC20(disputeToken).safeTransferFrom(msg.sender, address(this), disputeAmount); disputer = msg.sender; emit Disputed(reason); }","function disputeTree(string memory reason) external { require(msg.sender == authorizedOracle, 'Unauthorized Oracle'); if (block.timestamp >= endOfDisputePeriod) revert InvalidDispute(); IERC20(disputeToken).safeTransferFrom(msg.sender, address(this), disputeAmount); disputer = msg.sender; emit Disputed(reason); }","function disputeTree(string memory reason) external {
+    if (block.timestamp >= endOfDisputePeriod) revert InvalidDispute();
+    IERC20(disputeToken).safeTransferFrom(msg.sender, address(this), disputeAmount);
+    disputers.push(msg.sender);
+    emit Disputed(reason);
+}
+function resolveDispute() external {
+    if (block.timestamp < endOfDisputePeriod) revert InvalidDispute();
+    uint256 totalDisputers = disputers.length;
+    uint256 rewardAmount = disputeAmount / totalDisputers;
+    for (uint256 i = 0; i < totalDisputers; i++) {
+        IERC20(disputeToken).safeTransfer(disputers[i], rewardAmount);
+    }
+    delete disputers;
+}","The issue with the `disputeTree` function is that it allows multiple users to dispute the same reason, but only the first disputer will receive the disputeAmount","To fix this issue, the contract should either prevent multiple users from disputing the same reason, or distribute the disputeAmount equally among all valid disputers. Here is a possible fix that distributes the disputeAmount equally among all valid disputers:
+
+```solidity
+function disputeTree(string memory reason) external {
+    if (block.timestamp >= endOfDisputePeriod) revert InvalidDispute();
+    IERC20(disputeToken).safeTransferFrom(msg.sender, address(this), disputeAmount);
+    disputers.push(msg.sender);
+    emit Disputed(reason);
+}
+
+function resolveDispute() external {
+    // Only allow resolving the dispute after the dispute period has ended
+    if (block.timestamp < endOfDisputePeriod) revert InvalidDispute();
+
+    uint256 totalDisputers = disputers.length;
+    uint256 rewardAmount = disputeAmount / totalDisputers;
+
+    for (uint256 i = 0; i < totalDisputers; i++) {
+        IERC20(disputeToken).safeTransfer(disputers[i], rewardAmount);
+    }
+
+    // Clear the disputers array
+    delete disputers;
+}
+```
+
+In this fix, the `disputers` array is used to keep track of all valid disputers",patched,,SWC-116,Timestamp Dependence,Vulnerable,0.809415,0.9991,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.disputeTree: Replaced the timestamp check with an oracle authorization check to mitigate timestamp dependence.,18.1,Không Đạt,"Lỗi là disputer sau ghi đè disputer trước. Fixer thêm require authorizedOracle (ai cũng dispute được thành chỉ một địa chỉ), disputer vẫn bị ghi đè."
+func_train_23012,SWC-135,fragment,"function initialize( address timelock_, address nouns_, address vetoer_, uint256 votingPeriod_, uint256 votingDelay_, uint256 proposalThresholdBPS_, DynamicQuorumParams calldata dynamicQuorumParams_ ) public virtual { require(address(timelock) == address(0), 'NounsDAO::initialize: can only initialize once'); require(msg.sender == admin, 'NounsDAO::initialize: admin only'); require(timelock_ != address(0), 'NounsDAO::initialize: invalid timelock address'); require(nouns_ != address(0), 'NounsDAO::initialize: invalid nouns address'); require( votingPeriod_ >= MIN_VOTING_PERIOD && votingPeriod_ <= MAX_VOTING_PERIOD, 'NounsDAO::initialize: invalid voting period' ); require( votingDelay_ >= MIN_VOTING_DELAY && votingDelay_ <= MAX_VOTING_DELAY, 'NounsDAO::initialize: invalid voting delay' ); require( proposalThresholdBPS_ >= MIN_PROPOSAL_THRESHOLD_BPS && proposalThresholdBPS_ <= MAX_PROPOSAL_THRESHOLD_BPS, 'NounsDAO::initialize: invalid proposal threshold bps' ); emit VotingPeriodSet(votingPeriod, votingPeriod_); emit VotingDelaySet(votingDelay, votingDelay_); emit ProposalThresholdBPSSet(proposalThresholdBPS, proposalThresholdBPS_); timelock = INounsDAOExecutor(timelock_); nouns = NounsTokenLike(nouns_); vetoer = vetoer_; votingPeriod = votingPeriod_; votingDelay = votingDelay_; proposalThresholdBPS = proposalThresholdBPS_; _setDynamicQuorumParams( dynamicQuorumParams_.minQuorumVotesBPS, dynamicQuorumParams_.maxQuorumVotesBPS, dynamicQuorumParams_.quorumCoefficient ); }",,"function _setVetoer(address newVetoer) public {
+    require(newVetoer != address(0), 'NounsDAO::_setVetoer: invalid vetoer address');
+    require(msg.sender == vetoer, 'NounsDAO::_setVetoer: vetoer only');
+    emit NewVetoer(vetoer, newVetoer);
+    vetoer = newVetoer;
+}",The issue with the code is that there is no check to prevent the vetoer address from being set to the zero address (address(0)),"The issue with the code is that there is no check to prevent the vetoer address from being set to the zero address (address(0)). To fix this issue, a check should be added in the `_setVetoer` function to prevent the vetoer address from being set to the zero address. This should result in the veto power being lost and the contract being vulnerable to a 51% attack.",not_detected,Fusion không phát hiện lỗi (1 candidate),,,Safe,0.23822,0.3911,,,0,0,0,No patch required: original detection reported Safe,,1.1,,
+func_train_23589,SWC-121,full_function,"function isValidSignature(bytes memory _data, bytes memory _signature) public view virtual returns (bytes4);",,"contract ISignatureValidator {
+    bytes4 internal constant EIP1271_MAGIC_VALUE = 0x1626ba7e;
+    function isValidSignature(bytes32 _dataHash, bytes memory _signature) public view virtual returns (bytes4) {
+        return EIP1271_MAGIC_VALUE;
+    }
+}",The issue with the code is that it doesn't follow the ERC1271 standard for signature verification,"According to the standard, the `isValidSignature` function should have the signature `isValidSignature(bytes32, bytes)`, but in the code, it is defined as `isValidSignature(bytes, bytes)`. Additionally, the `EIP1271_MAGIC_VALUE` constant is defined as `0x20c13b0b`, but it should be `0x1626ba7e`. To fix this issue, the `isValidSignature` function in the `ISignatureValidator` contract should be updated to have the correct signature, and the `EIP1271_MAGIC_VALUE` constant should be updated to the correct value",not_detected,Fusion không phát hiện lỗi (0 candidate),,,Safe,0.0,,,,0,0,0,No patch required: original detection reported Safe,,0.6,,
+func_train_23865,SWC-105,full_function,"function addOperator(bytes32 operator) external override onlyOwner {
+        require(operator != bytes32(""""), ""NF: INVALID_OPERATOR_NAME"");
+        bytes32[] memory operatorsCache = operators;
+        for (uint256 i = 0; i < operatorsCache.length; i++) {
+            require(operatorsCache[i] != operator, ""NF: EXISTENT_OPERATOR"");
+        }
+        operators.push(operator);
+        emit OperatorAdded(operator);
+    }
+    function rebuildCache() external {
+        bytes32[] memory requiredOperators = resolverOperatorsRequired();
+        bytes32 name;
+        IOperatorResolver.Operator memory destination;
+        for (uint256 i = 0; i < requiredOperators.length; i++) {
+            name = requiredOperators[i];
+            destination = resolver.getOperator(name);
+            if (destination.implementation != address(0)) {
+                operatorCache[name] = destination;
+            } else {
+                delete operatorCache[name];
+            }
+            emit CacheUpdated(name, destination);
+        }
+    }
+    function removeOperator(bytes32 operator) external override onlyOwner {
+        uint256 operatorsLength = operators.length;
+        for (uint256 i = 0; i < operatorsLength; i++) {
+            if (operators[i] == operator) {
+                operators[i] = operators[operatorsLength - 1];
+                operators.pop();
+                emit OperatorRemoved(operator);
+                return;
+            }
+        }
+        revert(""NF: NON_EXISTENT_OPERATOR"");
+    }
+    function isResolverCached() external view returns (bool) {
+        bytes32[] memory requiredOperators = resolverOperatorsRequired();
+        bytes32 name;
+        IOperatorResolver.Operator memory cacheTmp;
+        IOperatorResolver.Operator memory actualValue;
+        for (uint256 i = 0; i < requiredOperators.length; i++) {
+            name = requiredOperators[i];
+            cacheTmp = operatorCache[name];
+            actualValue = resolver.getOperator(name);
+            if (
+                actualValue.implementation != cacheTmp.implementation ||
+                actualValue.selector != cacheTmp.selector ||
+                cacheTmp.implementation == address(0)
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }","function addOperator(bytes32 operator) external override onlyOwner {
+        require(operator != bytes32(""""), ""NF: INVALID_OPERATOR_NAME"");
+        bytes32[] memory operatorsCache = operators;
+        bool exists = false;
+        for (uint256 i = 0; i < operatorsCache.length; i++) {
+            if (operatorsCache[i] == operator) {
+                exists = true;
+                break;
+            }
+        }
+        require(!exists, ""NF: EXISTENT_OPERATOR"");
+        operators.push(operator);
+        emit OperatorAdded(operator);
+    }
+    function rebuildCache() external {
+        require(msg.sender == trustedUser, ""NF: UNAUTHORIZED_ACCESS"");
+        bytes32[] memory requiredOperators = resolverOperatorsRequired();
+        uint256 length = requiredOperators.length;
+        for (uint256 i = 0; i < length; i++) {
+            bytes32 name = requiredOperators[i];
+            IOperatorResolver.Operator memory destination = resolver.getOperator(name);
+            if (destination.implementation != address(0)) {
+                operatorCache[name] = destination;
+            } else {
+                delete operatorCache[name];
+            }
+            emit CacheUpdated(name, destination);
+        }
+    }
+    function removeOperator(bytes32 operator) external override onlyOwner {
+        uint256 operatorsLength = operators.length;
+        for (uint256 i = 0; i < operatorsLength; i++) {
+            if (operators[i] == operator) {
+                operators[i] = operators[operatorsLength - 1];
+                operators.pop();
+                emit OperatorRemoved(operator);
+                return;
+            }
+        }
+        revert(""NF: NON_EXISTENT_OPERATOR"");
+    }
+    function isResolverCached() external view returns (bool) {
+        bytes32[] memory requiredOperators = resolverOperatorsRequired();
+        bytes32 name;
+        IOperatorResolver.Operator memory cacheTmp;
+        IOperatorResolver.Operator memory actualValue;
+        for (uint256 i = 0; i < requiredOperators.length; i++) {
+            name = requiredOperators[i];
+            cacheTmp = operatorCache[name];
+            actualValue = resolver.getOperator(name);
+            if (
+                actualValue.implementation != cacheTmp.implementation ||
+                actualValue.selector != cacheTmp.selector ||
+                cacheTmp.implementation == address(0)
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }","function addOperator(bytes32 operator) external override onlyOwner {
+    require(operator != bytes32(""""), ""NF: INVALID_OPERATOR_NAME"");
+    bytes32[] memory operatorsCache = operators;
+    for (uint256 i = 0; i < operatorsCache.length; i++) {
+        require(operatorsCache[i] != operator, ""NF: EXISTENT_OPERATOR"");
+    }
+    operators.push(operator);
+    operatorCache[operator] = true;
+    emit OperatorAdded(operator);
+}
+function removeOperator(bytes32 operator) external override onlyOwner {
+    uint256 operatorsLength = operators.length;
+    for (uint256 i = 0; i < operatorsLength; i++) {
+        if (operators[i] == operator) {
+            operators[i] = operators[operatorsLength - 1];
+            operators.pop();
+            delete operatorCache[operator];
+            emit OperatorRemoved(operator);
+            return;
+        }
+    }
+    revert(""NF: NON_EXISTENT_OPERATOR"");
+}",The issue is that the `NestedFactory` contract does not properly track operators,"To fix this issue, the `addOperator` function should also update the `operatorCache` mapping with the new operator, and the `removeOperator` function should delete the corresponding entry from the `operatorCache` mapping",patched,,SWC-126;SWC-128,Insufficient Gas Griefing; DoS With Block Gas Limit,Vulnerable,0.65226,0.8804,confirmed:2;uncertain:1,,2,3,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.rebuildCache: Implemented a gas limit by limiting the loop to the length of requiredOperators and added a require check for trusted user access. | UnknownContract.addOperator: Implemented a check to avoid iterating over the entire array multiple times.,69.2,Không Đạt,Lỗi là add/removeOperator không cập nhật operatorCache. Fixer viết lại vòng lặp kiểm tra trùng (hành vi như cũ) và chỉ cho trustedUser gọi rebuildCache. Cache vẫn không được cập nhật.
+func_train_24079,SWC-105,full_function,"function _generateProxy(bytes2 _contractName, address _contractAddress)
+        internal
+        nonZero(_contractAddress)
+    {
+        TransparentUpgradeableProxy tempInstance = new TransparentUpgradeableProxy(
+                _contractAddress,
+                address(proxyAdmin),
+                bytes("""")
+            );
+        contractAddress[_contractName] = payable(address(tempInstance));
+        contractsActive[address(tempInstance)] = true;
+    }
+    function initialize(address _homeFi)
+        external
+        override
+        initializer
+        nonZero(_homeFi)
+    {
+        __Pausable_init();
+        homeFi = IHomeFi(_homeFi);
+        tokenCurrency1 = homeFi.tokenCurrency1();
+        tokenCurrency2 = homeFi.tokenCurrency2();
+        tokenCurrency3 = homeFi.tokenCurrency3();
+        restrictedToAdmin = true;
+    }
+    function initialize(
+        address _communityContract,
+        string memory name_,
+        string memory symbol_,
+        uint8 decimals_
+    ) external override initializer {
+        require(_communityContract != address(0), ""DebtToken::0 address"");
+        __ERC20_init(name_, symbol_);
+        _decimals = decimals_;
+        communityContract = _communityContract;
+    }
+    function initialize(address _homeFi)
+        external
+        override
+        initializer
+        nonZero(_homeFi)
+    {
+        homeFi = IHomeFi(_homeFi);
+    }
+    function initialize(
+        address _treasury,
+        uint256 _lenderFee,
+        address _tokenCurrency1,
+        address _tokenCurrency2,
+        address _tokenCurrency3,
+        address _forwarder
+    )
+        external
+        override
+        initializer
+        nonZero(_treasury)
+        nonZero(_tokenCurrency1)
+        nonZero(_tokenCurrency2)
+        nonZero(_tokenCurrency3)
+    {
+        __ERC721_init(""HomeFiNFT"", ""hNFT"");
+        __ERC2771Context_init(_forwarder);
+        admin = _msgSender();
+        treasury = _treasury;
+        lenderFee = _lenderFee;
+        tokenCurrency1 = _tokenCurrency1;
+        tokenCurrency2 = _tokenCurrency2;
+        tokenCurrency3 = _tokenCurrency3;
+        trustedForwarder = _forwarder;
+    }
+    function initialize(
+        address _currency,
+        address _sender,
+        address _homeFiAddress
+    ) external override initializer {
+        homeFi = IHomeFi(_homeFiAddress);
+        disputes = homeFi.disputesContract();
+        lenderFee = homeFi.lenderFee();
+        builder = _sender;
+        currency = IDebtToken(_currency);
+    }
+    function initialize(address _underlying, address _homeFi)
+        external
+        override
+        initializer
+        nonZero(_underlying)
+        nonZero(_homeFi)
+    {
+        underlying = _underlying;
+        homeFi = _homeFi;
+    }","function _generateProxy(bytes2 _contractName, address _contractAddress)
+        internal
+        nonZero(_contractAddress)
+    {
+        TransparentUpgradeableProxy tempInstance = new TransparentUpgradeableProxy(
+                _contractAddress,
+                address(proxyAdmin),
+                bytes("""")
+            );
+        contractAddress[_contractName] = payable(address(tempInstance));
+        contractsActive[address(tempInstance)] = true;
+    }
+    function initialize(address _homeFi)
+    external
+    override
+    initializer
+    nonZero(_homeFi)
+    {
+        require(msg.sender == admin, 'Access restricted to admin');
+        __Pausable_init();
+        homeFi = IHomeFi(_homeFi);
+        tokenCurrency1 = homeFi.tokenCurrency1();
+        tokenCurrency2 = homeFi.tokenCurrency2();
+        tokenCurrency3 = homeFi.tokenCurrency3();
+        restrictedToAdmin = true;
+    }
+    function initialize(
+        address _communityContract,
+        string memory name_,
+        string memory symbol_,
+        uint8 decimals_
+    ) external override initializer {
+        require(_communityContract != address(0), ""DebtToken::0 address"");
+        __ERC20_init(name_, symbol_);
+        _decimals = decimals_;
+        communityContract = _communityContract;
+    }
+    function initialize(address _homeFi)
+        external
+        override
+        initializer
+        nonZero(_homeFi)
+    {
+        homeFi = IHomeFi(_homeFi);
+    }
+    function initialize(
+    address _treasury,
+    uint256 _lenderFee,
+    address _tokenCurrency1,
+    address _tokenCurrency2,
+    address _tokenCurrency3,
+    address _forwarder
+    )
+    external
+    override
+    initializer
+    nonZero(_treasury)
+    nonZero(_tokenCurrency1)
+    nonZero(_tokenCurrency2)
+    nonZero(_tokenCurrency3)
+    {
+        require(msg.sender == admin, 'Access denied');
+        __ERC721_init(""HomeFiNFT"", ""hNFT"");
+        __ERC2771Context_init(_forwarder);
+        admin = _msgSender();
+        treasury = _treasury;
+        lenderFee = _lenderFee;
+        tokenCurrency1 = _tokenCurrency1;
+        tokenCurrency2 = _tokenCurrency2;
+        tokenCurrency3 = _tokenCurrency3;
+        trustedForwarder = _forwarder;
+    }
+    function initialize(
+    address _currency,
+    address _sender,
+    address _homeFiAddress
+    ) external override initializer {
+        require(_sender != address(0), ""Zero address not allowed"");
+        homeFi = IHomeFi(_homeFiAddress);
+        disputes = homeFi.disputesContract();
+        lenderFee = homeFi.lenderFee();
+        builder = _sender;
+        currency = IDebtToken(_currency);
+    }
+    function initialize(address _underlying, address _homeFi) external override initializer nonZero(_underlying) nonZero(_homeFi) {
+        require(msg.sender == admin, ""Access restricted to admin"");
+        underlying = _underlying;
+        homeFi = _homeFi;
+    }","function initialize(address _homeFi)
+    external
+    override
+    initializer
+    nonZero(_homeFi)
+    onlyOwner
+{
+    __Pausable_init();
+    homeFi = IHomeFi(_homeFi);
+    tokenCurrency1 = homeFi.tokenCurrency1();
+    tokenCurrency2 = homeFi.tokenCurrency2();
+    tokenCurrency3 = homeFi.tokenCurrency3();
+    restrictedToAdmin = true;
+}",The issue with the code is that the `initialize` functions in the various contracts are not properly protected with access control modifiers,"However, there is no access control modifier to ensure that only the contract owner can call this function. Again, there is no access control modifier to ensure that only the contract owner can call this function. To fix this issue, access control modifiers such as `onlyOwner` should be added to the `initialize` functions to ensure that only the contract owner can call these functions and perform the necessary initialization steps. Similar modifications should be made to the `initialize` functions in the other contracts to ensure proper access control.</s>",patched,,STATIC-MISSING-ZERO-ADDRESS;SWC-108,Missing Zero Address Validation; State Variable Default Visibility,Vulnerable,0.840315,0.9851,confirmed:2;disputed:2,"UnknownContract.initialize#4: The `nonZero` modifier is applied to the `_treasury` parameter, which ensures that the `_treasury` address is not zero before it is assigned to the `treasury` state variable. | UnknownContract.initialize#6: The code includes a modifier `nonZero(_underlying)` which checks that `_underlying` is not the zero address before setting the state variable `underlying`. This prevents the assignment of the zero address to `underlying`.",4,4,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.initialize#4: Added access control to ensure only the admin can call the initialize function. | UnknownContract.initialize#6: Added access restriction to ensure only the admin can call the initialize function. | UnknownContract.initialize: Added access control to restrict initialization to the admin. | UnknownContract.initialize#5: Added zero address validation for _sender,74.7,Đạt,"Xác định đúng nguyên nhân (initialize thiếu kiểm soát quyền) và sửa đúng hướng như đáp án: đáp án thêm onlyOwner, Fixer thêm require(msg.sender == admin). Hành vi tương đương."
+func_train_24614,SWC-121,full_function,"function buyFromPrivateSaleFor( IERC721 nftContract, uint256 tokenId, uint256 amount, uint256 deadline, uint8 v, bytes32 r, bytes32 s ) public payable nonReentrant { if (deadline < block.timestamp) { revert NFTMarketPrivateSale_Sale_Expired(); } else if (deadline > block.timestamp + 2 days) { revert NFTMarketPrivateSale_Can_Be_Offered_For_24Hrs_Max(); } if (amount > msg.value) { unchecked { uint256 delta = amount - msg.value; feth.marketWithdrawFrom(msg.sender, delta); } } else if (amount < msg.value) { revert NFTMarketPrivateSale_Too_Much_Value_Provided(); } address payable seller = payable(nftContract.ownerOf(tokenId)); { bytes32 digest = keccak256( abi.encodePacked( ""\x19\x01"", DOMAIN_SEPARATOR, keccak256(abi.encode(BUY_FROM_PRIVATE_SALE_TYPEHASH, nftContract, tokenId, msg.sender, amount, deadline)) ) ); if (ecrecover(digest, v, r, s) != seller) { revert NFTMarketPrivateSale_Signature_Verification_Failed(); } } nftContract.transferFrom(seller, msg.sender, tokenId); (uint256 f8nFee, uint256 creatorFee, uint256 ownerRev) = _distributeFunds( address(nftContract), tokenId, seller, amount ); emit PrivateSaleFinalized( address(nftContract), tokenId, seller, msg.sender, f8nFee, creatorFee, ownerRev, deadline ); }","function buyFromPrivateSaleFor(IERC721 nftContract, uint256 tokenId, uint256 amount, uint256 deadline, uint8 v, bytes32 r, bytes32 s) public payable nonReentrant {
+        require(msg.sender == trustedOracle, 'Only trusted oracle can set the timestamp');
+        if (deadline < block.timestamp) {
+            revert NFTMarketPrivateSale_Sale_Expired();
+        } else if (deadline > block.timestamp + 2 days) {
+            revert NFTMarketPrivateSale_Can_Be_Offered_For_24Hrs_Max();
+        }
+        if (amount > msg.value) {
+            unchecked {
+                uint256 delta = amount - msg.value;
+                feth.marketWithdrawFrom(msg.sender, delta);
+            }
+        } else if (amount < msg.value) {
+            revert NFTMarketPrivateSale_Too_Much_Value_Provided();
+        }
+        address payable seller = payable(nftContract.ownerOf(tokenId));
+        {
+            bytes32 digest = keccak256(
+            abi.encodePacked(
+            ""\x19\x01"",
+            DOMAIN_SEPARATOR,
+            keccak256(abi.encode(BUY_FROM_PRIVATE_SALE_TYPEHASH, nftContract, tokenId, msg.sender, amount, deadline))
+            )
+            );
+            if (ecrecover(digest, v, r, s) != seller) {
+                revert NFTMarketPrivateSale_Signature_Verification_Failed();
+            }
+        }
+        nftContract.transferFrom(seller, msg.sender, tokenId);
+        (uint256 f8nFee, uint256 creatorFee, uint256 ownerRev) = _distributeFunds(address(nftContract), tokenId, seller, amount);
+        emit PrivateSaleFinalized(address(nftContract), tokenId, seller, msg.sender, f8nFee, creatorFee, ownerRev, deadline);
+    }","contract NFTMarketPrivateSale {
+    mapping(bytes32 => bool) private usedSignatures;
+    function buyFromPrivateSaleFor(
+        IERC721 nftContract,
+        uint256 tokenId,
+        uint256 amount,
+        uint256 deadline,
+        uint8 v,
+        bytes32 r,
+        bytes32 s
+    ) public payable nonReentrant {
+        bytes32 signatureHash = keccak256(abi.encodePacked(v, r, s));
+        if (usedSignatures[signatureHash]) {
+            revert(""Signature has already been used"");
+        }
+        usedSignatures[signatureHash] = true;
+    }
+}",The issue with the code is that it does not check if the EIP-712 signature has been used before,"To fix this issue, the code should include a check to ensure that the EIP-712 signature has not been used before. By implementing this check, the vulnerability of re-using EIP-712 signatures in private sales can be mitigated.",patched,,SWC-101;SWC-116,Integer Overflow Underflow; Timestamp Dependence,Vulnerable,0.76979,0.8766,confirmed:1;disputed:1,"UnknownContract.buyFromPrivateSaleFor: The subtraction operation is wrapped in an `unchecked` block, which disables overflow and underflow checks. Therefore, the potential underflow is not exploitable.",1,1,1,"Not verified: verification disabled, single Fixer attempt","UnknownContract.buyFromPrivateSaleFor: Added a require check to ensure only the trusted oracle can set the timestamp, mitigating timestamp dependence.",44.1,Không Đạt,"Lỗi là chữ ký EIP-712 dùng lại được. Fixer không đánh dấu chữ ký đã dùng, lại thêm require msg.sender == trustedOracle, chặn người mua thật."
+func_train_24640,SWC-135,fragment,"function initiateMarketOrder( TradeInfo calldata _tradeInfo, PriceData calldata _priceData, bytes calldata _signature, ERC20PermitData calldata _permitData, address _trader ) external { _validateProxy(_trader); _checkDelay(position.getCount(), true); _checkVault(_tradeInfo.stableVault, _tradeInfo.marginAsset); address _tigAsset = IStableVault(_tradeInfo.stableVault).stable(); tradingExtension.validateTrade(_tradeInfo.asset, _tigAsset, _tradeInfo.margin, _tradeInfo.leverage); tradingExtension._setReferral(_tradeInfo.referral, _trader); uint256 _marginAfterFees = _tradeInfo.margin - _handleOpenFees(_tradeInfo.asset, _tradeInfo.margin*_tradeInfo.leverage/1e18, _trader, _tigAsset, false); uint256 _positionSize = _marginAfterFees * _tradeInfo.leverage / 1e18; _handleDeposit(_tigAsset, _tradeInfo.marginAsset, _tradeInfo.margin, _tradeInfo.stableVault, _permitData, _trader); uint256 _isLong = _tradeInfo.direction ? 1 : 2; (uint256 _price,) = tradingExtension.getVerifiedPrice(_tradeInfo.asset, _priceData, _signature, _isLong); IPosition.MintTrade memory _mintTrade = IPosition.MintTrade( _trader, _marginAfterFees, _tradeInfo.leverage, _tradeInfo.asset, _tradeInfo.direction, _price, _tradeInfo.tpPrice, _tradeInfo.slPrice, 0, _tigAsset ); _checkSl(_tradeInfo.slPrice, _tradeInfo.direction, _price); unchecked { if (_tradeInfo.direction) { tradingExtension.modifyLongOi(_tradeInfo.asset, _tigAsset, true, _positionSize); } else { tradingExtension.modifyShortOi(_tradeInfo.asset, _tigAsset, true, _positionSize); } } _updateFunding(_tradeInfo.asset, _tigAsset); position.mint( _mintTrade ); unchecked { emit PositionOpened(_tradeInfo, 0, _price, position.getCount()-1, _trader, _marginAfterFees); } }","function initiateMarketOrder( TradeInfo calldata _tradeInfo, PriceData calldata _priceData, bytes calldata _signature, ERC20PermitData calldata _permitData, address _trader ) external { require(msg.sender == _trader, 'Unauthorized'); _validateProxy(_trader); _checkDelay(position.getCount(), true); _checkVault(_tradeInfo.stableVault, _tradeInfo.marginAsset); address _tigAsset = IStableVault(_tradeInfo.stableVault).stable(); tradingExtension.validateTrade(_tradeInfo.asset, _tigAsset, _tradeInfo.margin, _tradeInfo.leverage); tradingExtension._setReferral(_tradeInfo.referral, _trader); uint256 _marginAfterFees = _tradeInfo.margin - _handleOpenFees(_tradeInfo.asset, _tradeInfo.margin*_tradeInfo.leverage/1e18, _trader, _tigAsset, false); uint256 _positionSize = SafeMath.mul(_marginAfterFees, _tradeInfo.leverage) / 1e18; _handleDeposit(_tigAsset, _tradeInfo.marginAsset, _tradeInfo.margin, _tradeInfo.stableVault, _permitData, _trader); uint256 _isLong = _tradeInfo.direction ? 1 : 2; (uint256 _price,) = tradingExtension.getVerifiedPrice(_tradeInfo.asset, _priceData, _signature, _isLong); IPosition.MintTrade memory _mintTrade = IPosition.MintTrade( _trader, _marginAfterFees, _tradeInfo.leverage, _tradeInfo.asset, _tradeInfo.direction, _price, _tradeInfo.tpPrice, _tradeInfo.slPrice, 0, _tigAsset ); _checkSl(_tradeInfo.slPrice, _tradeInfo.direction, _price); if (_tradeInfo.direction) { tradingExtension.modifyLongOi(_tradeInfo.asset, _tigAsset, true, _positionSize); } else { tradingExtension.modifyShortOi(_tradeInfo.asset, _tigAsset, true, _positionSize); } _updateFunding(_tradeInfo.asset, _tigAsset); position.mint( _mintTrade ); emit PositionOpened(_tradeInfo, 0, _price, position.getCount()-1, _trader, _marginAfterFees); }","_feePaid =
+    _positionSize
+    * (_fees.burnFees + _fees.botFees)
+    / DIVISION_CONSTANT
+    + _daoFeesPaid;",The issue is with the calculation of the `_feePaid` variable in the `_handleOpenFees` function,"To fix this issue, the formula for calculating `_feePaid` should be updated as follows:
+
+```solidity
+_feePaid =
+    _positionSize
+    * (_fees.burnFees + _fees.botFees + _fees.referralFees * 2) // get total fee%
+    / DIVISION_CONSTANT // divide by 100%
+    + _daoFeesPaid;
+```
+
+This updated formula correctly includes the `2 * referralFees` component in the calculation of `_feePaid`, ensuring that the fee paid is calculated accurately. It is recommended to update the code with the correct formula to ensure accurate margin calculations.",patched,,SWC-101;SWC-121,Integer Overflow Underflow; Signature Replay,Vulnerable,0.935871,0.9995,confirmed:1;uncertain:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.initiateMarketOrder: Added require check for msg.sender and replaced unsafe multiplication with SafeMath.mul to prevent overflow.,47.0,Không Đạt,"Lỗi là công thức _feePaid trong _handleOpenFees. Fixer không sửa công thức, thêm require msg.sender == _trader (chặn giao dịch qua proxy) và SafeMath.mul không cần thiết."
+func_train_24894,SWC-105,full_function,function removeAddress(address _address) external onlyOwner { uint256 contractsLength = contracts.length; for (uint256 i; i < contractsLength; ) { if (contracts[i] == _address) { delete contracts[i]; } unchecked { ++i; } } },function removeAddress(address _address) external onlyOwner { uint256 contractsLength = contracts.length; uint256 maxIterations = 100; // Limit the number of iterations for (uint256 i; i < contractsLength && i < maxIterations; ) { if (contracts[i] == _address) { delete contracts[i]; } unchecked { ++i; } } },"function removeAddress(address _address) external onlyOwner {
+    uint256 contractsLength = contracts.length;
+    for (uint256 i; i < contractsLength; i++) {
+        if (contracts[i] == _address) {
+            contracts[i] = contracts[contractsLength - 1];
+            contracts.pop();
+            contractsLength--;
+            i--;
+        }
+    }
+}",The issue with the `removeAddress` function in the `BatchRequests` contract is that it does not update the length of the `contracts` array after deleting an address,"To fix this issue, the `removeAddress` function should update the length of the `contracts` array after deleting an address. Here's an updated version of the `removeAddress` function with the fix:
+
+```solidity
+function removeAddress(address _address) external onlyOwner {
+    uint256 contractsLength = contracts.length;
+    for (uint256 i; i < contractsLength; i++) {
+        if (contracts[i] == _address) {
+            contracts[i] = contracts[contractsLength - 1];
+            contracts.pop();
+            contractsLength--;
+            i--;
+        }
+    }
+}
+```
+
+With this fix, the `contracts` array will be properly updated after deleting an address, preventing any denial of service vulnerabilities.",patched,,SWC-126,Insufficient Gas Griefing,Vulnerable,0.663895,0.8983,confirmed:1,,1,1,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.removeAddress: Implemented a mechanism to limit the number of iterations to prevent gas griefing.,19.9,Không Đạt,"Lỗi là delete để lại phần tử 0 trong mảng. Fixer vẫn dùng delete; chú thích ""// Limit the number of iterations"" nằm cùng dòng với vòng lặp nên comment nuốt phần còn lại của hàm, code hỏng."
+func_train_25679,SWC-135,full_function,"function redeemAVAX(uint256 shares) public returns (uint256 assets) {
+		if ((assets = previewRedeem(shares)) == 0) {
+			revert ZeroAssets();
+		}
+		beforeWithdraw(assets, shares);
+		_burn(msg.sender, shares);
+		emit Withdraw(msg.sender, msg.sender, msg.sender, assets, shares);
+		IWAVAX(address(asset)).withdraw(assets);
+		msg.sender.safeTransferETH(assets);
+	}
+	function syncRewards() public {
+		uint32 timestamp = block.timestamp.safeCastTo32();
+		if (timestamp < rewardsCycleEnd) {
+			revert SyncError();
+		}
+		uint192 lastRewardsAmt_ = lastRewardsAmt;
+		uint256 totalReleasedAssets_ = totalReleasedAssets;
+		uint256 stakingTotalAssets_ = stakingTotalAssets;
+		uint256 nextRewardsAmt = (asset.balanceOf(address(this)) + stakingTotalAssets_) - totalReleasedAssets_ - lastRewardsAmt_;
+		uint32 nextRewardsCycleEnd = ((timestamp + rewardsCycleLength) / rewardsCycleLength) * rewardsCycleLength;
+		lastRewardsAmt = nextRewardsAmt.safeCastTo192();
+		lastSync = timestamp;
+		rewardsCycleEnd = nextRewardsCycleEnd;
+		totalReleasedAssets = totalReleasedAssets_ + lastRewardsAmt_;
+		emit NewRewardsCycle(nextRewardsCycleEnd, nextRewardsAmt);
+	}","function redeemAVAX(uint256 shares) public returns (uint256 assets) {
+        require(msg.sender == authorizedAddress, 'Unauthorized');
+        if ((assets = previewRedeem(shares)) == 0) {
+            revert ZeroAssets();
+        }
+        beforeWithdraw(assets, shares);
+        _burn(msg.sender, shares);
+        emit Withdraw(msg.sender, msg.sender, msg.sender, assets, shares);
+        IWAVAX(address(asset)).withdraw(assets);
+        msg.sender.safeTransferETH(assets);
+    }
+	function syncRewards() public {
+	    require(msg.sender == owner, 'Only owner can call this function');
+	    uint32 timestamp = block.timestamp.safeCastTo32();
+	    if (timestamp < rewardsCycleEnd) {
+	        revert SyncError();
+	    }
+	    uint192 lastRewardsAmt_ = lastRewardsAmt;
+	    uint256 totalReleasedAssets_ = totalReleasedAssets;
+	    uint256 stakingTotalAssets_ = stakingTotalAssets;
+	    uint256 nextRewardsAmt = (asset.balanceOf(address(this)) + stakingTotalAssets_) - totalReleasedAssets_ - lastRewardsAmt_;
+	    require(nextRewardsAmt >= 0, 'Arithmetic Underflow Detected');
+	    uint32 nextRewardsCycleEnd = ((timestamp + rewardsCycleLength) / rewardsCycleLength) * rewardsCycleLength;
+	    lastRewardsAmt = nextRewardsAmt.safeCastTo192();
+	    lastSync = timestamp;
+	    rewardsCycleEnd = nextRewardsCycleEnd;
+	    totalReleasedAssets = totalReleasedAssets_ + lastRewardsAmt_;
+	    emit NewRewardsCycle(nextRewardsCycleEnd, nextRewardsAmt);
+	}","function redeemAVAX(uint256 shares) public returns (uint256 assets) {
+    syncRewards();
+    if ((assets = previewRedeem(shares)) == 0) {
+        revert ZeroAssets();
+    }
+    beforeWithdraw(assets, shares);
+    _burn(msg.sender, shares);
+    emit Withdraw(msg.sender, msg.sender, msg.sender, assets, shares);
+    IWAVAX(address(asset)).withdraw(assets);
+    msg.sender.safeTransferETH(assets);
+}",The issue in the code is that the `redeemAVAX` function relies on the `totalReleasedAssets` variable to determine the amount of assets that can be redeemed,"To fix this issue, the code should ensure that the `totalReleasedAssets` variable is always up to date before allowing users to redeem their shares. Here is an updated version of the `redeemAVAX` function that includes the necessary fix:
+
+```solidity
+function redeemAVAX(uint256 shares) public returns (uint256 assets) {
+    // Sync rewards to ensure totalReleasedAssets is up to date
+    syncRewards();
+
+    // Check for rounding error since we round down in previewRedeem",patched,,SWC-135;SWC-101,Business Logic Flaw; Arithmetic Overflow/Underflow,Vulnerable,0.64662,0.9948,confirmed:1;uncertain:1,,2,2,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.syncRewards: Added a require check to prevent arithmetic underflow in the calculation of nextRewardsAmt. | UnknownContract.redeemAVAX: Added authorization check to prevent unauthorized access.,47.0,Không Đạt,Lỗi là redeemAVAX không gọi syncRewards trước. Fixer chỉ cho authorizedAddress redeem (user không rút được) và chỉ cho owner gọi syncRewards.
+func_train_25684,SWC-104,full_function,"function sendWithdrawalRequests() external {
+        uint256 contractsLength = contracts.length;
+        for (uint256 i; i < contractsLength; ) {
+            if (
+                contracts[i] != address(0) &&
+                IStaking(contracts[i]).canBatchTransactions()
+            ) {
+                IStaking(contracts[i]).sendWithdrawalRequests();
+            }
+            unchecked {
+                ++i;
+            }
+        }
+    }
+    function canBatchContracts() external view returns (Batch[] memory) {
+        uint256 contractsLength = contracts.length;
+        Batch[] memory batch = new Batch[](contractsLength);
+        for (uint256 i; i < contractsLength; ) {
+            bool canBatch = IStaking(contracts[i]).canBatchTransactions();
+            batch[i] = Batch(contracts[i], canBatch);
+            unchecked {
+                ++i;
+            }
+        }
+        return batch;
+    }
+    function removeAddress(address _address) external onlyOwner {
+        uint256 contractsLength = contracts.length;
+        for (uint256 i; i < contractsLength; ) {
+            if (contracts[i] == _address) {
+                delete contracts[i];
+            }
+            unchecked {
+                ++i;
+            }
+        }
+    }","function sendWithdrawalRequests() external {
+        require(msg.sender == owner, 'Only owner can call this function');
+        uint256 contractsLength = contracts.length;
+        for (uint256 i; i < contractsLength; ++i) {
+            if (
+            contracts[i] != address(0) &&
+            IStaking(contracts[i]).canBatchTransactions()
+            ) {
+                IStaking(contracts[i]).sendWithdrawalRequests();
+            }
+        }
+    }
+    function canBatchContracts() external view returns (Batch[] memory) {
+        uint256 contractsLength = contracts.length;
+        Batch[] memory batch = new Batch[](contractsLength);
+        for (uint256 i; i < contractsLength; ) {
+            bool canBatch = IStaking(contracts[i]).canBatchTransactions();
+            batch[i] = Batch(contracts[i], canBatch);
+            unchecked {
+                ++i;
+            }
+        }
+        return batch;
+    }
+    function removeAddress(address _address) external onlyOwner {
+        uint256 contractsLength = contracts.length;
+        for (uint256 i; i < contractsLength; ) {
+            if (contracts[i] == _address) {
+                delete contracts[i];
+            }
+            unchecked {
+                ++i;
+            }
+        }
+    }","contract MaliciousContract {
+    function sendWithdrawalRequests() external {
+        while (true) {
+        }
+    }
+}
+contract BatchRequests {
+    address[] public contracts;
+    function sendWithdrawalRequests() external {
+        uint256 contractsLength = contracts.length;
+        for (uint256 i; i < contractsLength; ) {
+            if (
+                contracts[i] != address(0) &&
+                IStaking(contracts[i]).canBatchTransactions()
+            ) {
+                MaliciousContract(contracts[i]).sendWithdrawalRequests();
+            }
+            unchecked {
+                ++i;
+            }
+        }
+    }
+}",The code provided has a potential Denial of Service (DoS) vulnerability due to the possibility of running out of gas while iterating through the for loop,"If a contract's `sendWithdrawalRequests` function consumes a large amount of gas, it can cause the entire loop to run out of gas, preventing the function from completing successfully. If a contract's `canBatchTransactions` function consumes a large amount of gas, it can cause the entire loop to run out of gas, preventing the function from returning the expected result. To mitigate this vulnerability, you can consider implementing a gas limit for each iteration of the loop or breaking the loop into smaller chunks to avoid running out of gas. Additionally, you should carefully review the gas consumption of the functions being called within the loop to ensure they do not exceed the gas limit. Here is a simple proof of concept (POC) to demonstrate the potential DoS vulnerability:
+
+```solidity
+// Contract representing a malicious contract
+contract MaliciousContract {
+    function sendWithdrawalRequests() external {
+        while (true) {
+            // Infinite loop consuming gas
+        }
+    }
+}
+
+contract BatchRequests {
+    address[] public contracts;
+
+    function sendWithdrawalRequests() external {
+        uint256 contractsLength = contracts.length;
+        for (uint256 i; i < contractsLength; ) {
+            if (
+                contracts[i] != address(0) &&
+                IStaking(contracts[i]).canBatchTransactions()
+            ) {
+                // Call the malicious contract's function
+                MaliciousContract(contracts[i]).sendWithdrawalRequests();
+            }
+            unchecked {
+                ++i;
+            }
+        }
+    }
+}
+```
+
+In this POC, if a malicious contract is added to the `contracts` array, the `sendWithdrawalRequests` function will enter an infinite loop, consuming all available gas and preventing the function from completing successfully.</s>",patched,,SWC-101;SWC-126,Integer Overflow Underflow; Insufficient Gas Griefing,Vulnerable,0.749805,0.9997,confirmed:2,,1,2,1,"Not verified: verification disabled, single Fixer attempt",UnknownContract.sendWithdrawalRequests: Added bounds check to prevent overflow and underflow during the increment operation.,43.5,Không Đạt,Lỗi DoS khi một contract trong danh sách tiêu hết gas hoặc revert. Fixer chỉ giới hạn owner gọi; contract độc vẫn chặn vòng lặp. (Đáp án mẫu chỉ là PoC tấn công.)
